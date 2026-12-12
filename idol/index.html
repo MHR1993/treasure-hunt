@@ -280,6 +280,29 @@ h1{text-shadow:0 0 6px #fff,0 0 18px var(--blue),0 0 36px var(--waaw),0 0 60px r
 .mini .mp{font-family:Bungee,Fredoka,sans-serif;font-size:11px;letter-spacing:.1em;color:var(--gold)}
 .mini .mc{font-family:Bungee,Fredoka,sans-serif;font-size:26px;color:#fff;font-variant-numeric:tabular-nums}
 .mini button{min-height:38px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font-weight:900;font-size:13px}
+
+/* skrin besar (laptop/projektor): besarkan supaya mudah dilihat dari jauh */
+@media (min-width:1400px) and (min-height:860px){.wrap{zoom:1.12}}
+@media (min-width:1700px) and (min-height:1000px){.wrap{zoom:1.3}}
+@media (min-width:2400px) and (min-height:1300px){.wrap{zoom:1.7}}
+@media (min-width:900px) and (orientation:landscape) and (max-height:760px) and (min-height:600px){.sub{display:none}.wrap{gap:10px;padding-top:10px}.ring{width:min(230px,34vh)}}
+/* telefon melintang */
+@media (orientation:landscape) and (max-height:500px){
+ .mic,.blister,.eq,.sub,.fsbtn{display:none}
+ header{padding:0;gap:4px}.logo{gap:2px}
+ h1{font-size:30px}.waaw,.badge{font-size:10px;padding:3px 8px}
+ .wrap{padding:8px 12px 80px;gap:10px}
+ .ctrl{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px}
+ .ctrl>.row:first-child{display:none}
+ #grp{flex-wrap:nowrap}.chip{width:48px;height:48px;font-size:20px}
+ .go{min-height:52px;font-size:22px;padding:0 24px}
+ .stage{grid-template-columns:1fr 1fr;gap:10px}
+ .slot{min-height:0;padding:12px 14px}.slot.theme{padding:16px 14px 12px}
+ .slot.theme .v{font-size:28px}.msg{font-size:14px}
+ #sMel .v{font-size:22px}.kw{font-size:16px;padding:6px 12px}
+ .ring{width:200px}.clock{font-size:52px}
+ .tbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.tbtns .ghost{font-size:13px;padding:0 6px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <script>
