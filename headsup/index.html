@@ -173,7 +173,7 @@ window.HOSTED=true;window.GAS=true;
 window.EXEC_URL="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
 window.gasSave=function(st,g,data,cb){
   var q=new URLSearchParams({st:String(st),g:String(g),fmt:"json"});
-  Object.keys(data||{}).forEach(function(k){q.set(k,data[k]===""?"":String(data[k]))});
+  var clr=[];Object.keys(data||{}).forEach(function(k){if(data[k]===""||data[k]==null){clr.push(k);q.set(k,"")}else q.set(k,String(data[k]))});if(clr.length)q.set("clear",clr.join(","));
   var url=EXEC_URL+"?"+q.toString(),done=false;
   function fin(r,e){if(done)return;done=true;cb&&cb(r,e)}
   var t=setTimeout(function(){fin(null,"Tiada sambungan internet. Cuba lagi.")},20000);
