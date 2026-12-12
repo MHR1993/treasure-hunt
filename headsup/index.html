@@ -211,6 +211,7 @@ window.gasSave=function(st,g,data,cb){
 };
 window.gasParams=function(cb){try{var p={};new URLSearchParams(location.search).forEach(function(v,k){p[k]=v});cb(p)}catch(e){cb({})}};
 window.gasHome=function(){};
+window.gasPeek=function(st,g,cb){var u=EXEC_URL+"?"+new URLSearchParams({st:String(st),g:String(g),fmt:"json",peek:"1"}).toString();fetch(u,{credentials:"omit",cache:"no-store",redirect:"follow"}).then(function(r){return r.json()}).then(function(j){cb(j&&j.ok?j.vals:null)}).catch(function(){cb(null)});};
 </script>
 <link rel="stylesheet" href="../assets/waaw-fx.css">
 <script src="../assets/waaw-fx.js" defer></script>
@@ -487,12 +488,28 @@ $("wipe").addEventListener("click",()=>{
   else{saveState={s:"",msg:""};render();}
 });
 let resetT=0;function confirmReset(){if(Date.now()-resetT<3000){resetT=0;$("reset").textContent="Kosongkan semua rekod";return true}resetT=Date.now();$("reset").textContent="Tekan sekali lagi";setTimeout(()=>{$("reset").textContent="Kosongkan semua rekod"},3000);return false}
-$("grps").addEventListener("click",e=>{const b=e.target.closest(".gch");if(!b)return;if(b.dataset.g===grp)return;switchGroup(b.dataset.g);saveState={s:"",msg:""};render();$("grps").classList.remove("need");if(rounds.length&&!sent)autoSave();});
+$("grps").addEventListener("click",e=>{const b=e.target.closest(".gch");if(!b)return;if(b.dataset.g===grp)return;switchGroup(b.dataset.g);saveState={s:"",msg:""};render();$("grps").classList.remove("need");if(rounds.length&&!sent)autoSave();syncGroup(grp);});
 $("send").addEventListener("click",()=>{if($("send").getAttribute("aria-disabled")==="true")return;sent=true;setTimeout(render,50);});
 $("wsave").addEventListener("click",()=>{const u=$("wurl").value.trim();if(u&&!okUrl(u)){$("wstat").textContent="Pautan tidak sah. Ia mesti bermula dengan https:\/\/script.google.com/ dan berakhir dengan /exec.";return;}wurl=u;try{localStorage.setItem("husUrl",u)}catch(e){}render();});
 document.addEventListener("keydown",e=>{if(!$("play").classList.contains("on"))return;if(e.key==="ArrowRight")mark(true);if(e.key==="ArrowLeft")mark(false);});
 /* Pautan ke sistem permarkahan tidak dipaparkan: peserta guna pautan yang sama. */
 gasParams(p=>{const g=String(p.g||"").toUpperCase();if(/^[A-E]$/.test(g)&&g!==grp){switchGroup(g);render();}});
+
+/* Selaras dengan sistem permarkahan: jika markah kumpulan dipadam dalam sistem, kosongkan rekod di telefon ini */
+function syncGroup(g){
+  if(!g||typeof gasPeek!=="function")return;
+  const s=g===grp?{rounds,sent}:byG[g];
+  if(!s||!s.rounds||!s.rounds.length||!s.sent)return;
+  gasPeek(2,g,v=>{
+    if(!v||v.betul!=="")return;
+    const cur=g===grp?{rounds,sent}:byG[g];if(!cur||!cur.sent)return;
+    if(g===grp){rounds=[];sent=false;}byG[g]={rounds:g===grp?rounds:[],sent:false};
+    keep();saveState={s:"ok",msg:"Markah Kumpulan "+g+" telah dipadam dalam sistem permarkahan, jadi rekod pusingan di telefon ini turut dikosongkan."};render();
+  });
+}
+function syncAll(){["A","B","C","D","E"].forEach(syncGroup);}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&$("menu").classList.contains("on"))syncAll();});
+syncAll();
 document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&lock){try{lock=await navigator.wakeLock.request("screen")}catch(e){}}});
 render();
 }
