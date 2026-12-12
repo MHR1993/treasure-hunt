@@ -328,11 +328,14 @@ async function prep(){
   setTimeout(orient,250);
   try{if(navigator.wakeLock&&!lock)lock=await navigator.wakeLock.request("screen");}catch(e){}
 }
+let starting=false;
 function countdown(){
+  if(starting||tick)return;starting=true;
   show("count");let n=3;$("cnum").textContent=n;beep(520,150);
-  const t=setInterval(()=>{n--;if(n>0){$("cnum").textContent=n;beep(520,150);}else{clearInterval(t);beep(880,300);play();}},900);
+  const t=setInterval(()=>{n--;if(n>0){$("cnum").textContent=n;beep(520,150);}else{clearInterval(t);beep(880,300);starting=false;play();}},900);
 }
 function play(){
+  if(tick){clearInterval(tick);tick=null;}
   log=[];build();show("play");next();$("undo").disabled=true;
   end=Date.now()+dur*1000;lastSec=-1;
   $("score").textContent="0 betul";
@@ -367,6 +370,7 @@ function undo(){
   deck.push(cur);cur=x.w;$("word").textContent=cur;fit();beep(500,80);
 }
 function finish(){
+  if(!tick)return;
   clearInterval(tick);tick=null;beep(330,700,.2);buzz(400);
   drag=null;busy=false;resetCard();
   const ok=log.filter(x=>x.ok).length,no=log.length-ok;
@@ -379,7 +383,7 @@ function finish(){
 }
 const WEBAPP_DEFAULT="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
 let grp="",sent=false,wurl="";
-try{const r=JSON.parse(localStorage.getItem("husR")||"null");if(r){rounds=r.rounds||[];grp=r.grp||"";sent=!!r.sent;(r.used||[]).forEach(w=>used.add(w));}}catch(e){}
+try{const r=JSON.parse(localStorage.getItem("husR")||"null");if(r){rounds=(Array.isArray(r.rounds)?r.rounds:[]).filter(x=>x&&x.ok>=0&&x.ok<=60).slice(0,6);grp=r.grp||"";sent=!!r.sent;(r.used||[]).forEach(w=>used.add(w));}}catch(e){}
 try{wurl=localStorage.getItem("husUrl")||WEBAPP_DEFAULT}catch(e){wurl=WEBAPP_DEFAULT}
 const okUrl=u=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(u);
 function keep(){try{localStorage.setItem("husR",JSON.stringify({rounds,grp,sent,used:[...used]}))}catch(e){}}
@@ -408,7 +412,7 @@ function autoSave(){
   saveState={s:"busy",msg:"Menyimpan ke sistem permarkahan…"};showSave();
   gasSave(2,g,{betul:tOk},(r,err)=>{
     if(r){sent=true;keep();saveState={s:"ok",msg:"✓ Disimpan ke sistem permarkahan · Kumpulan "+g+" ("+r.at+")"};}
-    else saveState={s:"err",msg:"⚠️ Gagal menyimpan: "+err+" (dihantar: "+tOk+" betul, "+rounds.length+" pusingan: "+rounds.map(r=>r.ok).join("+")+")"};
+    else saveState={s:"err",msg:"⚠️ Gagal menyimpan: "+err};
     showSave();
   });
 }
@@ -431,8 +435,8 @@ function render(){
 }
 
 function needGroup(){if(!GAS||grp)return false;const c=$("grps");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");c.scrollIntoView({behavior:"smooth",block:"center"});saveState={s:"err",msg:"Pilih huruf kumpulan dahulu sebelum mula."};showSave();return true}
-$("go").addEventListener("click",async()=>{if(needGroup())return;await prep();countdown();});
-$("again").addEventListener("click",async()=>{await prep();countdown();});
+$("go").addEventListener("click",async()=>{if(needGroup()||starting||tick)return;await prep();countdown();});
+$("again").addEventListener("click",async()=>{if(starting||tick)return;await prep();countdown();});
 $("back").addEventListener("click",()=>{show("menu");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}});
 let sx=0,sy=0;
 $("play").addEventListener("pointerdown",e=>{if(e.target.closest("#stop,#undo"))return;drag=true;swiped=false;sx=e.clientX;sy=e.clientY;});
