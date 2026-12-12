@@ -172,6 +172,9 @@ h1{font-size:clamp(20px,1.7vw,28px)}.head svg{width:50px;height:50px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.cube{transition:none}.pawn{transition:none}}
 
 /* ===== Tema WAAW #GoBlue ===== */
+.wrap{padding-bottom:calc(14px + var(--tick,0px))!important}
+.gempak .board{animation:wglow 3s ease-in-out infinite}
+@keyframes wglow{50%{box-shadow:0 0 0 4px rgba(255,62,165,.6),0 0 60px rgba(255,62,165,.45),inset 0 0 0 3px rgba(0,0,0,.18)}}
 .ghost{border-color:rgba(95,208,255,.4)!important;background:rgba(8,40,96,.45)!important}
 .ghost:hover{box-shadow:0 0 16px rgba(95,208,255,.35)}
 :root{--bg:#021433;--bg2:#06245a;--bg3:#0b3a86;--line:rgba(95,208,255,.28);--mut:#a9c7ef;--dark:#04204f}

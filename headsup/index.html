@@ -167,6 +167,7 @@ details.sync input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:
 #cats{display:grid;grid-template-columns:repeat(2,1fr)}#cats .chip{min-width:0;white-space:nowrap}
 
 /* ===== Tema WAAW #GoBlue ===== */
+#menu{padding-bottom:calc(22px + var(--tick,0px))!important}
 .ghost{border-color:rgba(95,208,255,.4)!important;background:rgba(8,40,96,.45)!important}
 .ghost:hover{box-shadow:0 0 16px rgba(95,208,255,.35)}
 :root{--bg:#021433;--bg2:#06245a;--card:rgba(8,40,96,.62);--line:rgba(95,208,255,.25);--mut:#a9c7ef;--cyan:#5fd0ff;--blue:#1e7bff}
@@ -336,7 +337,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function build(){let p=pool().filter(w=>!used.has(w));if(p.length<5){pool().forEach(w=>used.delete(w));p=pool().slice();}deck=shuffle(p);}
 function next(){if(!deck.length)build();cur=deck.pop();$("word").textContent=cur;fit();}
 
-function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));app.scrollTop=0;orient();}
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));app.scrollTop=0;document.body.classList.toggle("hidetick",id!=="menu");orient();}
 function fit(){const w=$("word"),p=$("play");if(!p.classList.contains("on"))return;const maxW=p.offsetWidth*.92,maxH=p.offsetHeight*.6;let f=Math.min(p.offsetHeight*.46,p.offsetWidth*.3);w.style.fontSize=f+"px";const k=Math.min(1,maxW/Math.max(1,w.scrollWidth),maxH/Math.max(1,w.offsetHeight));if(k<1){f=Math.max(28,Math.floor(f*k*.97));w.style.fontSize=f+"px";if(w.offsetHeight>maxH)w.style.fontSize=Math.max(28,Math.floor(f*.85))+"px";}}
 function orient(){const iw=window.innerWidth,ih=window.innerHeight,r=document.documentElement.style;const sc=document.querySelector(".scr.on");if(typeof app==="undefined")return;const rot=ih>iw&&!!sc&&/^(count|play|done)$/.test(sc.id);app.classList.toggle("rot",rot);r.setProperty("--W",iw+"px");r.setProperty("--H",ih+"px");r.setProperty("--Wp",iw+"px");r.setProperty("--Hp",ih+"px");fit();}
 const app=$("app");window.addEventListener("resize",orient);window.addEventListener("orientationchange",()=>setTimeout(orient,200));orient();

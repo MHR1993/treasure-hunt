@@ -13,6 +13,10 @@
   [rod('#ffb347','#c46a00'),58,24,90,-25,19,-8,'b'],[bug('#7ed957'),76,92,52,0,13,-4,'b'],[cocci('#ff8cc6'),38,54,54,0,16,-10,'b']];
  var h='<div class="st"></div><div class="bm l"></div><div class="bm r"></div>';
  items.forEach(function(t){h+='<i class="it '+t[7]+'" style="left:'+t[1]+'%;top:'+t[2]+'%;width:'+t[3]+'px;--r:'+t[4]+'deg;--d:'+t[5]+'s;--dl:'+t[6]+'s">'+t[0]+'</i>'});
- function go(){var d=document.createElement('div');d.className='wfx';d.setAttribute('aria-hidden','true');d.innerHTML=h;document.body.insertBefore(d,document.body.firstChild);window.__wfx=d;}
+ var sps='';for(var i=0;i<16;i++){sps+='<i class="sp" style="left:'+Math.round(Math.random()*96+2)+'%;top:'+Math.round(Math.random()*90+4)+'%;animation-delay:-'+(Math.random()*2.4).toFixed(2)+'s;animation-duration:'+(1.8+Math.random()*1.8).toFixed(2)+'s"></i>'}
+ var msg='&#129440; WORLD AMR AWARENESS WEEK <b>2026</b> &nbsp;&#9679;&nbsp; #GoBlue &nbsp;&#9679;&nbsp; &#128138; Guna antibiotik dengan bijak &nbsp;&#9679;&nbsp; Habiskan dos seperti diarahkan &nbsp;&#9679;&nbsp; Jangan kongsi ubat &nbsp;&#9679;&nbsp; Basuh tangan, kuman hilang &nbsp;&#9679;&nbsp; Pulangkan ubat lebihan ke farmasi &nbsp;&#9679;&nbsp; Treasure Hunt WAAW 2026 &middot; Hospital Setiu &nbsp;&#9679;&nbsp; ';
+ function go(){var d=document.createElement('div');d.className='wfx';d.setAttribute('aria-hidden','true');d.innerHTML=h+sps;document.body.insertBefore(d,document.body.firstChild);window.__wfx=d;
+  document.body.classList.add('gempak');
+  if(!document.body.hasAttribute('data-notick')){var t=document.createElement('div');t.className='wtick';t.setAttribute('aria-hidden','true');t.innerHTML='<span>'+msg+msg+'</span>';document.body.appendChild(t);document.documentElement.style.setProperty('--tick','30px');}}
  if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();
