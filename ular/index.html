@@ -214,7 +214,7 @@ window.gasSave=function(st,g,data,cb){
     .catch(function(){
       /* Sandaran: hantar juga walaupun jawapan tidak dapat dibaca */
       fetch(url,{method:"GET",mode:"no-cors",credentials:"omit",cache:"no-store"})
-        .then(function(){clearTimeout(t);var d=new Date();fin({ok:true,at:d.toTimeString().slice(0,8)})})
+        .then(function(){clearTimeout(t);var d=new Date();fin({ok:true,opaque:true,at:d.toTimeString().slice(0,8)})})
         .catch(function(){clearTimeout(t);fin(null,"Tiada sambungan internet. Cuba lagi.")});
     });
 };
@@ -610,7 +610,7 @@ function autoSave(r){
   const m=marks(r);r.ss="busy";renderRec();note("Menyimpan markah Kumpulan "+r.g+" ke sistem permarkahan…","");
   const data=hasD?{a:m.a,b:m.b,c:m.c,d:m.d}:{a:m.a,b:m.b,c:m.c};
   gasSave(3,r.g,data,(res,err)=>{r.ss=res?"ok":"err";save();renderRec();
-    if(res)note("✓ Markah Kumpulan "+r.g+" telah disimpan ke sistem permarkahan.","ok");
+    if(res)note(res.opaque?"⚠️ Markah Kumpulan "+r.g+" dihantar tetapi tiada pengesahan daripada sistem ("+res.at+"). Semak Google Sheet.":"✓ Markah Kumpulan "+r.g+" telah disimpan ke sistem permarkahan (jumlah dalam Sheet: "+(res.total===""||res.total==null?"–":res.total)+" · "+res.at+").","ok");
     else{note("⚠️ Markah Kumpulan "+r.g+" gagal disimpan: "+err,"err");const b=document.createElement("button");b.textContent="Cuba lagi";b.onclick=()=>autoSave(r);$("syncNote").appendChild(b);}
   });
 }
@@ -660,6 +660,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 05:00</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 05:06</div>
 </body>
 </html>
