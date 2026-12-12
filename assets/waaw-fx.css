@@ -1,0 +1,20 @@
+/* Hiasan bersama tema WAAW (#GoBlue): lampu pentas, antibiotik & bakteria */
+.wfx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.wfx .st{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff8,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff9,transparent),radial-gradient(2px 2px at 64% 42%,#ffd23f88,transparent),radial-gradient(1.5px 1.5px at 30% 60%,#5fd0ff88,transparent),radial-gradient(2px 2px at 88% 70%,#ff3ea588,transparent),radial-gradient(1.5px 1.5px at 8% 82%,#fff7,transparent),radial-gradient(1.5px 1.5px at 48% 88%,#fff6,transparent);animation:wfxTw 3s ease-in-out infinite alternate}
+@keyframes wfxTw{to{opacity:.4}}
+.wfx .bm{position:absolute;top:-10vh;width:38vw;max-width:420px;height:130vh;transform-origin:50% 0;filter:blur(2px);opacity:.26;mix-blend-mode:screen;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+.wfx .bm.l{left:2vw;background:linear-gradient(180deg,rgba(95,208,255,.95),transparent 80%);animation:wfxL 7s ease-in-out infinite}
+.wfx .bm.r{right:2vw;background:linear-gradient(180deg,rgba(30,123,255,.95),transparent 80%);animation:wfxR 8s ease-in-out infinite}
+@keyframes wfxL{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(6deg)}}
+@keyframes wfxR{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-8deg)}}
+.wfx .it{position:absolute;display:block;opacity:.4;transform:rotate(var(--r));animation:wfxF var(--d,15s) ease-in-out infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 0 8px rgba(255,255,255,.2))}
+.wfx .it svg{display:block;width:100%;height:auto}
+.wfx .it.b{opacity:.5}
+@keyframes wfxF{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-24px) rotate(calc(var(--r) + 25deg))}}
+.wfx.dim .it{opacity:.16}.wfx.dim .bm{opacity:.12}
+@media (prefers-reduced-motion:reduce){.wfx *{animation:none!important}}
+/* label WAAW */
+.waawtag{display:inline-flex;gap:6px;align-items:center;font:400 11px/1 Bungee,"Baloo 2",sans-serif;letter-spacing:.08em;color:#fff;background:rgba(0,147,213,.25);border:1.5px solid rgba(95,208,255,.6);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.waawtag b{color:#ffd23f;font-weight:400}
+.capsule{display:inline-block;width:30px;height:12px;border-radius:6px;background:linear-gradient(90deg,#ff3ea5 50%,#ffd23f 50%);box-shadow:0 0 10px rgba(255,62,165,.6);vertical-align:middle;margin:0 8px;transform:rotate(-20deg)}
+.capsule.b{background:linear-gradient(90deg,#5fd0ff 50%,#fff 50%);box-shadow:0 0 10px rgba(95,208,255,.6);transform:rotate(20deg)}

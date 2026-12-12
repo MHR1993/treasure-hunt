@@ -1,0 +1,18 @@
+/* Suntik lapisan hiasan WAAW di belakang kandungan */
+(function(){
+ function cap(a,b,id){return '<svg viewBox="0 0 120 48"><defs><clipPath id="'+id+'"><rect x="2" y="2" width="116" height="44" rx="22"/></clipPath></defs><g clip-path="url(#'+id+')"><rect width="60" height="48" fill="'+a+'"/><rect x="60" width="60" height="48" fill="'+b+'"/><rect y="6" width="120" height="8" fill="#fff" opacity=".35"/></g><rect x="2" y="2" width="116" height="44" rx="22" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/></svg>'}
+ var tab='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#f4f1ff" stroke="#fff" stroke-width="2"/><line x1="10" y1="24" x2="38" y2="24" stroke="#c9bfe8" stroke-width="3" stroke-linecap="round"/><ellipse cx="18" cy="15" rx="7" ry="3" fill="#fff" opacity=".8"/></svg>';
+ function rod(c,c2){return '<svg viewBox="0 0 140 70"><g stroke="'+c+'" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"><path d="M18 35 C8 25 6 45 -4 35"/><path d="M122 35 C132 25 134 45 144 35"/><path d="M40 16 C36 6 44 4 40 -4"/><path d="M100 54 C104 64 96 66 100 74"/></g><rect x="18" y="16" width="104" height="38" rx="19" fill="'+c+'"/><rect x="26" y="22" width="88" height="8" rx="4" fill="#fff" opacity=".3"/><circle cx="52" cy="38" r="5" fill="'+c2+'"/><circle cx="76" cy="40" r="4" fill="'+c2+'"/><circle cx="94" cy="34" r="3.5" fill="'+c2+'"/></svg>'}
+ function cocci(c){return '<svg viewBox="0 0 90 90"><g fill="'+c+'" stroke="#fff" stroke-opacity=".35" stroke-width="2"><circle cx="30" cy="30" r="16"/><circle cx="58" cy="28" r="16"/><circle cx="44" cy="54" r="16"/><circle cx="70" cy="56" r="14"/><circle cx="22" cy="60" r="13"/></g><g fill="#fff" opacity=".35"><circle cx="25" cy="24" r="4"/><circle cx="53" cy="22" r="4"/><circle cx="39" cy="48" r="4"/></g></svg>'}
+ function bug(c){return '<svg viewBox="0 0 100 100"><g stroke="'+c+'" stroke-width="6" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="94"/><line x1="6" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="94" y2="50"/><line x1="18" y1="18" x2="28" y2="28"/><line x1="72" y1="72" x2="82" y2="82"/><line x1="82" y1="18" x2="72" y2="28"/><line x1="28" y1="72" x2="18" y2="82"/></g><circle cx="50" cy="50" r="28" fill="'+c+'"/><circle cx="41" cy="45" r="6" fill="#fff"/><circle cx="59" cy="45" r="6" fill="#fff"/><circle cx="42" cy="46" r="3" fill="#12082e"/><circle cx="60" cy="46" r="3" fill="#12082e"/><path d="M38 60 L44 56 L50 61 L56 56 L62 60" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/></svg>'}
+ var items=[
+  [cap('#ff3ea5','#ffd23f','wc1'),6,12,84,-18,14,0,''],[cap('#5fd0ff','#1e7bff','wc2'),84,20,76,24,17,-4,''],
+  [tab,70,60,36,0,12,-2,''],[cap('#2fe3b0','#fff','wc3'),10,70,66,35,19,-7,''],[tab,28,36,28,0,15,-9,''],
+  [cap('#ffd23f','#ff6a3d','wc4'),88,82,72,-30,16,-3,''],[tab,50,92,32,0,13,-6,''],
+  [rod('#7ed957','#3a8f2a'),20,80,104,20,17,-2,'b'],[cocci('#b07cff'),91,46,64,0,14,-5,'b'],[bug('#ff4f9d'),2,42,58,0,12,-1,'b'],
+  [rod('#ffb347','#c46a00'),58,24,90,-25,19,-8,'b'],[bug('#7ed957'),76,92,52,0,13,-4,'b'],[cocci('#ff8cc6'),38,54,54,0,16,-10,'b']];
+ var h='<div class="st"></div><div class="bm l"></div><div class="bm r"></div>';
+ items.forEach(function(t){h+='<i class="it '+t[7]+'" style="left:'+t[1]+'%;top:'+t[2]+'%;width:'+t[3]+'px;--r:'+t[4]+'deg;--d:'+t[5]+'s;--dl:'+t[6]+'s">'+t[0]+'</i>'});
+ function go(){var d=document.createElement('div');d.className='wfx';d.setAttribute('aria-hidden','true');d.innerHTML=h;document.body.insertBefore(d,document.body.firstChild);window.__wfx=d;}
+ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
+})();

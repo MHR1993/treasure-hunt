@@ -12,7 +12,7 @@ window.addEventListener("load",function(){if(!window.__END)bar("Fail ini tidak l
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heads Up Superbug</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bungee&display=swap" rel="stylesheet">
 <style>
 /* Heads Up Superbug – rupa "game show" di atas piring petri */
 :root{color-scheme:dark;--bg:#061c22;--bg2:#0d2d35;--card:rgba(17,58,68,.72);--line:rgba(120,210,200,.18);--ink:#f4fbf9;--mut:#9cc7c3;
@@ -165,6 +165,26 @@ details.sync input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:
 @media(prefers-reduced-motion:reduce){.mascot,.big::after,#cnum,#timer.low{animation:none}}
 @container (max-width:600px){.hero{gap:10px}.howrow{grid-template-columns:1fr}}
 #cats{display:grid;grid-template-columns:repeat(2,1fr)}#cats .chip{min-width:0;white-space:nowrap}
+
+/* ===== Tema WAAW #GoBlue ===== */
+.ghost{border-color:rgba(95,208,255,.4)!important;background:rgba(8,40,96,.45)!important}
+.ghost:hover{box-shadow:0 0 16px rgba(95,208,255,.35)}
+:root{--bg:#021433;--bg2:#06245a;--card:rgba(8,40,96,.62);--line:rgba(95,208,255,.25);--mut:#a9c7ef;--cyan:#5fd0ff;--blue:#1e7bff}
+html,body{background:radial-gradient(900px 420px at 50% 112%,rgba(0,147,213,.45),transparent 70%),radial-gradient(700px 500px at 50% -10%,rgba(30,123,255,.5),transparent 70%),linear-gradient(180deg,#04245e 0%,#021433 55%,#03204f 100%)}
+#app{background:transparent!important;z-index:1}
+h1{font-family:Bungee,"Baloo 2",sans-serif;font-weight:400;letter-spacing:.01em;color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--blue),0 0 36px #0093d5}
+h1 span{letter-spacing:3px;background:none;-webkit-background-clip:initial;background-clip:initial;color:#ffd23f;text-shadow:0 0 14px rgba(255,210,63,.8)}
+.badge{background:#0093d5;color:#fff;box-shadow:0 0 16px rgba(0,147,213,.7)}
+.topbar{gap:8px}
+.card{background:linear-gradient(180deg,rgba(13,70,150,.55),rgba(6,32,80,.55));border-color:rgba(95,208,255,.28);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.mascot{filter:drop-shadow(0 0 18px rgba(255,46,136,.6))}
+.mascot circle[fill="#0f3a40"]{fill:#06245a;stroke:#5fd0ff}
+.big{box-shadow:0 7px 0 #8d0c4c,0 0 40px rgba(255,46,136,.45)}
+#count{background:radial-gradient(circle at 50% 45%,#0d4fb0 0%,#021433 65%)}
+#play{background:radial-gradient(circle at 50% 40%,#08306e 0%,#021433 70%)}
+#done{background:radial-gradient(circle at 50% 0%,#0d4fb0 0%,#021433 60%)}
+#cnum{text-shadow:0 0 30px var(--cyan)}
+@media (max-width:520px){.sub .capsule{display:none}}
 </style>
 <script>
 /* Versi dihoskan di luar Google (GitHub Pages). Markah dihantar terus ke Apps Script tanpa log masuk Google,
@@ -190,12 +210,14 @@ window.gasSave=function(st,g,data,cb){
 window.gasParams=function(cb){try{var p={};new URLSearchParams(location.search).forEach(function(v,k){p[k]=v});cb(p)}catch(e){cb({})}};
 window.gasHome=function(){};
 </script>
+<link rel="stylesheet" href="../assets/waaw-fx.css">
+<script src="../assets/waaw-fx.js" defer></script>
 </head>
 <body>
 <div id="app">
 
 <section id="menu" class="scr on">
-  <div class="topbar"><a class="gashome" id="gasHome" hidden target="_top">&#8249; Sistem permarkahan</a><span class="badge">STESEN 2</span></div>
+  <div class="topbar"><a class="gashome" id="gasHome" hidden target="_top">&#8249; Sistem permarkahan</a><span class="waawtag">WAAW <b>2026</b> · #GoBlue</span><span class="badge">STESEN 2</span></div>
   <div class="hero">
     <svg class="mascot" viewBox="0 0 160 160" aria-hidden="true">
       <defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff7ab8"/><stop offset=".6" stop-color="#ff2e88"/><stop offset="1" stop-color="#a3105a"/></radialGradient></defs>
@@ -216,7 +238,7 @@ window.gasHome=function(){};
     </svg>
     <div>
       <h1>Heads Up<span>SUPERBUG</span></h1>
-      <p class="sub">Treasure Hunt WAAW 2026 &middot; Hospital Setiu</p>
+      <p class="sub"><i class="capsule" style="margin-left:0"></i>Treasure Hunt WAAW 2026 &middot; Hospital Setiu<i class="capsule b"></i></p>
     </div>
   </div>
 
