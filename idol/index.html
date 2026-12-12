@@ -310,21 +310,27 @@ h1{text-shadow:0 0 6px #fff,0 0 18px var(--blue),0 0 36px var(--waaw),0 0 60px r
    jadi ralat "akaun Google berganda" tidak berlaku. */
 window.HOSTED=true;window.GAS=true;
 window.EXEC_URL="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
+/* Hantar ke Apps Script: cuba POST (sama seperti sistem permarkahan), kemudian GET sebagai sandaran */
+window.gasPost=function(params){
+  return fetch(EXEC_URL,{method:"POST",body:JSON.stringify({fn:"game",args:[params]}),headers:{"Content-Type":"text/plain;charset=utf-8"},credentials:"omit",redirect:"follow",cache:"no-store"})
+    .then(function(r){return r.json()})
+    .then(function(j){if(j&&j.ok&&j.result)return j.result;throw new Error((j&&j.error)||"Jawapan tidak sah");});
+};
+window.gasGet=function(params){
+  var q=new URLSearchParams(Object.assign({fmt:"json"},params));
+  return fetch(EXEC_URL+"?"+q.toString(),{method:"GET",credentials:"omit",cache:"no-store",redirect:"follow"}).then(function(r){return r.json()});
+};
 window.gasSave=function(st,g,data,cb){
-  var q=new URLSearchParams({st:String(st),g:String(g),fmt:"json"});
-  var clr=[];Object.keys(data||{}).forEach(function(k){if(data[k]===""||data[k]==null){clr.push(k);q.set(k,"")}else q.set(k,String(data[k]))});if(clr.length)q.set("clear",clr.join(","));
-  var url=EXEC_URL+"?"+q.toString(),done=false;
-  function fin(r,e){if(done)return;done=true;cb&&cb(r,e)}
-  var t=setTimeout(function(){fin(null,"Tiada sambungan internet. Cuba lagi.")},20000);
-  fetch(url,{method:"GET",credentials:"omit",cache:"no-store",redirect:"follow"})
-    .then(function(res){return res.json()})
-    .then(function(j){clearTimeout(t);if(j&&j.ok)fin(j);else fin(null,(j&&j.error)||"Ralat tidak diketahui")})
-    .catch(function(){
-      /* Sandaran: hantar juga walaupun jawapan tidak dapat dibaca */
-      fetch(url,{method:"GET",mode:"no-cors",credentials:"omit",cache:"no-store"})
-        .then(function(){clearTimeout(t);var d=new Date();fin({ok:true,opaque:true,at:d.toTimeString().slice(0,8)})})
-        .catch(function(){clearTimeout(t);fin(null,"Tiada sambungan internet. Cuba lagi.")});
-    });
+  var p={st:String(st),g:String(g)},clr=[];
+  Object.keys(data||{}).forEach(function(k){if(data[k]===""||data[k]==null){clr.push(k);p[k]=""}else p[k]=String(data[k])});
+  if(clr.length)p.clear=clr.join(",");
+  var done=false;function fin(r,e){if(done)return;done=true;clearTimeout(t);cb&&cb(r,e)}
+  var t=setTimeout(function(){fin(null,"Tiada jawapan daripada sistem dalam 25 saat. Semak internet dan cuba lagi.")},25000);
+  gasPost(p).then(function(r){if(r&&r.ok)fin(r);else fin(null,(r&&r.error)||"Ralat tidak diketahui")})
+   .catch(function(e1){
+     gasGet(p).then(function(j){if(j&&j.ok)fin(j);else fin(null,(j&&j.error)||"Ralat tidak diketahui")})
+      .catch(function(e2){fin(null,"Tidak dapat berhubung dengan sistem ("+((e1&&e1.message)||e1)+" / "+((e2&&e2.message)||e2)+")")});
+   });
 };
 window.gasParams=function(cb){try{var p={};new URLSearchParams(location.search).forEach(function(v,k){p[k]=v});cb(p)}catch(e){cb({})}};
 window.gasHome=function(){};
@@ -506,6 +512,6 @@ chips();renderRec();show(rec[grp]);
 })();
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 05:06</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 05:20</div>
 </body>
 </html>
