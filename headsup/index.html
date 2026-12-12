@@ -407,7 +407,7 @@ function autoSave(){
   saveState={s:"busy",msg:"Menyimpan ke sistem permarkahan…"};showSave();
   gasSave(2,g,{betul:tOk},(r,err)=>{
     if(r){sent=true;keep();saveState={s:"ok",msg:"✓ Disimpan ke sistem permarkahan · Kumpulan "+g+" ("+r.at+")"};}
-    else saveState={s:"err",msg:"⚠️ Gagal menyimpan: "+err};
+    else saveState={s:"err",msg:"⚠️ Gagal menyimpan: "+err+" (dihantar: "+tOk+" betul, "+rounds.length+" pusingan: "+rounds.map(r=>r.ok).join("+")+")"};
     showSave();
   });
 }
