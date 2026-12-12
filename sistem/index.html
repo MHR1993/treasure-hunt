@@ -448,6 +448,13 @@ function renderGroups(){
 function refreshDone(){api('getBoard',[],function(b){lastBoard=b;renderHome()},function(){})}
 
 /* ---------- station form ---------- */
+function softReload(){
+  if(!selSt||!selG||dirty||!cur||!document.getElementById('vStation').classList.contains('on'))return;
+  var st=selSt,g=selG;
+  api('getEntry',[st,g],function(d){if(st!==selSt||g!==selG||dirty)return;if(JSON.stringify(d)!==JSON.stringify(cur)){cur=d;renderForm();toast('Markah dikemas kini daripada sistem')}},function(){});
+}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')softReload()});
+setInterval(function(){if(document.visibilityState==='visible')softReload()},15000);
 function load(){
   dirty=false;cur=null;document.getElementById('savebar').style.display='none';
   document.getElementById('form').innerHTML='<div class="empty-state">Memuatkan markah…</div>';
@@ -533,10 +540,20 @@ function renderScore(){
   h+='<div class="saved">'+(dirty?'⚠️ Belum disimpan':'✓ Sudah disimpan dalam Google Sheet')+'</div></div>';
   el.innerHTML=h;
 }
+/* medan yang diisi oleh permainan: jangan ditimpa dengan nilai kosong lama dari borang */
+var GAME_FIELDS={2:['betul'],3:['a','b','c','d'],5:['tema','melodi']};
 function save(){
   if(!cur)return;var b=document.getElementById('saveBtn');b.disabled=true;b.textContent='Menyimpan…';
-  var st=selSt,g=selG;
-  api('saveEntry',[st,g,cur],function(d){
+  var st=selSt,g=selG,mine=cur,gf=GAME_FIELDS[st]||[];
+  if(!gf.length)return doSave(st,g,mine,b);
+  api('getEntry',[st,g],function(srv){
+    var kept=[];gf.forEach(function(k){if((mine[k]===''||mine[k]==null)&&srv&&srv[k]!==''&&srv[k]!=null){mine[k]=srv[k];kept.push(k)}});
+    if(kept.length)toast('Markah daripada permainan ('+kept.join(', ').toUpperCase()+') dikekalkan.');
+    doSave(st,g,mine,b);
+  },function(){doSave(st,g,mine,b)});
+}
+function doSave(st,g,data,b){
+  api('saveEntry',[st,g,data],function(d){
     b.disabled=false;b.textContent='\u{1F4BE} Simpan markah';
     if(st===selSt&&g===selG){cur=d;dirty=false;renderForm()}
     var c=calc(st,d);toast('✓ Markah disimpan · Kumpulan '+g+(c.total===''?'':' · '+c.total+'/20'));
