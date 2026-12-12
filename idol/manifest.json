@@ -1,0 +1,11 @@
+{
+  "name": "Superbug Idol – Stesen 5",
+  "short_name": "Superbug Idol",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0620",
+  "theme_color": "#12082e",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}
