@@ -472,7 +472,7 @@ function render(){
 }
 
 function needGroup(){if(!GAS||grp)return false;const c=$("grps");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");c.scrollIntoView({behavior:"smooth",block:"center"});saveState={s:"err",msg:"Pilih huruf kumpulan dahulu sebelum mula."};showSave();return true}
-$("go").addEventListener("click",async()=>{if(needGroup()||starting||tick)return;await prep();countdown();});
+$("go").addEventListener("click",async()=>{if(needGroup()||starting||tick)return;syncGroup(grp);await prep();countdown();});
 $("again").addEventListener("click",async()=>{if(starting||tick)return;await prep();countdown();});
 $("back").addEventListener("click",()=>{show("menu");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}});
 let sx=0,sy=0;
@@ -514,6 +514,8 @@ function syncGroup(g){
   });
 }
 function syncAll(){["A","B","C","D","E"].forEach(syncGroup);}
+/* semak setiap 10 saat semasa di skrin menu (cth. markah dipadam dari peranti lain) */
+setInterval(()=>{if(document.visibilityState==="visible"&&$("menu").classList.contains("on")&&!starting&&!tick)syncGroup(grp);},10000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&$("menu").classList.contains("on"))syncAll();});
 syncAll();
 document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&lock){try{lock=await navigator.wakeLock.request("screen")}catch(e){}}});
@@ -521,6 +523,6 @@ render();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 05:20</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 05:50</div>
 </body>
 </html>
