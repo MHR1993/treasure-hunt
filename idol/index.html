@@ -184,6 +184,59 @@ h1{text-shadow:0 0 6px #fff,0 0 18px var(--blue),0 0 36px var(--waaw),0 0 60px r
 .bact{opacity:.55;filter:drop-shadow(0 0 10px rgba(126,217,87,.35))}
 @media (max-width:600px){.fsbtn{font-size:0;padding:0;width:48px}.fsbtn::first-letter{font-size:20px}}
 .chip{background:rgba(0,20,60,.45)}
+
+/* ===== Susun atur tablet: muat satu skrin tanpa skrol ===== */
+@media (min-width:700px) and (min-height:600px){
+ header{gap:10px 16px;padding:0}
+ .mic{width:48px;height:48px}
+ h1{font-size:clamp(34px,4.6vw,50px)}
+ .logo{gap:4px}.sub{font-size:13px}
+ .ctrl{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px 18px;padding:12px 16px}
+ .ctrl>.row:first-child{display:none}
+ .slot{min-height:0;padding:14px 18px;gap:6px}
+ .slot.theme{padding:22px 20px 18px}
+ .slot.theme .v{font-size:clamp(28px,3.6vw,44px)}
+ .msg{font-size:16px}
+ .timer{padding:14px}
+ .wrap{gap:12px;padding-top:14px}
+}
+/* tablet melintang: dua lajur, pemasa di kanan */
+@media (min-width:900px) and (orientation:landscape) and (min-height:600px){
+ .wrap{max-width:1400px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,32%);grid-template-areas:"h h" "c t" "s t" "r r";align-items:stretch}
+ header{grid-area:h}.ctrl{grid-area:c}.stage{grid-area:s}.timer{grid-area:t;justify-content:center}#recBox{grid-area:r}
+ .stage{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ring{width:min(260px,22vw,38vh)}
+ .clock{font-size:clamp(44px,5vw,70px)}
+ .tbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+ .tbtns .ghost{padding:0 8px;font-size:14px}
+ .blister,.eq{display:none}
+}
+/* tablet menegak */
+@media (min-width:700px) and (orientation:portrait){
+ .ring{width:min(240px,26vh)}
+ .clock{font-size:clamp(48px,7vw,72px)}
+}
+
+.tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+/* penalaan tablet tambahan */
+@media (min-width:700px) and (min-height:600px){
+ .fsbtn{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
+ .logo .waaw,.logo .badge{font-size:11px;padding:4px 10px}
+ .blister,.eq{display:none}
+ .kw{font-size:clamp(18px,2vw,24px);padding:8px 14px}
+ #sMel .v{font-size:clamp(24px,2.8vw,34px)}
+ #sMel::after{width:100px;height:100px}
+}
+@media (min-width:900px) and (orientation:landscape) and (min-height:600px){
+ .tbtns{grid-template-columns:1fr}
+ .tbtns .ghost{min-height:44px}
+ .logo{flex-direction:column}
+}
+@media (min-width:700px) and (orientation:portrait){
+ .ring{width:min(210px,22vh)}
+ .fsbtn{top:auto;bottom:calc(14px + env(safe-area-inset-bottom))}
+ .tbtns .ghost{min-height:46px;font-size:14px;padding:0 12px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <script>
@@ -219,7 +272,7 @@ window.gasHome=function(){};
 <div class="wrap">
 <header>
 <svg class="mic" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe16b"/><stop offset="1" stop-color="#ff3ea5"/></linearGradient></defs><clipPath id="mcap"><rect x="22" y="6" width="20" height="30" rx="10"/></clipPath><g clip-path="url(#mcap)"><rect x="22" y="6" width="20" height="15" fill="#ff3ea5"/><rect x="22" y="21" width="20" height="15" fill="#ffd23f"/><rect x="25" y="6" width="4" height="30" fill="#fff" opacity=".35"/></g><path d="M16 30a16 16 0 0 0 32 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><line x1="32" y1="46" x2="32" y2="56" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="22" y1="58" x2="42" y2="58" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
-<div class="logo"><span class="waaw">WORLD AMR AWARENESS WEEK <b>2026</b> · #GoBlue</span><span class="badge">STESEN 5</span><h1><i class="capsule"></i>Superbug <span>Idol</span><i class="capsule b"></i></h1><p class="sub">Cabutan Tema · Melodi · Kata Kunci — Treasure Hunt WAAW 2026 · Hospital Setiu</p></div>
+<div class="logo"><span class="tags"><span class="waaw">WORLD AMR AWARENESS WEEK <b>2026</b> · #GoBlue</span><span class="badge">STESEN 5</span></span><h1><i class="capsule"></i>Superbug <span>Idol</span><i class="capsule b"></i></h1><p class="sub">Cabutan Tema · Melodi · Kata Kunci — Treasure Hunt WAAW 2026 · Hospital Setiu</p></div>
 <div class="blister" aria-hidden="true" title="Antibiotik"><b style="--c:#ff3ea5"></b><b style="--c:#ffd23f"></b><b style="--c:#38e8ff"></b><b style="--c:#2fe3b0"></b><b style="--c:#8a4dff"></b></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </header>
 
