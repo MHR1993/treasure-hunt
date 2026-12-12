@@ -164,6 +164,7 @@ details.sync input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:
 @keyframes pulse{50%{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.mascot,.big::after,#cnum,#timer.low{animation:none}}
 @container (max-width:600px){.hero{gap:10px}.howrow{grid-template-columns:1fr}}
+#cats{display:grid;grid-template-columns:repeat(2,1fr)}#cats .chip{min-width:0;white-space:nowrap}
 </style>
 <script>
 /* Versi dihoskan di luar Google (GitHub Pages). Markah dihantar terus ke Apps Script tanpa log masuk Google,
@@ -313,9 +314,9 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function build(){let p=pool().filter(w=>!used.has(w));if(p.length<5){pool().forEach(w=>used.delete(w));p=pool().slice();}deck=shuffle(p);}
 function next(){if(!deck.length)build();cur=deck.pop();$("word").textContent=cur;fit();}
 
-function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));app.scrollTop=0;}
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));app.scrollTop=0;orient();}
 function fit(){const w=$("word"),p=$("play");if(!p.classList.contains("on"))return;const maxW=p.offsetWidth*.92,maxH=p.offsetHeight*.6;let f=Math.min(p.offsetHeight*.46,p.offsetWidth*.3);w.style.fontSize=f+"px";const k=Math.min(1,maxW/Math.max(1,w.scrollWidth),maxH/Math.max(1,w.offsetHeight));if(k<1){f=Math.max(28,Math.floor(f*k*.97));w.style.fontSize=f+"px";if(w.offsetHeight>maxH)w.style.fontSize=Math.max(28,Math.floor(f*.85))+"px";}}
-function orient(){const iw=window.innerWidth,ih=window.innerHeight,r=document.documentElement.style;const rot=ih>iw;app.classList.toggle("rot",rot);r.setProperty("--W",iw+"px");r.setProperty("--H",ih+"px");r.setProperty("--Wp",iw+"px");r.setProperty("--Hp",ih+"px");fit();}
+function orient(){const iw=window.innerWidth,ih=window.innerHeight,r=document.documentElement.style;const sc=document.querySelector(".scr.on");if(typeof app==="undefined")return;const rot=ih>iw&&!!sc&&/^(count|play|done)$/.test(sc.id);app.classList.toggle("rot",rot);r.setProperty("--W",iw+"px");r.setProperty("--H",ih+"px");r.setProperty("--Wp",iw+"px");r.setProperty("--Hp",ih+"px");fit();}
 const app=$("app");window.addEventListener("resize",orient);window.addEventListener("orientationchange",()=>setTimeout(orient,200));orient();
 function beep(f,ms,vol){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type="sine";g.gain.value=vol||.15;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+ms/1000);o.stop(ac.currentTime+ms/1000);}catch(e){}}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
