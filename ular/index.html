@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<script>
+/* Paparkan ralat di skrin supaya mudah dikesan dalam Apps Script */
+(function(){function bar(t){try{var d=document.getElementById("__err");if(!d){d=document.createElement("div");d.id="__err";d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99999;background:#c0392b;color:#fff;font:700 14px system-ui,sans-serif;padding:10px 14px;white-space:pre-wrap";(document.body||document.documentElement).appendChild(d)}d.textContent+=(d.textContent?"\n":"")+t}catch(e){}}
+window.addEventListener("error",function(e){bar("Ralat: "+e.message+(e.lineno?" (baris "+e.lineno+")":""))});
+window.addEventListener("load",function(){if(!window.__END)bar("Fail ini tidak lengkap (hujung fail hilang). Tampal semula keseluruhan fail dalam Apps Script.")});})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ular & Tangga Superbug</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@600;700&family=Bungee&display=swap" rel="stylesheet">
+<style>
+/* VOICE: meriah macam game show TV, ketegangan superbug, sorakan bila naik tangga
+   IDEA: papan ular dan tangga dalam arena neon di atas piring petri, kuman terapung di latar
+   PICTURE: papan 60 petak dalam bingkai emas bercahaya; bidak meluncur ikut tangga dan badan ular
+   COLOUR and TYPE: latar teal malam, magenta-ungu superbug, kayu madu, kuning soalan, hijau tangga; Bungee untuk tajuk, Fredoka nombor, Baloo 2 teks
+   LAYOUT: papan di kiri, panel di kanan (laptop/LCD); papan di atas, panel di bawah (potret) */
+:root{color-scheme:dark;--bg:#061f24;--bg2:#0d343b;--bg3:#134a52;--line:#1f5c64;--ink:#f6fbfa;--mut:#a9d2ce;--acc:#ff2e88;--pur:#8b2fd6;--ok:#2fd27a;--q:#ffc928;--gold:#f6c445;--dark:#0b2e33;--ds:86px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;user-select:none;-webkit-user-select:none;overflow-x:clip;background:radial-gradient(110% 80% at 35% 0%,#16606a 0%,#0a3036 45%,var(--bg) 75%)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* latar kuman terapung */
+.float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float svg{position:absolute;opacity:.13;filter:blur(1px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(40px,-60px) rotate(160deg)}}
+.wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,350px);gap:20px;padding:14px max(2vw,12px);min-height:100%;align-items:center;max-width:1440px;margin:0 auto}
+@media(max-width:880px){.wrap{grid-template-columns:minmax(0,1fr);align-items:start}}
+.bwrap{display:flex;justify-content:center}
+.frame{position:relative;width:min(100%,calc((100dvh - 56px)*1.667));padding:clamp(8px,1.2vw,14px);border-radius:30px;background:linear-gradient(145deg,#ffe28a,#e0a520 50%,#a86c06);box-shadow:0 0 0 3px rgba(255,214,102,.25),0 0 50px rgba(255,201,40,.25),0 24px 50px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.55)}
+.frame.shake{animation:shake2 .5s}
+.frame.glow{box-shadow:0 0 0 4px rgba(47,210,122,.6),0 0 70px rgba(47,210,122,.6),0 24px 50px rgba(0,0,0,.5)}
+@media(max-width:880px){.frame{width:100%}}
+.board{position:relative;aspect-ratio:5/3;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1fr);border-radius:20px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 3px rgba(0,0,0,.18)}
+.cell{position:relative;box-shadow:inset -3px -3px 0 rgba(0,0,0,.07),inset 2px 2px 0 rgba(255,255,255,.6)}
+.p0{background:#ffd6cf}.p1{background:#fff0bf}.p2{background:#ccf3e1}.p3{background:#d3eafc}.p4{background:#e6d9ff}
+.num{position:absolute;top:6%;left:7%;min-width:1.9em;height:1.9em;padding:0 .35em;border-radius:999px;background:rgba(255,255,255,.88);color:var(--dark);font:700 clamp(9px,1.05vw,15px)/1.9em Fredoka,"Baloo 2",sans-serif;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:1}
+.cell.q{background:radial-gradient(circle at 50% 55%,#ffe27a 0 30%,var(--q) 31%)}
+.cell.q .ic,.cell.m .ic{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(18px,2.8vw,40px)/1 Fredoka,sans-serif;color:#9a6a00;animation:bob 2.4s ease-in-out infinite}
+.cell.m{background:conic-gradient(from 0deg,#7cf0ff,#b98cff,#ff8ac6,#ffd36b,#7cf0ff)}
+.cell.m .ic{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cell.start{background:linear-gradient(160deg,#5fe0a0,#25b06b)}
+.cell.end{background:linear-gradient(160deg,#ff5ca6,#c8106a)}
+.cell .lab{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:700 clamp(9px,1.1vw,15px)/1 Fredoka,sans-serif;color:#fff;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cell.end svg,.cell.start svg{position:absolute;left:50%;top:48%;width:46%;transform:translate(-50%,-50%)}
+@keyframes bob{50%{transform:translateY(-6%)}}
+svg.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.pawn{position:absolute;width:6.6%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-60%);display:grid;place-items:center;font:700 clamp(13px,1.9vw,26px)/1 Fredoka,sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.3),0 12px 20px rgba(0,0,0,.35);transition:left .2s ease,top .2s ease;z-index:4;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.pawn.free{transition:none}
+.pawn.hop{animation:hop .2s ease}
+.pawn.shield{box-shadow:0 0 0 6px rgba(124,240,255,.55),0 0 26px 8px rgba(124,240,255,.8),0 12px 20px rgba(0,0,0,.35)}
+@keyframes hop{50%{transform:translate(-50%,-95%)}}
+.pop{position:absolute;z-index:5;transform:translate(-50%,-100%);font:700 clamp(22px,3vw,44px)/1 Fredoka,sans-serif;pointer-events:none;text-shadow:0 3px 0 rgba(0,0,0,.35);animation:rise 1.2s ease-out forwards}
+@keyframes rise{to{transform:translate(-50%,-260%);opacity:0}}
+/* panel */
+.panel{display:grid;gap:12px}
+.card{background:linear-gradient(180deg,rgba(19,74,82,.9),rgba(13,52,59,.9));border:1px solid var(--line);border-radius:22px;padding:14px 16px;backdrop-filter:blur(4px)}
+.head{display:flex;gap:12px;align-items:center}
+.head svg{width:58px;height:58px;flex:none;animation:wob 3s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(12deg) scale(1.06)}}
+h1{font:400 clamp(22px,2.3vw,30px)/1.05 Bungee,"Baloo 2",sans-serif;margin:0;background:linear-gradient(90deg,#ffe28a,#ff7ab8 55%,#c58cff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.sub{color:var(--mut);margin:4px 0 0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font:700 30px/1.1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mut);font-size:14px}
+#tm.low{color:var(--acc);animation:pulse 1s infinite}
+.dicebox{display:flex;align-items:center;gap:16px}
+.scene{width:var(--ds);height:var(--ds);perspective:600px;flex:none}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.face{position:absolute;inset:0;background:linear-gradient(145deg,#fff,#e3ecea);border-radius:18%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:15%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06),inset -4px -4px 0 rgba(0,0,0,.05)}
+.face i{width:68%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6aad,#c8106a);place-self:center;visibility:hidden}
+.face i.on{visibility:visible}
+.big{flex:1;min-height:var(--ds);border:0;border-radius:20px;background:linear-gradient(180deg,#ff4f9d,#e0136f);color:#fff;font:400 clamp(20px,1.8vw,26px)/1.1 Bungee,"Baloo 2",sans-serif;box-shadow:0 6px 0 #9b0d4f,0 0 24px rgba(255,46,136,.35)}
+.big:not(:disabled){animation:breathe 2s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 6px 0 #9b0d4f,0 0 40px rgba(255,46,136,.7)}}
+.big:disabled{filter:grayscale(.6);opacity:.5;cursor:default}
+.big:not(:disabled):active{transform:translateY(4px);box-shadow:0 2px 0 #9b0d4f}
+#msg{margin:10px 0 0;min-height:3em;font-size:18px}
+.rules{display:grid;gap:6px;font-size:15px;color:var(--mut);margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;align-items:center}
+.rules svg{width:26px;height:26px;flex:none}
+.ghost{min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(6,31,36,.6);font-weight:700}
+.keys{font-size:14px;color:var(--mut);margin:10px 0 0}
+.keys kbd{display:inline-block;min-width:1.8em;padding:0 .4em;border-radius:6px;background:var(--bg3);border:1px solid var(--line);color:var(--ink);font:700 .95em/1.6 Fredoka,sans-serif;text-align:center}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(3,18,21,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.box{background:var(--bg2);border-radius:28px;width:min(700px,100%);max-height:94dvh;overflow:auto;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+.ban{position:relative;padding:18px 20px 14px;border-radius:28px 28px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ban svg{width:76px;height:76px}
+.ban b{font:400 18px/1 Bungee,sans-serif;letter-spacing:.04em}
+.ban .cat{position:absolute;top:14px;left:16px;padding:2px 12px;border-radius:999px;background:rgba(0,0,0,.18);font-weight:700;font-size:14px}
+.ring{position:absolute;top:10px;right:14px;width:62px;height:62px}
+.ring circle{fill:none;stroke-width:7}
+.ring text{font:700 22px Fredoka,sans-serif;fill:#5a3d00}
+.in{padding:18px 24px 24px}
+.box h2{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.box p{font-size:clamp(18px,2vw,23px);margin:0 0 14px}
+.opts{display:grid;gap:10px;margin:8px 0 14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{min-height:58px;border-radius:16px;border:2px solid var(--line);background:var(--bg3);font-size:20px;font-weight:700;padding:8px 16px;text-align:left;transition:transform .1s}
+.opt:not(:disabled):hover{transform:translateY(-2px);border-color:var(--q)}
+.opts.two .opt{text-align:center;font-size:24px;min-height:80px}
+.opt .k{display:inline-block;min-width:1.6em;margin-right:.5em;border-radius:8px;background:rgba(255,255,255,.12);text-align:center;font-family:Fredoka,sans-serif}
+.opt.right{background:var(--ok);border-color:var(--ok);color:var(--dark)}
+.opt.wrong{background:#8a2a3a;border-color:#e0566e}
+.tahu{background:rgba(255,201,40,.1);border:1px dashed rgba(255,201,40,.5);border-radius:14px;padding:10px 14px;font-size:clamp(16px,1.6vw,20px);text-align:left;margin:0 0 14px;color:#ffe9a8}
+.go{min-height:58px;padding:8px 28px;border:0;border-radius:16px;background:linear-gradient(180deg,#ff4f9d,#e0136f);color:#fff;font-size:22px;font-weight:800;box-shadow:0 5px 0 #9b0d4f}
+.go.alt{background:var(--bg3);box-shadow:0 5px 0 #06252a}
+.cja{text-align:left;margin:4px auto 14px;max-width:900px;background:#0006;border-radius:12px;padding:6px 14px}.cja summary{cursor:pointer;font-weight:700;color:var(--mut);font-size:16px;padding:4px 0}.cja p{font-size:clamp(15px,1.2vw,20px);margin:6px 0 4px}
+.row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 14px}
+.chip{min-height:50px;min-width:58px;padding:6px 16px;border-radius:999px;border:3px solid var(--line);background:transparent;font-weight:800;font-size:19px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--dark)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.mk summary{cursor:pointer;font-weight:700;padding:8px 0}
+.mk td.t,.mk th.t{font-weight:800;color:#ffc928}
+.mk td.pd{cursor:pointer;text-decoration:underline dotted}
+.mkw{overflow-x:auto}
+th,td{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.me td{background:rgba(255,201,40,.12)}
+/* kesan */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:0}
+#flash.red{animation:fl .7s;background:radial-gradient(circle,transparent 30%,rgba(255,30,90,.55))}
+#flash.green{animation:fl .7s;background:radial-gradient(circle,transparent 30%,rgba(47,210,122,.5))}
+@keyframes fl{20%{opacity:1}}
+#intro{position:fixed;inset:0;z-index:15;display:none;place-items:center;background:rgba(3,18,21,.85)}
+#intro.on{display:grid}
+#intro b{font:400 min(34vw,46vh)/1 Bungee,sans-serif;background:linear-gradient(180deg,#ffe28a,#ff2e88);-webkit-background-clip:text;background-clip:text;color:transparent;animation:zoom .8s ease-out}
+@keyframes zoom{from{transform:scale(2.2);opacity:0}}
+@keyframes shake2{20%{transform:translate(-10px,4px) rotate(-1deg)}40%{transform:translate(9px,-4px) rotate(1deg)}60%{transform:translate(-6px,2px)}80%{transform:translate(4px,-2px)}}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@keyframes pulse{50%{opacity:.45}}
+/* laptop / LCD */
+@media(min-width:1200px) and (min-height:680px){
+:root{--ds:clamp(86px,6.5vw,120px)}
+.wrap{grid-template-columns:minmax(0,1fr) minmax(360px,26vw);gap:2vw;max-width:none;padding:2vh 2vw}
+.frame{width:min(100%,calc((100dvh - 4vh - 36px)*1.667))}
+h1{font-size:clamp(24px,1.9vw,38px)}.sub{font-size:clamp(14px,.95vw,18px)}
+.head svg{width:clamp(58px,4.5vw,84px);height:clamp(58px,4.5vw,84px)}
+.stats b{font-size:clamp(34px,2.8vw,56px)}.stats span{font-size:clamp(14px,1vw,19px)}
+#msg{font-size:clamp(18px,1.4vw,26px)}
+.rules{font-size:clamp(15px,1.05vw,20px)}.rules svg{width:clamp(26px,1.9vw,36px);height:clamp(26px,1.9vw,36px)}
+.card{padding:clamp(14px,1.1vw,22px) clamp(16px,1.3vw,26px)}
+.box{width:min(940px,92vw)}.box h2{font-size:clamp(30px,2.9vw,56px)}.box p{font-size:clamp(20px,1.7vw,32px)}
+.ban svg{width:clamp(76px,6vw,110px);height:clamp(76px,6vw,110px)}.ban b{font-size:clamp(18px,1.3vw,26px)}
+.ring{width:clamp(62px,5vw,90px);height:clamp(62px,5vw,90px)}
+.opt{min-height:clamp(58px,4.6vw,86px);font-size:clamp(20px,1.65vw,32px)}
+.opts.two .opt{font-size:clamp(24px,2.2vw,40px);min-height:clamp(80px,7vw,130px)}
+.tahu{font-size:clamp(16px,1.3vw,24px)}
+.go{min-height:clamp(58px,4.6vw,80px);font-size:clamp(22px,1.6vw,30px)}
+.chip{font-size:clamp(19px,1.4vw,26px);min-height:clamp(50px,3.8vw,68px)}
+.num{font-size:clamp(10px,.85vw,18px)}
+}
+@media(min-width:881px) and (max-height:860px){
+:root{--ds:76px}
+.panel{gap:8px}.card{padding:10px 14px}.sub{display:none}
+h1{font-size:clamp(20px,1.7vw,28px)}.head svg{width:50px;height:50px}
+.stats b{font-size:clamp(28px,2.4vw,40px)}
+.big{font-size:20px}
+#msg{margin-top:6px;min-height:2.6em;font-size:17px;line-height:1.3}
+.rules{gap:2px;font-size:14px;line-height:1.3}.rules svg{width:22px;height:22px}
+.ghost{min-height:40px;padding:4px 10px;font-size:15px}.keys{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.cube{transition:none}.pawn{transition:none}}
+</style>
+<style>[hidden]{display:none!important}
+.gashome{position:fixed;left:10px;bottom:10px;z-index:200;background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:12px;opacity:.5}
+.gashome:hover{opacity:1}
+.syncnote{margin-top:10px;font-size:15px;font-weight:700;color:var(--mut)}
+.syncnote.ok{color:#2fd27a}.syncnote.err{color:#ff8a80}
+.syncnote button,.sret{margin-left:8px;border:0;border-radius:8px;padding:4px 10px;font-weight:800;cursor:pointer}
+</style>
+<script>
+/* Versi dihoskan di luar Google (GitHub Pages). Markah dihantar terus ke Apps Script tanpa log masuk Google,
+   jadi ralat "akaun Google berganda" tidak berlaku. */
+window.HOSTED=true;window.GAS=true;
+window.EXEC_URL="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
+window.gasSave=function(st,g,data,cb){
+  var q=new URLSearchParams({st:String(st),g:String(g),fmt:"json"});
+  Object.keys(data||{}).forEach(function(k){q.set(k,data[k]===""?"":String(data[k]))});
+  var url=EXEC_URL+"?"+q.toString(),done=false;
+  function fin(r,e){if(done)return;done=true;cb&&cb(r,e)}
+  var t=setTimeout(function(){fin(null,"Tiada sambungan internet. Cuba lagi.")},20000);
+  fetch(url,{method:"GET",credentials:"omit",cache:"no-store",redirect:"follow"})
+    .then(function(res){return res.json()})
+    .then(function(j){clearTimeout(t);if(j&&j.ok)fin(j);else fin(null,(j&&j.error)||"Ralat tidak diketahui")})
+    .catch(function(){
+      /* Sandaran: hantar juga walaupun jawapan tidak dapat dibaca */
+      fetch(url,{method:"GET",mode:"no-cors",credentials:"omit",cache:"no-store"})
+        .then(function(){clearTimeout(t);var d=new Date();fin({ok:true,at:d.toTimeString().slice(0,8)})})
+        .catch(function(){clearTimeout(t);fin(null,"Tiada sambungan internet. Cuba lagi.")});
+    });
+};
+window.gasParams=function(cb){try{var p={};new URLSearchParams(location.search).forEach(function(v,k){p[k]=v});cb(p)}catch(e){cb({})}};
+window.gasHome=function(){};
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bug" viewBox="0 0 100 100"><g stroke="#ff2e88" stroke-width="6" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="94"/><line x1="6" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="94" y2="50"/><line x1="19" y1="19" x2="29" y2="29"/><line x1="71" y1="71" x2="81" y2="81"/><line x1="81" y1="19" x2="71" y2="29"/><line x1="29" y1="71" x2="19" y2="81"/></g><circle cx="50" cy="50" r="30" fill="#ff2e88"/><circle cx="40" cy="46" r="7" fill="#fff"/><circle cx="60" cy="46" r="7" fill="#fff"/><circle cx="41" cy="47" r="3.5" fill="#0b2e33"/><circle cx="59" cy="47" r="3.5" fill="#0b2e33"/><path d="M38 64q12-8 24 0" fill="none" stroke="#0b2e33" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="blob" viewBox="0 0 100 100"><path d="M50 8c18 0 22 14 34 20s10 26 0 36-14 28-34 28S22 82 14 70 4 44 14 32 32 8 50 8z" fill="#7cf0ff"/><circle cx="38" cy="40" r="6" fill="#0b2e33" opacity=".5"/><circle cx="62" cy="58" r="8" fill="#0b2e33" opacity=".4"/></symbol>
+  <symbol id="lad" viewBox="0 0 100 100"><g stroke="#8a5222" stroke-width="10" stroke-linecap="round"><line x1="30" y1="8" x2="30" y2="92"/><line x1="70" y1="8" x2="70" y2="92"/><line x1="30" y1="26" x2="70" y2="26"/><line x1="30" y1="50" x2="70" y2="50"/><line x1="30" y1="74" x2="70" y2="74"/></g><g stroke="#e9a85c" stroke-width="4" stroke-linecap="round"><line x1="28" y1="10" x2="28" y2="90"/><line x1="68" y1="10" x2="68" y2="90"/></g></symbol>
+  <symbol id="sna" viewBox="0 0 100 100"><path d="M78 22 C40 10 20 40 50 52 C80 64 60 92 22 84" fill="none" stroke="#5a0b46" stroke-width="18" stroke-linecap="round"/><path d="M78 22 C40 10 20 40 50 52 C80 64 60 92 22 84" fill="none" stroke="#ff2e88" stroke-width="11" stroke-linecap="round"/><circle cx="80" cy="22" r="13" fill="#ff2e88" stroke="#5a0b46" stroke-width="4"/><circle cx="76" cy="18" r="3.5" fill="#fff"/><circle cx="86" cy="20" r="3.5" fill="#fff"/></symbol>
+  <symbol id="que" viewBox="0 0 100 100"><path d="M50 4l11 18 20-6-4 21 19 9-16 14 9 19-21 1-4 21-14-15-14 15-4-21-21-1 9-19L4 56l19-9-4-21 20 6z" fill="#ffc928" stroke="#9a6a00" stroke-width="3"/><text x="50" y="66" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="44" fill="#6b4a00">?</text></symbol>
+  <symbol id="star" viewBox="0 0 100 100"><path d="M50 6l12 30 32 2-25 20 9 32-28-18-28 18 9-32L6 38l32-2z" fill="#fff" stroke="#8b2fd6" stroke-width="4" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="float" id="float"></div>
+
+<div class="wrap">
+  <div class="bwrap"><div class="frame" id="frame"><div class="board" id="board"><svg class="ov" id="ov"></svg><div class="pawn" id="pawn">A</div></div></div></div>
+  <div class="panel">
+    <div class="card head"><svg aria-hidden="true"><use href="#bug"/></svg><div><h1>Ular &amp; Tangga Superbug</h1><p class="sub">Stesen 3 · Treasure Hunt WAAW 2026, Hospital Setiu</p></div></div>
+    <div class="card stats">
+      <div><b id="tm">12:00</b><span>Masa</span></div>
+      <div><b id="pos">1</b><span>Petak / 60</span></div>
+      <div><b id="qs">0/0</b><span>Soalan betul</span></div>
+    </div>
+    <div class="card">
+      <div class="dicebox"><div class="scene"><div class="cube" id="cube"></div></div><button class="big" id="roll">Baling dadu</button></div>
+      <p id="msg">Pilih kumpulan dan tekan Mula.</p>
+    </div>
+    <div class="card"><ul class="rules">
+      <li><svg><use href="#lad"/></svg>Tangga: amalan baik, naik ke atas</li>
+      <li><svg><use href="#sna"/></svg>Ular superbug: turun dan lakukan cabaran</li>
+      <li><svg><use href="#que"/></svg>Soalan (20 saat): betul maju 2, salah undur 2</li>
+      <li><svg><use href="#star"/></svg>Kad Misteri: nasib baik atau buruk</li>
+      <li><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#ff2e88"/><path d="M30 52l14 14 26-30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>Mesti mendarat tepat di petak 60</li>
+    </ul></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="menuBtn">Menu &amp; rekod</button><button class="ghost" id="endBtn">Tamatkan pusingan</button><button class="ghost" id="fsBtn">Skrin penuh</button></div>
+    <p class="keys">Papan kekunci: <kbd>Space</kbd> baling dadu · <kbd>1</kbd>–<kbd>4</kbd> pilih jawapan · <kbd>Enter</kbd> teruskan · <kbd>F</kbd> skrin penuh</p>
+  </div>
+</div>
+
+<a class="gashome" id="gasHome" hidden target="_top">‹ Sistem permarkahan</a>
+<div class="modal on" id="setup"><div class="box">
+  <div class="ban" style="background:linear-gradient(160deg,#16606a,#0d343b)"><svg><use href="#bug"/></svg></div>
+  <div class="in">
+    <h2 style="font-family:Bungee,sans-serif;font-weight:400">Ular &amp; Tangga Superbug</h2>
+    <p style="color:var(--mut);font-size:18px">Sampai tepat di petak 60 sebelum masa tamat. Ahli bergilir-gilir membaling dadu. Tekan A–E untuk memilih kumpulan dan Enter untuk bermula.</p>
+    <div style="font-weight:700">Kumpulan</div>
+    <div class="chips" id="grp"></div>
+    <div style="font-weight:700">Masa</div>
+    <div class="chips" id="dur"></div>
+    <button class="go" id="start">Mula permainan</button>
+    <div class="syncnote" id="syncNote" hidden></div>
+    <div id="rec" style="margin-top:18px;text-align:left"></div>
+  </div>
+</div></div>
+
+<div class="modal" id="ev"><div class="box" id="evbox"></div></div>
+<div id="intro"><b id="introN">3</b></div>
+<div id="flash"></div>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const N=60,COLS=10,ROWS=6;
+const GROUPS=[["A","#e5484d","Merah"],["B","#3b82f6","Biru"],["C","#22a35a","Hijau"],["D","#e0a100","Kuning"],["E","#8b5cf6","Ungu"]];
+const LADDERS={3:[23,"Basuh tangan sebelum makan dan selepas ke tandas."],14:[34,"Habiskan dos antibiotik mengikut preskripsi doktor."],25:[45,"Pulangkan ubat lebihan ke farmasi."],32:[52,"Dapatkan vaksin untuk mencegah jangkitan."],39:[59,"Pakai pelitup muka ketika batuk atau selsema."]};
+const SNAKES={12:[9,"Buang ubat merata-rata."],22:[2,"Batuk tanpa menutup mulut."],33:[13,"Kongsi antibiotik dengan jiran."],37:[4,"Minta antibiotik untuk selsema."],41:[21,"Simpan antibiotik lebihan untuk lain kali."],51:[30,"Beli antibiotik tanpa preskripsi."],53:[48,"Makan antibiotik milik orang lain."],55:[26,"Berhenti makan antibiotik apabila berasa sihat."],58:[38,"Tidak basuh tangan selepas ke tandas."]};
+const QSQ=[2,6,9,17,18,21,28,29,36,40,44,45,48,52,59],MSQ=[5,13,24],QTIME=20;
+const CHAL=[["Seorang ahli tunjukkan 7 langkah membasuh tangan dalam 20 saat!", "1. Tapak tangan dengan tapak tangan · 2. Belakang tangan · 3. Celah jari · 4. Belakang jari · 5. Ibu jari · 6. Hujung jari dan kuku · 7. Pergelangan tangan. Berjaya jika ahli itu melakukan ketujuh-tujuh langkah mengikut urutan."], ["Jerit \"Tolak Superbug!\" beramai-ramai 3 kali!", "Berjaya jika semua ahli menjerit serentak dengan jelas sebanyak 3 kali."], ["Seorang ahli terangkan dalam 10 saat mengapa antibiotik tidak boleh dikongsi!", "Terima mana-mana satu: jenis dan dos antibiotik berbeza mengikut penyakit dan individu · penyakit orang lain mungkin bukan jangkitan bakteria · boleh menyebabkan alahan atau kesan sampingan · dos tidak lengkap menyebabkan bakteria menjadi rintang (superbug) · hanya doktor boleh memberi preskripsi."], ["Semua ahli buat aksi superbug paling garang selama 5 saat!", "Berjaya jika semua ahli membuat aksi dan kekal kaku selama 5 saat."], ["Sebut 3 cara mencegah jangkitan dalam 10 saat!", "Basuh tangan · guna hand sanitizer · dapatkan vaksin · pakai pelitup muka · tutup mulut ketika batuk atau bersin · masak makanan dengan sempurna · minum air masak · bersihkan permukaan · jangan kongsi barang peribadi · berehat di rumah apabila sakit."], ["Sebut 3 penyakit yang disebabkan virus dalam 10 saat!", "Selsema · influenza · COVID-19 · denggi · cacar air · campak · beguk · hepatitis B · HIV · penyakit tangan, kaki dan mulut (HFMD) · chikungunya · Zika · rabies · polio · rubella · kayap. (Bukan virus: batuk kering, tifoid, kolera.)"], ["Lakonkan: pesakit selsema meminta antibiotik, doktor menerangkan mengapa antibiotik tidak perlu!", "Berjaya jika 'doktor' menyebut sekurang-kurangnya satu: selsema disebabkan oleh virus · antibiotik tidak berkesan untuk virus · berehat dan minum banyak air · ubat untuk melegakan simptom · datang semula jika tidak sembuh · salah guna antibiotik menyebabkan superbug."], ["Sebut satu waktu wajib membersihkan tangan semasa merawat pesakit dalam 10 saat!", "Terima mana-mana satu: 1. Sebelum menyentuh pesakit · 2. Sebelum prosedur bersih atau aseptik · 3. Selepas berisiko terdedah kepada cecair badan · 4. Selepas menyentuh pesakit · 5. Selepas menyentuh persekitaran pesakit."]];
+const CARDS=[
+ {t:"Kad Bertuah",d:"Anda mengamalkan kebersihan tangan dengan baik. Maju 3 petak!",k:"fwd",n:3,c:"#2fd27a"},
+ {t:"Kad Superbug",d:"Anda terlupa membasuh tangan sebelum makan. Undur 3 petak!",k:"back",n:3,c:"#ff2e88"},
+ {t:"Baling Lagi",d:"Vaksin anda lengkap! Baling dadu sekali lagi.",k:"again",c:"#7cf0ff"},
+ {t:"Perisai Vaksin",d:"Anda kebal daripada ular superbug yang seterusnya!",k:"shield",c:"#7cf0ff"},
+ {t:"Soalan Bonus",d:"Jawab betul, maju 4 petak. Salah, tiada penalti.",k:"bonus",c:"#ffc928"},
+ {t:"Kad Superbug",d:"Anda mengambil antibiotik tanpa preskripsi. Undur 4 petak!",k:"back",n:4,c:"#ff2e88"}
+];
+/* Bank soalan: [jenis, kategori, soalan, jawapan betul, ...pilihan salah, penerangan] ; jenis "mf" = Mitos atau Fakta */
+const QB=[
+["p","Antibiotik","Antibiotik digunakan untuk merawat jangkitan yang disebabkan oleh...","Bakteria","Virus","Semua jenis kuman","Alahan","Antibiotik tidak berkesan terhadap jangkitan virus seperti selsema dan denggi."],
+["p","Antibiotik","Selsema biasa disebabkan oleh...","Virus","Bakteria","Kulat","Parasit","Selsema disebabkan oleh virus dan biasanya sembuh sendiri dengan rehat."],
+["p","Antibiotik","Bilakah antibiotik boleh dihentikan?","Selepas tamat tempoh yang diarahkan doktor","Apabila berasa sihat","Apabila demam kebah","Selepas 2 hari","Ambil antibiotik tepat seperti yang diarahkan oleh doktor atau ahli farmasi."],
+["p","Ubat","Ubat lebihan sepatutnya...","Dipulangkan ke farmasi","Disimpan untuk lain kali","Diberi kepada kawan","Dibuang ke dalam sinki","Farmasi boleh melupuskan ubat dengan selamat tanpa mencemarkan alam sekitar."],
+["p","Fakta AMR","AMR ialah singkatan bagi...","Antimicrobial Resistance","Antibiotic Medicine Rules","Advanced Medical Research","Acute Microbial Reaction","AMR bermaksud kerintangan antimikrob."],
+["p","Fakta AMR","Superbug ialah...","Kuman yang rintang terhadap banyak antibiotik","Serangga gergasi","Vaksin baharu","Vitamin yang sangat kuat","Superbug sukar dirawat kerana banyak antibiotik tidak lagi berkesan."],
+["p","Kebersihan","Berapa lama tangan perlu digosok dengan hand sanitizer?","20 hingga 30 saat","5 saat","2 minit","1 saat","Gosok sehingga tangan kering sepenuhnya."],
+["p","Kebersihan","Berapa lama WHO mengesyorkan kita membasuh tangan dengan sabun dan air?","40 hingga 60 saat","5 hingga 10 saat","3 minit","1 saat","Termasuk membasahkan, menyabun, menggosok, membilas dan mengeringkan tangan."],
+["p","One Health","One Health menghubungkan kesihatan...","Manusia, haiwan dan alam sekitar","Manusia sahaja","Hospital dan klinik","Doktor dan jururawat","AMR melibatkan manusia, haiwan, makanan dan alam sekitar."],
+["p","Antibiotik","Siapa yang boleh memberi preskripsi antibiotik?","Doktor atau pengamal perubatan berdaftar","Jiran","Kedai runcit","Rakan sekerja","Antibiotik ialah ubat terkawal yang memerlukan preskripsi."],
+["p","Pencegahan","Apakah cara terbaik untuk mengurangkan keperluan antibiotik?","Cegah jangkitan: kebersihan tangan dan vaksin","Makan antibiotik awal-awal","Minum air sejuk","Tidur lewat malam","Kurang jangkitan bermakna kurang antibiotik digunakan."],
+["p","Fakta AMR","Minggu Kesedaran AMR Sedunia (WAAW) disambut pada...","18 hingga 24 November","1 hingga 7 Mac","10 hingga 16 Ogos","25 hingga 31 Disember","WAAW disambut setiap tahun pada 18 hingga 24 November."],
+["p","Sejarah","Antibiotik pertama yang ditemui ialah...","Penisilin","Paracetamol","Aspirin","Insulin","Penisilin ditemui pada tahun 1928."],
+["p","Sejarah","Siapakah yang menemui penisilin?","Alexander Fleming","Louis Pasteur","Isaac Newton","Marie Curie","Alexander Fleming menemui penisilin pada tahun 1928."],
+["p","Ubat","Jika terlupa satu dos antibiotik, apakah yang patut dilakukan?","Rujuk ahli farmasi dan jangan gandakan dos","Gandakan dos seterusnya","Berhenti terus","Tukar ke ubat lain","Ahli farmasi boleh memberi panduan yang betul."],
+["p","Antibiotik","Demam denggi disebabkan oleh...","Virus","Bakteria","Kulat","Cacing","Denggi disebabkan oleh virus yang dibawa nyamuk Aedes, jadi antibiotik tidak membantu."],
+["p","Fakta AMR","Bakteria menjadi rintang terutamanya kerana...","Penggunaan antibiotik yang tidak betul","Minum air yang banyak","Bersenam","Makan sayur","Penyalahgunaan dan penggunaan berlebihan mempercepatkan kerintangan."],
+["p","Kebersihan","Antara 5 Saat Kebersihan Tangan WHO ialah...","Sebelum menyentuh pesakit","Selepas bangun tidur","Sebelum menonton TV","Selepas bersenam","Kelima-lima saat ini berkaitan dengan penjagaan pesakit."],
+["p","Situasi","Jangkitan tidak sembuh walaupun antibiotik sudah habis. Apakah yang patut dilakukan?","Jumpa doktor semula","Beli antibiotik lain sendiri","Gandakan dos","Abaikan sahaja","Doktor perlu menilai semula keadaan pesakit."],
+["p","Antibiotik","Kebanyakan sakit tekak disebabkan oleh...","Virus","Bakteria","Makanan pedas","Air sejuk","Kebanyakan sakit tekak sembuh sendiri tanpa antibiotik."],
+["p","Situasi","Mak Cik Siti sudah 2 hari selsema dan meminta antibiotik. Apakah nasihat terbaik?","Berehat dan minum air; antibiotik tidak membantu selsema","Beri antibiotik paling kuat","Pinjam ubat jiran","Makan antibiotik lama di rumah","Selsema disebabkan oleh virus."],
+["p","Situasi","Ali berasa sihat pada hari ketiga daripada 7 hari rawatan antibiotik. Apakah yang patut dilakukan?","Teruskan hingga habis seperti yang diarahkan doktor","Berhenti dan simpan baki","Beri baki kepada adik","Buang baki ke tong sampah","Ikut tempoh rawatan yang ditetapkan."],
+["p","Situasi","Abang anda ada antibiotik lebihan dan simptom anda sama dengannya. Patutkah anda mengambilnya?","Tidak, jumpa doktor dahulu","Ya, jimat masa","Ya, separuh dos","Ya, jika belum tamat tempoh","Antibiotik dipreskripsi khusus untuk pesakit dan jangkitan tertentu."],
+["p","Kebersihan","Bahan dalam hand sanitizer yang membunuh kuman ialah...","Alkohol","Gula","Garam","Air biasa","Hand sanitizer yang berkesan mengandungi alkohol."],
+["p","Kebersihan","Hand sanitizer berkesan jika kandungan alkohol sekurang-kurangnya...","60%","10%","30%","5%","Kandungan alkohol yang rendah kurang berkesan membunuh kuman."],
+["p","One Health","Bakteria rintang boleh merebak melalui...","Tangan, makanan, air dan alam sekitar","Telefon bimbit sahaja","Udara sejuk sahaja","Tidak boleh merebak","Oleh itu, kebersihan dan keselamatan makanan amat penting."],
+["p","Pencegahan","Vaksin membantu melawan AMR kerana...","Mencegah jangkitan, jadi kurang antibiotik digunakan","Membunuh semua bakteria","Menggantikan antibiotik","Menguatkan antibiotik","Pencegahan ialah senjata utama melawan AMR."],
+["p","Fakta AMR","MRSA ialah contoh...","Bakteria yang rintang antibiotik","Vaksin","Virus selsema","Vitamin","MRSA ialah Staphylococcus aureus yang rintang terhadap methicillin."],
+["p","Kebersihan","Langkah pertama dalam 7 langkah membasuh tangan ialah...","Gosok tapak tangan dengan tapak tangan","Gosok pergelangan tangan","Gosok kuku","Bilas tangan","Diikuti dengan belakang tangan, celah jari, belakang jari, ibu jari, hujung jari dan pergelangan."],
+["p","Situasi","Doktor tidak memberi antibiotik untuk batuk akibat virus. Mengapa?","Antibiotik tidak berkesan terhadap virus","Doktor kedekut","Stok habis","Antibiotik terlalu mahal","Doktor yang tidak memberi antibiotik tanpa perlu sedang melindungi anda."],
+["p","Ubat","Cara menyimpan ubat yang betul?","Di tempat sejuk, kering dan jauh dari kanak-kanak","Dalam kereta yang panas","Di dalam bilik mandi","Di atas dapur","Haba dan kelembapan boleh merosakkan ubat."],
+["p","Ubat","Antara kesan sampingan biasa antibiotik ialah...","Cirit-birit","Rambut tumbuh cepat","Penglihatan lebih tajam","Badan bertambah tinggi","Antibiotik juga membunuh bakteria baik di dalam usus."],
+["p","Situasi","Timbul ruam dan sesak nafas selepas makan antibiotik. Apakah yang patut dilakukan?","Dapatkan rawatan segera","Teruskan makan","Gandakan dos","Tunggu seminggu","Ini mungkin tanda alahan yang serius."],
+["p","Fakta AMR","Pertubuhan yang mengetuai kempen WAAW di peringkat global ialah...","WHO","FIFA","NASA","UNESCO","WHO bekerjasama dengan FAO, UNEP dan WOAH di bawah pendekatan One Health."],
+["p","Fakta AMR","Antimikrob merangkumi...","Antibiotik, antivirus, antikulat dan antiparasit","Antibiotik sahaja","Vitamin","Vaksin sahaja","Kerintangan boleh berlaku pada semua jenis kuman."],
+["p","Situasi","Bilakah jururawat di wad perlu membersihkan tangan?","Sebelum dan selepas menyentuh pesakit","Hanya apabila tangan nampak kotor","Sekali sehari","Hanya selepas makan","Ini mengelakkan kuman berpindah antara pesakit."],
+["p","One Health","Penggunaan antibiotik berlebihan dalam ternakan boleh...","Menyebarkan bakteria rintang","Menjadikan haiwan kebal terhadap virus","Menjadikan daging lebih sedap","Tiada kesan langsung","Bakteria rintang boleh sampai kepada manusia melalui makanan dan alam sekitar."],
+["p","Pencegahan","Pelitup muka membantu...","Mengurangkan penyebaran jangkitan pernafasan","Membunuh bakteria dalam badan","Menggantikan antibiotik","Menyembuhkan demam","Apabila kurang jangkitan merebak, kurang antibiotik diperlukan."],
+["mf","Mitos atau Fakta","Antibiotik boleh menyembuhkan selsema.",false,"Mitos. Selsema disebabkan oleh virus."],
+["mf","Mitos atau Fakta","Bakteria, bukan badan manusia, yang menjadi rintang terhadap antibiotik.",true,"Fakta. Bakterialah yang berubah dan menjadi kebal."],
+["mf","Mitos atau Fakta","Antibiotik lebihan boleh disimpan untuk kegunaan lain kali.",false,"Mitos. Pulangkan ubat lebihan ke farmasi."],
+["mf","Mitos atau Fakta","Hand sanitizer perlu digosok sehingga tangan kering.",true,"Fakta. Gosok selama 20 hingga 30 saat."],
+["mf","Mitos atau Fakta","Semua demam memerlukan antibiotik.",false,"Mitos. Banyak demam disebabkan virus."],
+["mf","Mitos atau Fakta","Haiwan juga boleh membawa bakteria yang rintang antibiotik.",true,"Fakta. Inilah sebabnya AMR ialah isu One Health."],
+["mf","Mitos atau Fakta","Antibiotik yang lebih mahal sentiasa lebih berkesan.",false,"Mitos. Pilihan antibiotik bergantung pada jenis jangkitan."],
+["mf","Mitos atau Fakta","Vaksin membantu mengurangkan penggunaan antibiotik.",true,"Fakta. Vaksin mencegah jangkitan."],
+["mf","Mitos atau Fakta","Berkongsi antibiotik dengan ahli keluarga adalah selamat jika simptomnya sama.",false,"Mitos. Simptom yang sama tidak semestinya jangkitan yang sama."],
+["mf","Mitos atau Fakta","AMR boleh menyebabkan jangkitan biasa sukar dirawat.",true,"Fakta. Jangkitan mudah boleh menjadi berbahaya."],
+["mf","Mitos atau Fakta","Antibiotik boleh membunuh virus jika diambil awal.",false,"Mitos. Antibiotik tidak berkesan terhadap virus."],
+["mf","Mitos atau Fakta","Basuh tangan ialah antara cara paling berkesan mencegah jangkitan.",true,"Fakta. Tangan bersih memutuskan rantaian jangkitan."],
+["mf","Mitos atau Fakta","Hingus berwarna hijau bermaksud antibiotik diperlukan.",false,"Mitos. Warna hingus tidak menentukan jangkitan bakteria."],
+["mf","Mitos atau Fakta","Penisilin ditemui oleh Alexander Fleming.",true,"Fakta. Ditemui pada tahun 1928."],
+["mf","Mitos atau Fakta","Berhenti makan antibiotik sebaik sahaja berasa sihat ialah amalan yang baik.",false,"Mitos. Ikut tempoh yang diarahkan doktor."],
+["mf","Mitos atau Fakta","AMR hanya berlaku di hospital.",false,"Mitos. AMR berlaku di komuniti, ladang dan alam sekitar."],
+["mf","Mitos atau Fakta","Membuang ubat ke dalam tandas boleh mencemarkan alam sekitar.",true,"Fakta. Pulangkan ubat ke farmasi."],
+["mf","Mitos atau Fakta","Bakteria rintang boleh merebak dari seorang ke seorang.",true,"Fakta. Melalui tangan, sentuhan dan permukaan."],
+["mf","Mitos atau Fakta","Antibiotik tidak mempunyai sebarang kesan sampingan.",false,"Mitos. Contohnya cirit-birit dan alahan."],
+["mf","Mitos atau Fakta","Memakai sarung tangan menggantikan keperluan membersihkan tangan.",false,"Mitos. Tangan tetap perlu dibersihkan sebelum dan selepas memakai sarung tangan."],
+["mf","Mitos atau Fakta","Sesiapa sahaja, tanpa mengira umur, boleh dijangkiti superbug.",true,"Fakta. AMR boleh menjejaskan semua orang."],
+["mf","Mitos atau Fakta","Kebanyakan sakit tekak sembuh sendiri tanpa antibiotik.",true,"Fakta. Kebanyakannya disebabkan oleh virus."],
+["mf","Mitos atau Fakta","Kerap makan antibiotik menjadikan badan kita kebal terhadap antibiotik.",false,"Mitos. Bakteria yang menjadi kebal, bukan badan kita."],
+["mf","Mitos atau Fakta","WAAW disambut setiap tahun pada bulan November.",true,"Fakta. Pada 18 hingga 24 November."],
+["p","Fakta AMR","Apakah maksud \u2018rintang\u2019 dalam AMR?","Kuman tidak lagi mati dengan ubat","Kuman mati lebih cepat","Ubat menjadi lebih murah","Pesakit menjadi kebal","Kuman yang rintang terus membiak walaupun diberi ubat."],
+["p","Ubat","Antibiotik sepatutnya diambil...","Pada waktu yang sama setiap hari seperti yang diarahkan","Apabila teringat sahaja","Semua sekali gus","Hanya pada waktu malam","Waktu yang tetap membantu ubat berfungsi dengan baik."],
+["p","Kebersihan","Bahagian tangan manakah yang paling kerap tertinggal semasa membasuh tangan?","Ibu jari, celah jari dan hujung jari","Tapak tangan","Belakang tangan","Lengan","Gosok semua bahagian mengikut 7 langkah."],
+["p","Fakta AMR","Apakah yang akan berlaku jika antibiotik tidak lagi berkesan?","Pembedahan dan rawatan biasa menjadi lebih berisiko","Semua penyakit hilang","Ubat menjadi lebih murah","Tiada kesan","Jangkitan selepas pembedahan atau bersalin menjadi sukar dirawat."],
+["p","One Health","Selain hospital, AMR juga boleh berlaku di...","Ladang, sungai dan komuniti","Angkasa lepas sahaja","Tiada tempat lain","Kedai buku sahaja","Bakteria rintang ditemui di banyak tempat."],
+["p","Kebersihan","Sebelum makan, kita patut...","Basuh tangan dengan sabun","Lap tangan pada baju","Tiup tangan","Tidak perlu apa-apa","Tangan membawa kuman ke mulut."],
+["p","Pencegahan","Ketika batuk atau bersin, tutup mulut dengan...","Tisu atau lengan baju","Tapak tangan","Tidak perlu ditutup","Topi","Tapak tangan akan menyebarkan kuman ke permukaan lain."],
+["p","Pencegahan","Tisu yang telah digunakan patut...","Dibuang ke dalam tong sampah bertutup, kemudian basuh tangan","Disimpan dalam poket","Dibuang di lantai","Diguna semula","Ini mengurangkan penyebaran kuman."],
+["p","Situasi","Kawan anda membeli antibiotik dalam talian tanpa preskripsi. Apakah nasihat anda?","Jumpa doktor untuk rawatan yang betul","Beli lebih banyak","Kongsi dengan keluarga","Makan dua kali ganda","Antibiotik tanpa preskripsi mungkin salah jenis, salah dos atau palsu."],
+["p","Situasi","Anak demam selsema dan nenek menyuruh anda memberi antibiotik lebihan. Apakah yang patut dilakukan?","Rujuk doktor, jangan guna antibiotik lebihan","Beri separuh dos","Ikut cakap nenek","Campur dengan susu","Selsema disebabkan oleh virus, dan antibiotik lebihan tidak sesuai."],
+["p","Antibiotik","Mengapakah doktor kadangkala mengambil sampel (kultur) sebelum memilih antibiotik?","Untuk mengenal pasti bakteria dan antibiotik yang sesuai","Untuk koleksi makmal","Untuk melambatkan rawatan","Untuk mengira darah sahaja","Antibiotik yang tepat lebih berkesan dan mengurangkan kerintangan."],
+["p","One Health","Makanan yang tidak dimasak dengan sempurna boleh...","Menyebarkan bakteria, termasuk yang rintang","Menambah vitamin","Membunuh kuman","Tiada risiko langsung","Masak makanan dengan sempurna, terutamanya daging dan telur."],
+["p","Kebersihan","Sabun membantu kerana...","Menanggalkan kotoran dan kuman dari kulit","Menjadikan tangan wangi sahaja","Membunuh virus dalam badan","Menggantikan vaksin","Gosokan dengan sabun dan bilasan air menyingkirkan kuman."],
+["p","Fakta AMR","Siapakah yang boleh membantu melawan AMR?","Semua orang","Doktor sahaja","Saintis sahaja","Kerajaan sahaja","Setiap orang ada peranan, dari rumah hinggalah ke hospital."],
+["p","Fakta AMR","Warna kempen WAAW yang dipromosikan oleh WHO ialah...","Biru","Merah jambu","Hijau","Kuning","WHO mengajak semua \u201cGo Blue\u201d sempena WAAW."],
+["p","Situasi","Tiada sabun di tandas awam. Apakah alternatif terbaik?","Guna hand sanitizer beralkohol","Lap pada seluar","Tidak perlu apa-apa","Tiup tangan","Hand sanitizer ialah pilihan apabila sabun dan air tiada."],
+["p","One Health","Antibiotik untuk haiwan ternakan sepatutnya digunakan...","Hanya untuk merawat haiwan sakit atas nasihat doktor veterinar","Untuk membesarkan haiwan dengan cepat","Setiap hari dalam makanan","Tanpa sebarang kawalan","Penggunaan berhemat dalam ternakan melindungi manusia juga."],
+["p","Situasi","Jiran anda menyimpan ubat lama yang sudah tamat tempoh. Apakah nasihat anda?","Pulangkan ke farmasi untuk dilupuskan","Makan sebelum terlalu lama","Buang ke dalam longkang","Beri kepada orang lain","Ubat tamat tempoh mungkin tidak berkesan atau tidak selamat."],
+["mf","Mitos atau Fakta","Antibiotik boleh menjejaskan bakteria baik di dalam usus.",true,"Fakta. Inilah sebabnya antibiotik boleh menyebabkan cirit-birit."],
+["mf","Mitos atau Fakta","Membasuh tangan dengan air sahaja sama berkesan dengan menggunakan sabun.",false,"Mitos. Sabun membantu menanggalkan kuman dengan lebih baik."],
+["mf","Mitos atau Fakta","Vaksin hanya untuk kanak-kanak.",false,"Mitos. Orang dewasa dan warga emas juga memerlukan vaksin."],
+["mf","Mitos atau Fakta","Doktor boleh menolak memberi antibiotik jika tidak diperlukan.",true,"Fakta. Ini untuk keselamatan pesakit dan mencegah AMR."],
+["mf","Mitos atau Fakta","Hand sanitizer sesuai digunakan apabila tangan nampak kotor.",false,"Mitos. Apabila tangan kotor, basuh dengan sabun dan air."],
+["mf","Mitos atau Fakta","AMR menyebabkan lebih sejuta kematian di seluruh dunia setiap tahun.",true,"Fakta. Kajian global menganggarkan lebih sejuta kematian setahun berpunca terus daripada AMR."],
+["mf","Mitos atau Fakta","Antibiotik ialah ubat tahan sakit.",false,"Mitos. Antibiotik melawan bakteria, bukan melegakan sakit."],
+["mf","Mitos atau Fakta","Membersihkan permukaan yang kerap disentuh membantu mencegah jangkitan.",true,"Fakta. Contohnya tombol pintu, telefon dan meja."],
+["p","Antibiotik","Antara berikut, yang manakah biasanya jangkitan bakteria?","Jangkitan saluran kencing","Selsema","Denggi","Cacar air","Jangkitan saluran kencing biasanya disebabkan oleh bakteria dan perlu dirawat oleh doktor."],
+["p","Antibiotik","Cacar air disebabkan oleh...","Virus","Bakteria","Kulat","Alahan","Antibiotik tidak merawat cacar air."],
+["p","Ubat","Di manakah tempat terbaik untuk mendapatkan nasihat tentang ubat?","Ahli farmasi atau doktor","Media sosial","Jiran","Iklan","Ahli farmasi sedia menerangkan cara mengambil ubat dengan betul."],
+["p","Ubat","Apakah tujuan label pada botol ubat?","Memberi arahan dos dan cara pengambilan","Sebagai hiasan","Menunjukkan nama kedai sahaja","Tiada tujuan","Baca label sebelum mengambil ubat."],
+["p","Ubat","Antibiotik sirap untuk kanak-kanak perlu...","Disukat dengan penyukat yang betul","Dituang agak-agak","Dicampur dalam sebotol susu","Diberi sesuka hati","Dos yang tepat penting untuk keberkesanan dan keselamatan."],
+["p","Fakta AMR","Siapakah yang paling berisiko jika dijangkiti superbug?","Warga emas, bayi dan pesakit yang lemah imun","Atlet sahaja","Tiada siapa","Pelajar sahaja","Golongan ini lebih sukar melawan jangkitan."],
+["p","Situasi","Anda melawat pesakit yang batuk teruk di wad. Apakah yang patut dilakukan?","Bersihkan tangan dan pakai pelitup muka","Bersalam dengan semua pesakit","Duduk di atas katil pesakit","Kongsi makanan dengan pesakit","Ini melindungi anda dan pesakit lain."],
+["p","Antibiotik","Bilakah seseorang perlu mengambil antibiotik?","Apabila doktor mengesahkan jangkitan bakteria dan memberi preskripsi","Setiap kali demam","Setiap kali batuk","Untuk mencegah selsema","Antibiotik hanya untuk jangkitan bakteria yang disahkan."],
+["mf","Mitos atau Fakta","Jangkitan saluran kencing biasanya disebabkan oleh bakteria.",true,"Fakta. Doktor akan menentukan rawatan yang sesuai."],
+["mf","Mitos atau Fakta","Antibiotik boleh mencegah selsema jika diambil awal.",false,"Mitos. Selsema disebabkan oleh virus."],
+["mf","Mitos atau Fakta","Kuman boleh hidup di atas permukaan seperti tombol pintu.",true,"Fakta. Oleh itu, kebersihan tangan dan permukaan amat penting."],
+["mf","Mitos atau Fakta","Ubat herba boleh menggantikan antibiotik untuk jangkitan bakteria yang serius.",false,"Mitos. Jangkitan bakteria yang serius perlu dirawat oleh doktor."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let grp="A",dur=12,pos=1,qOk=0,qAll=0,end=0,tick=null,busy=false,playing=false,rec=[],startT=0,ac=null,qTimer=null,shield=false,again=false,rx=0,ry=0,fails=0;
+let qdeck=[];try{qdeck=JSON.parse(localStorage.getItem("utsq3")||"[]")||[]}catch(e){qdeck=[]}
+function nextQ(){if(!qdeck.length)qdeck=shuffle(QB.map((_,i)=>i));const i=qdeck.pop();try{localStorage.setItem("utsq3",JSON.stringify(qdeck))}catch(e){}return QB[i];}
+
+/* latar */
+(()=>{const f=$("float");const spots=[[6,12,90,"bug"],[82,8,130,"blob"],[70,78,110,"bug"],[12,70,150,"blob"],[45,90,80,"bug"],[92,48,70,"blob"],[30,30,60,"blob"]];
+f.innerHTML=spots.map(([x,y,s,id],i)=>`<svg style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-duration:${20+i*4}s;animation-delay:-${i*3}s"><use href="#${id}"/></svg>`).join("");})();
+
+function sq(n){const r=Math.floor((n-1)/COLS);let c=(n-1)%COLS;if(r%2)c=COLS-1-c;return{c,r:ROWS-1-r};}
+function center(n,W,H){const {c,r}=sq(n);return[(c+.5)*W/COLS,(r+.5)*H/ROWS];}
+function buildBoard(){
+  const html=[];
+  for(let row=0;row<ROWS;row++)for(let col=0;col<COLS;col++){
+    const rb=ROWS-1-row;const n=rb*COLS+(rb%2?COLS-col:col+1);
+    let cls="cell p"+((row*3+col)%5),inner=`<span class="num">${n}</span>`;
+    if(QSQ.includes(n)){cls+=" q";inner+=`<span class="ic">?</span>`;}
+    if(MSQ.includes(n)){cls="cell m";inner+=`<span class="ic">&#9733;</span>`;}
+    if(n===1){cls="cell start";inner+=`<svg viewBox="0 0 100 100"><path d="M20 50h50M52 30l20 20-20 20" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lab">MULA</span>`;}
+    if(n===N){cls="cell end";inner+=`<svg viewBox="0 0 100 100"><path d="M50 8l34 12v26c0 22-15 38-34 46C31 84 16 68 16 46V20z" fill="#fff"/><path d="M34 50l12 12 22-26" fill="none" stroke="#c8106a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lab">TAMAT</span>`;}
+    html.push(`<div class="${cls}">${inner}</div>`);
+  }
+  $("board").insertAdjacentHTML("afterbegin",html.join(""));
+}
+function draw(){
+  const s=$("ov"),W=s.clientWidth,H=s.clientHeight,cw=W/COLS;if(!W)return;/*60 petak*/
+  let defs=`<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="${cw*.04}" dy="${cw*.06}" stdDeviation="${cw*.03}" flood-color="#000" flood-opacity=".3"/></filter>
+  <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#e9a85c"/><stop offset=".5" stop-color="#c47a35"/><stop offset="1" stop-color="#8a5222"/></linearGradient></defs>`,out="";
+  for(const [a,[t]] of Object.entries(LADDERS)){
+    const [x1,y1]=center(+a,W,H),[x2,y2]=center(t,W,H);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy*cw*.17,ny=ux*cw*.17;
+    const ax=x1-ux*cw*.18,ay=y1-uy*cw*.18,bx=x2+ux*cw*.18,by=y2+uy*cw*.18;
+    let rungs="";const k=Math.max(4,Math.round(L/(cw*.3)));for(let i=1;i<k;i++){const px=ax+(bx-ax)*i/k,py=ay+(by-ay)*i/k;rungs+=`<line x1="${px+nx}" y1="${py+ny}" x2="${px-nx}" y2="${py-ny}"/>`;}
+    out+=`<g filter="url(#sh)" stroke-linecap="round"><g stroke="#6b3d16" stroke-width="${cw*.075}">${rungs}</g><g stroke="#d99450" stroke-width="${cw*.04}">${rungs}</g>
+    <g stroke="#6b3d16" stroke-width="${cw*.1}"><line x1="${ax+nx}" y1="${ay+ny}" x2="${bx+nx}" y2="${by+ny}"/><line x1="${ax-nx}" y1="${ay-ny}" x2="${bx-nx}" y2="${by-ny}"/></g>
+    <g stroke="url(#wood)" stroke-width="${cw*.065}"><line x1="${ax+nx}" y1="${ay+ny}" x2="${bx+nx}" y2="${by+ny}"/><line x1="${ax-nx}" y1="${ay-ny}" x2="${bx-nx}" y2="${by-ny}"/></g>
+    <g stroke="#ffd8a3" stroke-width="${cw*.018}" opacity=".8"><line x1="${ax+nx*1.08}" y1="${ay+ny*1.08}" x2="${bx+nx*1.08}" y2="${by+ny*1.08}"/><line x1="${ax-nx*.92}" y1="${ay-ny*.92}" x2="${bx-nx*.92}" y2="${by-ny*.92}"/></g></g>`;
+  }
+  let gi=0;
+  for(const [h,[t]] of Object.entries(SNAKES)){
+    const [x1,y1]=center(+h,W,H),[x2,y2]=center(t,W,H);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),bend=cw*.24,px=-dy/L*bend,py=dx/L*bend;
+    const d=`M${x1},${y1} C${x1+dx*.3+px},${y1+dy*.3+py} ${x1+dx*.55-px},${y1+dy*.55-py} ${x1+dx*.78+px*.6},${y1+dy*.78+py*.6} S${x2-dx*.05},${y2-dy*.05} ${x2},${y2}`;
+    const id="sg"+(gi++);
+    defs+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#8b2fd6"/></linearGradient>`;
+    const hr=cw*.17,ang=Math.atan2(dy,dx),fx=Math.cos(ang),fy=Math.sin(ang),ex=-fy*hr*.48,ey=fx*hr*.48,tx=x1-fx*hr,ty=y1-fy*hr;
+    out+=`<g filter="url(#sh)"><g fill="none" stroke-linecap="round"><path d="${d}" stroke="#4a0a3c" stroke-width="${cw*.19}"/><path data-h="${h}" d="${d}" stroke="url(#${id})" stroke-width="${cw*.13}"/>
+    <path d="${d}" stroke="#ffd1e6" stroke-width="${cw*.045}" stroke-dasharray="0 ${cw*.16}" opacity=".9"/></g>
+    <path d="M${tx},${ty} l${-fx*hr*.6-fy*hr*.25},${-fy*hr*.6+fx*hr*.25} M${tx},${ty} l${-fx*hr*.6+fy*hr*.25},${-fy*hr*.6-fx*hr*.25}" stroke="#e5132f" stroke-width="${cw*.025}" stroke-linecap="round"/>
+    <ellipse cx="${x1}" cy="${y1}" rx="${hr*1.1}" ry="${hr*.95}" transform="rotate(${ang*180/Math.PI} ${x1} ${y1})" fill="#ff2e88" stroke="#4a0a3c" stroke-width="${cw*.03}"/>
+    <circle cx="${x1+ex}" cy="${y1+ey}" r="${hr*.32}" fill="#fff"/><circle cx="${x1-ex}" cy="${y1-ey}" r="${hr*.32}" fill="#fff"/>
+    <circle cx="${x1+ex-fx*hr*.08}" cy="${y1+ey-fy*hr*.08}" r="${hr*.16}" fill="#0b2e33"/><circle cx="${x1-ex-fx*hr*.08}" cy="${y1-ey-fy*hr*.08}" r="${hr*.16}" fill="#0b2e33"/></g>`;
+  }
+  s.innerHTML=defs+out;placePawn(false);
+}
+function setPawnXY(x,y){const p=$("pawn");p.style.left=x+"px";p.style.top=y+"px";}
+function placePawn(h){const s=$("ov"),[x,y]=center(pos,s.clientWidth,s.clientHeight),p=$("pawn");setPawnXY(x,y);if(h){p.classList.remove("hop");void p.offsetWidth;p.classList.add("hop");}}
+function pawnXY(){const p=$("pawn");return[parseFloat(p.style.left)||0,parseFloat(p.style.top)||0];}
+function slide(fn,ms){return new Promise(res=>{const p=$("pawn");p.classList.add("free");const t0=performance.now();
+  const f=now=>{let t=Math.min(1,(now-t0)/ms);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;const [x,y]=fn(e);setPawnXY(x,y);if(t<1)requestAnimationFrame(f);else{p.classList.remove("free");res();}};requestAnimationFrame(f);});}
+async function climb(from,to){const s=$("ov"),W=s.clientWidth,H=s.clientHeight,[x1,y1]=center(from,W,H),[x2,y2]=center(to,W,H);
+  arp([523,659,784,1047],90);await slide(t=>[x1+(x2-x1)*t,y1+(y2-y1)*t],1000);pos=to;placePawn(false);stats();}
+async function slither(h,to){const path=$("ov").querySelector(`path[data-h="${h}"]`);if(!path){pos=to;placePawn(false);return;}
+  const L=path.getTotalLength();slide2();await slide(t=>{const pt=path.getPointAtLength(L*t);return[pt.x,pt.y];},1500);pos=to;placePawn(false);stats();}
+function slide2(){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(600,ac.currentTime);o.frequency.exponentialRampToValueAtTime(90,ac.currentTime+1.4);g.gain.value=.07;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.5);o.stop(ac.currentTime+1.5);}catch(e){}}
+function popText(t,c){const [x,y]=pawnXY(),d=document.createElement("div");d.className="pop";d.style.left=x+"px";d.style.top=y+"px";d.style.color=c;d.textContent=t;$("board").appendChild(d);setTimeout(()=>d.remove(),1300);}
+function flash(c){const f=$("flash");f.className="";void f.offsetWidth;f.className=c;}
+function shake(){const f=$("frame");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");}
+function glow(){const f=$("frame");f.classList.add("glow");setTimeout(()=>f.classList.remove("glow"),900);}
+
+/* dadu 3D */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const FACES=[[1,"translateZ(var(--h))"],[6,"rotateY(180deg) translateZ(var(--h))"],[3,"rotateY(90deg) translateZ(var(--h))"],[4,"rotateY(-90deg) translateZ(var(--h))"],[5,"rotateX(90deg) translateZ(var(--h))"],[2,"rotateX(-90deg) translateZ(var(--h))"]];
+const SHOW={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],5:[-90,0],2:[90,0]};
+function buildDie(){$("cube").innerHTML=FACES.map(([v,tf])=>`<div class="face" style="transform:${tf}">${[...Array(9)].map((_,i)=>`<i class="${PIPS[v].includes(i)?"on":""}"></i>`).join("")}</div>`).join("");sizeDie();}
+function sizeDie(){const c=$("cube");c.style.setProperty("--h",(c.offsetWidth/2)+"px");}
+function showDie(v,spin){const [x,y]=SHOW[v];const k=spin?2+Math.floor(Math.random()*2):0;
+  rx=Math.round(rx/360)*360+360*k+x;ry=Math.round(ry/360)*360+360*k+y;$("cube").style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
+
+/* bunyi */
+function beep(f,ms,type,vol){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.value=vol||.12;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+ms/1000);o.stop(ac.currentTime+ms/1000);}catch(e){}}
+function arp(fs,gap){fs.forEach((f,i)=>setTimeout(()=>beep(f,180,"triangle"),i*gap));}
+/* konfeti */
+const cv=$("fx"),cx=cv.getContext("2d");let parts=[],raf=0;
+function sizeFx(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";}
+function confetti(n,ox,oy){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const cols=["#ff2e88","#ffc928","#2fd27a","#7cf0ff","#c58cff","#fff"];const d=devicePixelRatio;
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(4+Math.random()*9)*d;parts.push({x:(ox??innerWidth/2)*d,y:(oy??innerHeight/2)*d,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6*d,r:(4+Math.random()*6)*d,c:cols[i%cols.length],rot:Math.random()*6,vr:Math.random()*.3-.15,life:90+Math.random()*60});}
+  if(!raf)raf=requestAnimationFrame(tickFx);}
+function tickFx(){cx.clearRect(0,0,cv.width,cv.height);const d=devicePixelRatio;parts=parts.filter(p=>p.life>0);
+  for(const p of parts){p.vy+=.25*d;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=Math.min(1,p.life/30);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore();}
+  raf=parts.length?requestAnimationFrame(tickFx):0;}
+function boardPt(){const r=$("board").getBoundingClientRect(),[x,y]=pawnXY();return[r.left+x,r.top+y];}
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function stats(){$("pos").textContent=pos;$("qs").textContent=qOk+"/"+qAll;}
+function say(t){$("msg").textContent=t;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+
+function banner(kind,cat){
+  if(kind==="lad")return `<div class="ban" style="background:linear-gradient(160deg,#3be38f,#16924f);color:#06331b"><svg><use href="#lad"/></svg><b>Tangga</b></div>`;
+  if(kind==="sna")return `<div class="ban" style="background:linear-gradient(160deg,#ff4f9d,#8b2fd6);color:#fff"><svg><use href="#sna"/></svg><b>Awas Superbug!</b></div>`;
+  if(kind==="que")return `<div class="ban" style="background:linear-gradient(160deg,#ffe27a,#ffb800);color:#5a3d00"><span class="cat">${esc(cat||"")}</span><svg><use href="#que"/></svg><b>Soalan</b><svg class="ring" viewBox="0 0 70 70"><circle cx="35" cy="35" r="29" stroke="rgba(0,0,0,.15)"/><circle id="rg" cx="35" cy="35" r="29" stroke="#c8106a" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="0" transform="rotate(-90 35 35)"/><text id="rgt" x="35" y="43" text-anchor="middle">${QTIME}</text></svg></div>`;
+  if(kind==="mys")return `<div class="ban" style="background:conic-gradient(from 90deg,#7cf0ff,#b98cff,#ff8ac6,#ffd36b,#7cf0ff);color:#2a0b4a"><svg><use href="#star"/></svg><b>Kad Misteri</b></div>`;
+  return `<div class="ban" style="background:linear-gradient(160deg,#16606a,#0d343b)"><svg><use href="#bug"/></svg></div>`;
+}
+function modal(html){const m=$("ev");$("evbox").innerHTML=html;m.classList.add("on");return new Promise(res=>{m.onclick=e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)res(b);};});}
+function closeModal(){$("ev").classList.remove("on");$("ev").onclick=null;clearInterval(qTimer);}
+
+async function walk(steps){for(let i=0;i<steps&&playing&&pos<N;i++){pos++;placePawn(true);beep(480+pos*8,55);await wait(210);}}
+async function back(steps){for(let i=0;i<steps&&playing&&pos>1;i++){pos--;placePawn(true);beep(300,55);await wait(190);}}
+
+async function landEvents(skipM){
+  if(!playing)return;
+  if(pos===N)return finish(true);
+  if(LADDERS[pos]){const [t,txt]=LADDERS[pos];arp([523,659,784],80);glow();flash("green");
+    await modal(`${banner("lad")}<div class="in"><h2>${esc(txt)}</h2><p>Amalan baik! Naik ke petak ${t}.</p><button class="go" data-a="1">Naik tangga</button></div>`);
+    closeModal();const from=pos;const [bx,by]=boardPt();confetti(60,bx,by);await climb(from,t);popText("+"+(t-from),"#2fd27a");await wait(500);return tailEvent();}
+  if(SNAKES[pos]){const [t,txt]=SNAKES[pos];
+    if(shield){shield=false;$("pawn").classList.remove("shield");arp([880,1175],100);
+      await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Tetapi Perisai Vaksin melindungi anda! Kekal di petak ${pos}.</p><button class="go" data-a="1">Hebat!</button></div>`);closeModal();return;}
+    shake();flash("red");beep(140,600,"sawtooth",.1);const ci=Math.floor(Math.random()*CHAL.length);const [ch,chA]=CHAL[ci];
+    const b=await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Amalan salah! Turun ke petak ${t}.</p><p style="color:var(--q)"><b>Cabaran:</b> ${esc(ch)}</p><p style="font-size:16px;color:var(--mut)">Fasilitator menentukan keputusan. Jika gagal, kumpulan undur 3 petak lagi.</p><p style="font-size:14px;color:var(--mut);margin:2px 0 12px">Cabaran no. ${ci+1}</p><div class="row2"><button class="go" data-a="ok">1 · Cabaran berjaya</button><button class="go alt" data-a="fail">2 · Gagal</button></div></div>`);
+    closeModal();const from=pos;await slither(from,t);popText("-"+(from-t),"#ff2e88");
+    if(b.dataset.a==="fail"){fails++;say("Cabaran gagal. Undur 3 petak lagi.");await wait(400);await back(3);stats();}
+    if(!playing||!QSQ.includes(pos))return;await wait(500);return question(2,false,false,"\u{1F340} Peluang Kedua! Jawab betul untuk maju 2 petak. Salah, tiada penalti.");}
+  if(QSQ.includes(pos))return question(2,true,false);
+  if(MSQ.includes(pos)&&!skipM)return mystery();
+}
+async function tailEvent(){if(!playing)return;if(QSQ.includes(pos))return question(2,true,false);if(MSQ.includes(pos))return mystery();}
+async function mystery(){
+  const c=CARDS[Math.floor(Math.random()*CARDS.length)];arp([660,880,660,990],90);
+  await modal(`${banner("mys")}<div class="in"><h2 style="color:${c.c}">${esc(c.t)}</h2><p>${esc(c.d)}</p><button class="go" data-a="1">Teruskan</button></div>`);closeModal();
+  if(c.k==="fwd"){const [bx,by]=boardPt();confetti(40,bx,by);popText("+"+c.n,"#2fd27a");await walk(Math.min(c.n,N-pos));stats();if(pos===N)return finish(true);await landEvents(true);}
+  else if(c.k==="back"){shake();popText("-"+c.n,"#ff2e88");await back(c.n);stats();await landEvents(true);}
+  else if(c.k==="again"){again=true;}
+  else if(c.k==="shield"){shield=true;$("pawn").classList.add("shield");}
+  else if(c.k==="bonus"){await question(4,false,true);}
+}
+async function question(gain,penal,chain,tag){
+  const Q=nextQ();const mf=Q[0]==="mf";let opts,right,exp;
+  if(mf){opts=["Mitos","Fakta"];right=Q[3]?"Fakta":"Mitos";exp=Q[4];}
+  else{right=Q[3];opts=shuffle([Q[3],Q[4],Q[5],Q[6]]);exp=Q[7];}
+  const p=modal(`${banner("que",Q[1])}<div class="in">${tag?`<p style="color:#2fd27a;font-weight:800;margin:0 0 6px">${tag}</p>`:""}<h2 style="font-size:clamp(24px,2.9vw,46px)">${mf?"Mitos atau Fakta?<br>":""}${mf?"&ldquo;"+esc(Q[2])+"&rdquo;":esc(Q[2])}</h2><div class="opts ${mf?"two":""}">${opts.map((x,i)=>`<button class="opt" data-a="${i}"><span class="k">${i+1}</span>${esc(x)}</button>`).join("")}</div></div>`);
+  const t0=Date.now();
+  const timeout=new Promise(res=>{qTimer=setInterval(()=>{const left=QTIME*1000-(Date.now()-t0),f=Math.max(0,left/(QTIME*1000));const rg=$("rg"),rt=$("rgt");if(rg)rg.setAttribute("stroke-dashoffset",182.2*(1-f));if(rt){const s=Math.ceil(left/1000);if(rt.textContent!=String(Math.max(0,s))){rt.textContent=Math.max(0,s);if(s<=5&&s>0)beep(700,70);}}if(left<=0){clearInterval(qTimer);res(null);}},100);});
+  const b=await Promise.race([p,timeout]);clearInterval(qTimer);
+  if(!playing)return;
+  const ok=!!b&&opts[+b.dataset.a]===right;qAll++;if(ok)qOk++;stats();
+  $("evbox").querySelectorAll(".opt").forEach((el,i)=>{if(opts[i]===right)el.classList.add("right");else if(el===b)el.classList.add("wrong");el.disabled=true;});
+  if(ok){arp([784,988,1319],80);const r=$("evbox").getBoundingClientRect();confetti(70,r.left+r.width/2,r.top+60);}else beep(180,400,"square",.08);
+  const res=ok?`Betul! Maju ${gain} petak.`:(b?"Salah.":"Masa tamat.")+(penal?` Undur 2 petak.`:" Tiada penalti.");
+  $("evbox").querySelector(".in").insertAdjacentHTML("beforeend",`<p><b>${res}</b></p><div class="tahu"><b>Tahukah anda?</b> ${esc(exp)}</div><button class="go" data-a="go">Teruskan</button>`);
+  await new Promise(r=>{$("ev").onclick=e=>{if(e.target.closest('[data-a="go"]'))r();};});
+  closeModal();
+  if(ok){popText("+"+gain,"#2fd27a");await walk(Math.min(gain,N-pos));}else if(penal){popText("-2","#ff2e88");await back(2);}
+  stats();if(pos===N)return finish(true);
+  if(chain&&ok)await landEvents(true);
+}
+async function roll(){
+  if(busy||!playing)return;busy=true;$("roll").disabled=true;
+  const v=1+Math.floor(Math.random()*6);showDie(v,true);
+  for(let i=0;i<8;i++){beep(260+i*45,40,"square",.05);await wait(110);}
+  await wait(150);
+  const room=N-pos;
+  if(v<=room){say(`Dadu ${v}! Bergerak ${v} petak.`);await walk(v);}
+  else{say(`Dadu ${v}. Terlebih ${v-room}, berpatah balik!`);await walk(room);await wait(150);await back(v-room);}
+  stats();await landEvents();
+  busy=false;
+  if(playing){$("roll").disabled=false;if(again){again=false;say("Baling lagi! Ahli yang sama membaling sekali lagi.");}else say(`Petak ${pos}. Ahli seterusnya, baling dadu!`);}
+}
+function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function loop(){const left=end-Date.now();$("tm").textContent=fmt(left);$("tm").classList.toggle("low",left<=60000);if(left<=0)finish(false);}
+function mA(p){return p>=60?10:p>=50?8:p>=40?6:p>=30?4:p>=20?2:1;}
+function mB(ok,all){if(!all)return 3;const x=ok*100/all;return x>=90?6:x>=75?5:x>=60?4:x>=45?3:x>=30?2:1;}
+function mC(f){return !f?2:f===1?1:0;}
+function marks(r){const a=mA(r.pos),b=mB(r.qOk,r.qAll),c=mC(r.fails||0),d=(r.pen===0||r.pen===1||r.pen===2)?r.pen:null;return{a,b,c,d,t:a+b+c+(d??0)};}
+function rank(){return rec.slice().sort((x,y)=>(marks(y).t-marks(x).t)||(y.won-x.won)||(x.won?x.ms-y.ms:0)||(y.pos-x.pos));}
+function finish(won){
+  if(!playing)return;playing=false;clearInterval(tick);busy=false;$("roll").disabled=true;closeModal();
+  const used=Date.now()-startT;
+  rec=rec.filter(r=>r.g!==grp);rec.push({g:grp,pos,qOk,qAll,fails,won,ms:won?used:0,t:won?fmt(used):"-"});save();
+  if(won){arp([523,659,784,1047,1319],120);confetti(220);setTimeout(()=>confetti(160),600);}else beep(260,800,"triangle",.15);
+  const me=rec.find(r=>r.g===grp);
+  modal(`${banner("")}<div class="in"><h2 style="font-family:Bungee,sans-serif;font-weight:400">${won?"Superbug ditewaskan!":"Masa tamat!"}</h2>
+  <p>Kumpulan ${esc(grp)} · Petak ${pos}/${N} · Soalan betul ${qOk}/${qAll} · Cabaran gagal ${fails}${won?" · Siap dalam "+fmt(used):""}</p>
+  <p style="color:var(--q);font-size:18px"><b>Fasilitator:</b> berapa orang ahli yang tidak terlibat (membaling dadu dan menjawab)?</p>
+  <div class="row2"><button class="go pen" data-a="p2">1 · Semua terlibat</button><button class="go alt pen" data-a="p1">2 · 1–2 ahli tidak terlibat</button><button class="go alt pen" data-a="p0">3 · 3 ahli atau lebih tidak terlibat</button></div></div>`).then(b=>{me.pen=+b.dataset.a.slice(1);save();autoSave(me);closeModal();openSetup();});
+  say(won?"Tahniah! Kumpulan berjaya sampai ke petak 60.":"Masa tamat.");
+}
+function save(){try{localStorage.setItem("uts4",JSON.stringify(rec))}catch(e){}}
+try{rec=JSON.parse(localStorage.getItem("uts4")||"[]")||[]}catch(e){rec=[]}
+function chips(el,items,get,set){
+  el.innerHTML=items.map(([v,t,c])=>`<button class="chip" data-v="${v}" ${c?`style="border-color:${c}"`:""}>${t}</button>`).join("");
+  const sync=()=>el.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(get()))));
+  el.onclick=e=>{const b=e.target.closest(".chip");if(b){set(b.dataset.v);sync();}};sync();
+}
+function renderRec(){
+  const rows=rank();
+  $("rec").innerHTML=rows.length?`<details class="mk"><summary>Markah kumpulan (untuk fasilitator)</summary><div class="mkw"><table><thead><tr><th>#</th><th>Kumpulan</th><th class="n">Petak</th><th class="n">Soalan</th><th class="n">Gagal</th><th class="n">Masa</th><th class="n">A /10</th><th class="n">B /6</th><th class="n">C /2</th><th class="n">D /2</th><th class="n t">Jumlah /20</th>${GAS?'<th>Sistem</th>':''}</tr></thead><tbody>${rows.map((r,i)=>{const m=marks(r);return `<tr class="${r.g===grp?"me":""}"><td>${i+1}</td><td>${esc(r.g)}</td><td class="n">${r.pos}${r.won?" ✓":""}</td><td class="n">${r.qOk}/${r.qAll}</td><td class="n">${r.fails||0}</td><td class="n">${esc(r.t)}</td><td class="n">${m.a}</td><td class="n">${m.b}</td><td class="n">${m.c}</td><td class="n pd" data-g="${esc(r.g)}" title="Klik untuk ubah">${m.d??"?"}</td><td class="n t">${m.t}${m.d===null?"+?":""}</td>${GAS?`<td>${r.ss==="ok"?"✓":r.ss==="busy"?"…":r.ss==="err"?`⚠️<button class="sret" data-retry="${esc(r.g)}">Cuba lagi</button>`:"–"}</td>`:""}</tr>`}).join("")}</tbody></table></div><p style="font-size:14px;color:var(--mut);margin:6px 0">A kedudukan · B ketepatan soalan · C cabaran ular · D penglibatan (klik nombor D untuk mengubahnya). Jika seri: kumpulan yang tamat lebih cepat, kemudian yang berada di petak lebih tinggi.</p><button class="ghost" id="clr">Padam rekod</button></details>`:"";
+  const det=$("rec").querySelector("details");if(det&&renderRec.open)det.open=true;if(det)det.ontoggle=()=>{renderRec.open=det.open;};
+  $("rec").querySelectorAll(".pd").forEach(td=>td.onclick=()=>{const r=rec.find(x=>x.g===td.dataset.g);if(!r)return;r.pen=r.pen===2?1:r.pen===1?0:2;save();renderRec();autoSave(r);});
+  $("rec").querySelectorAll("[data-retry]").forEach(b=>b.onclick=e=>{e.stopPropagation();autoSave(rec.find(x=>x.g===b.dataset.retry));});
+  const c=$("clr");if(c)c.onclick=()=>{if(confirmClr()){const gs=rec.map(r=>r.g);rec=[];save();renderRec();
+    if(GAS&&gs.length){let left=gs.length,bad=0;note("Memadam markah dalam sistem permarkahan…","");gs.forEach(g=>gasSave(3,g,{a:"",b:"",c:"",d:""},(r)=>{if(!r)bad++;if(--left===0)note(bad?"⚠️ "+bad+" kumpulan gagal dipadam dalam sistem permarkahan. Cuba lagi.":"✓ Rekod dan markah dalam sistem permarkahan telah dipadam.",bad?"err":"ok");}));}}};
+}
+let clrT=0;function confirmClr(){const c=$("clr");if(Date.now()-clrT<3000)return true;clrT=Date.now();c.textContent=GAS?"Tekan sekali lagi (rekod dan sistem permarkahan akan dikosongkan)":"Tekan sekali lagi untuk padam";setTimeout(()=>{if($("clr"))$("clr").textContent="Padam rekod";},3000);return false;}
+function autoSave(r){
+  if(!GAS||!r||!(r.pen===0||r.pen===1||r.pen===2))return;
+  const m=marks(r);r.ss="busy";renderRec();note("Menyimpan markah Kumpulan "+r.g+" ke sistem permarkahan…","");
+  gasSave(3,r.g,{a:m.a,b:m.b,c:m.c,d:m.d},(res,err)=>{r.ss=res?"ok":"err";save();renderRec();
+    if(res)note("✓ Markah Kumpulan "+r.g+" telah disimpan ke sistem permarkahan.","ok");
+    else{note("⚠️ Markah Kumpulan "+r.g+" gagal disimpan: "+err,"err");const b=document.createElement("button");b.textContent="Cuba lagi";b.onclick=()=>autoSave(r);$("syncNote").appendChild(b);}
+  });
+}
+function note(t,cls){const n=$("syncNote");n.hidden=!GAS;n.className="syncnote"+(cls?" "+cls:"");n.textContent=t;}
+function openSetup(){renderRec.open=false;renderRec();$("setup").classList.add("on");}
+chips($("grp"),GROUPS.map(([g,c])=>[g,g,c]),()=>grp,v=>{grp=v});
+gasHome($("gasHome"));
+if(GAS)note("Markah disimpan automatik ke sistem permarkahan selepas fasilitator memilih tahap penglibatan.","");
+gasParams(p=>{const g=String(p.g||"").toUpperCase();if(/^[A-E]$/.test(g)&&!playing){grp=g;chips($("grp"),GROUPS.map(([x,c])=>[x,x,c]),()=>grp,v=>{grp=v});}});
+chips($("dur"),[10,12,15].map(d=>[d,d+" minit"]),()=>dur,v=>{dur=+v});
+async function intro(){const el=$("intro"),n=$("introN");el.classList.add("on");
+  for(const t of ["3","2","1","MULA!"]){n.textContent=t;n.style.animation="none";void n.offsetWidth;n.style.animation="";beep(t==="MULA!"?988:523,t==="MULA!"?400:150,"triangle");await wait(t==="MULA!"?700:800);}
+  el.classList.remove("on");}
+$("start").onclick=async()=>{
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();}catch(e){}
+  const g=GROUPS.find(x=>x[0]===grp);const p=$("pawn");p.textContent=grp;p.style.background=`radial-gradient(circle at 35% 30%,#fff6 0 18%,transparent 19%),${g[1]}`;
+  pos=1;qOk=0;qAll=0;fails=0;shield=false;again=false;p.classList.remove("shield");stats();placePawn(false);
+  $("setup").classList.remove("on");await intro();
+  playing=true;busy=false;$("roll").disabled=false;
+  startT=Date.now();end=startT+dur*60000;clearInterval(tick);tick=setInterval(loop,250);loop();
+  say(`Kumpulan ${grp} (${g[2]}) mula! Ahli pertama, baling dadu.`);
+};
+$("roll").onclick=roll;
+$("menuBtn").onclick=()=>{if(playing)return say("Tamatkan pusingan dahulu untuk ke menu.");openSetup();};
+$("endBtn").onclick=()=>{if(playing&&!busy)finish(false);};
+function fs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch(e){}}
+$("fsBtn").onclick=fs;
+document.addEventListener("keydown",e=>{
+  if(e.repeat)return;const k=e.key;
+  if(k==="f"||k==="F"){fs();return;}
+  if($("intro").classList.contains("on"))return;
+  if($("setup").classList.contains("on")){
+    const g=GROUPS.find(x=>x[0]===k.toUpperCase());
+    if(g&&k.length===1){$("grp").querySelector(`[data-v="${g[0]}"]`).click();return;}
+    if(k==="Enter"){e.preventDefault();$("start").click();}return;}
+  if($("ev").classList.contains("on")){
+    const bs=[...$("evbox").querySelectorAll("[data-a]")].filter(b=>!b.disabled);
+    if(/^[1-9]$/.test(k)){const b=bs[+k-1];if(b){e.preventDefault();b.click();}return;}
+    if(k==="Enter"||k===" "){e.preventDefault();if(bs.length&&!bs[0].classList.contains("opt")&&!bs[0].classList.contains("pen"))bs[0].click();}
+    return;}
+  if(k===" "||k==="Enter"){e.preventDefault();roll();}
+});
+buildBoard();buildDie();showDie(1,false);$("roll").disabled=true;sizeFx();
+addEventListener("resize",()=>{sizeFx();sizeDie();});
+const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
+}
+</script>
+<script>window.__END=1</script>
+</body>
+</html>
