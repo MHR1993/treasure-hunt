@@ -167,6 +167,7 @@ details.sync input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:
 #cats{display:grid;grid-template-columns:repeat(2,1fr)}#cats .chip{min-width:0;white-space:nowrap}
 
 /* ===== Tema WAAW #GoBlue ===== */
+.gch .rc{position:absolute;top:-7px;right:-6px;font-style:normal;font-size:11px;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;background:#2fe3b0;color:#05221d;box-shadow:0 0 10px rgba(47,227,176,.6)}
 #menu{padding-bottom:calc(22px + var(--tick,0px))!important}
 .ghost{border-color:rgba(95,208,255,.4)!important;background:rgba(8,40,96,.45)!important}
 .ghost:hover{box-shadow:0 0 16px rgba(95,208,255,.35)}
@@ -269,7 +270,7 @@ window.gasHome=function(){};
   <div class="stack">
     <button class="big" id="go">Mula pusingan <span id="rnum">1</span><small id="rgrp">Pilih kumpulan dahulu</small></button>
     <div class="card">
-      <div class="row"><p class="lbl"><i>3</i>Rekod pusingan</p><button class="ghost" id="reset">Kumpulan baharu</button></div>
+      <div class="row"><p class="lbl"><i>3</i>Rekod pusingan</p><button class="ghost" id="reset">Kosongkan semua rekod</button></div>
       <div id="rec"></div>
       <button class="peek" id="peek" type="button">Tekan &amp; tahan untuk lihat markah (fasilitator)</button>
       <button class="ghost wipe" id="wipe" type="button" hidden>Padam markah kumpulan ini</button>
@@ -406,12 +407,18 @@ function finish(){
 }
 const WEBAPP_DEFAULT="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
 let grp="",sent=false,wurl="";
-try{const r=JSON.parse(localStorage.getItem("husR")||"null");if(r){rounds=(Array.isArray(r.rounds)?r.rounds:[]).filter(x=>x&&x.ok>=0&&x.ok<=60).slice(0,6);grp=r.grp||"";sent=!!r.sent;(r.used||[]).forEach(w=>used.add(w));}}catch(e){}
+let byG={};const cleanR=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.ok>=0&&x.ok<=60).slice(0,6);
+try{const r=JSON.parse(localStorage.getItem("husR")||"null");if(r){grp=r.grp||"";(r.used||[]).forEach(w=>used.add(w));
+  if(r.by&&typeof r.by==="object"){Object.keys(r.by).forEach(g=>{if(/^[A-E]$/.test(g))byG[g]={rounds:cleanR(r.by[g].rounds),sent:!!r.by[g].sent}})}
+  else if(grp&&r.rounds){byG[grp]={rounds:cleanR(r.rounds),sent:!!r.sent}}
+  if(grp&&byG[grp]){rounds=byG[grp].rounds;sent=byG[grp].sent;}}}catch(e){}
+/* tukar kumpulan: simpan rekod kumpulan semasa, muat rekod kumpulan yang dipilih */
+function switchGroup(g){if(grp)byG[grp]={rounds,sent};grp=g;const s=byG[g]||{rounds:[],sent:false};rounds=s.rounds;sent=s.sent;}
 try{wurl=localStorage.getItem("husUrl")||WEBAPP_DEFAULT}catch(e){wurl=WEBAPP_DEFAULT}
 const okUrl=u=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(u);
-function keep(){try{localStorage.setItem("husR",JSON.stringify({rounds,grp,sent,used:[...used]}))}catch(e){}}
+function keep(){try{if(grp)byG[grp]={rounds,sent};localStorage.setItem("husR",JSON.stringify({by:byG,grp,used:[...used]}))}catch(e){}}
 function renderSend(){
-  $("grps").innerHTML=[["A","Merah"],["B","Biru"],["C","Hijau"],["D","Kuning"],["E","Ungu"]].map(([g,w])=>`<button class="gch" data-g="${g}" style="--gc:var(--${g})" aria-pressed="${g===grp}"><b>${g}</b><small>${w}</small></button>`).join("");
+  $("grps").innerHTML=[["A","Merah"],["B","Biru"],["C","Hijau"],["D","Kuning"],["E","Ungu"]].map(([g,w])=>`<button class="gch" data-g="${g}" style="--gc:var(--${g})" aria-pressed="${g===grp}"><b>${g}</b><small>${w}</small>${(()=>{const n=(g===grp?rounds:(byG[g]&&byG[g].rounds)||[]).length;return n?`<em class="rc">${n}/6</em>`:""})()}</button>`).join("");
   const tOk=rounds.reduce((a,r)=>a+r.ok,0),a=$("send");
   const ready=okUrl(wurl)&&grp&&rounds.length;
   a.setAttribute("aria-disabled",ready?"false":"true");
@@ -469,7 +476,7 @@ $("play").addEventListener("pointercancel",()=>{drag=null;});
 $("undo").addEventListener("click",e=>{e.stopPropagation();undo();});
 $("zok").addEventListener("click",()=>{if(swiped){swiped=false;return;}mark(true);});
 $("zskip").addEventListener("click",()=>{if(swiped){swiped=false;return;}mark(false);});
-$("reset").addEventListener("click",()=>{if(rounds.length&&!confirmReset())return;rounds=[];used.clear();grp="";sent=false;saveState={s:"",msg:""};render();});
+$("reset").addEventListener("click",()=>{if(Object.values(byG).some(x=>x.rounds&&x.rounds.length)&&!confirmReset())return;byG={};rounds=[];used.clear();grp="";sent=false;saveState={s:"",msg:""};render();});
 let wipeT=0;
 $("wipe").addEventListener("click",()=>{
   const w=$("wipe");
@@ -479,13 +486,13 @@ $("wipe").addEventListener("click",()=>{
     gasSave(2,g,{betul:""},(r,err)=>{saveState=r?{s:"ok",msg:"✓ Markah Kumpulan "+g+" telah dipadam dalam sistem permarkahan."}:{s:"err",msg:"⚠️ Gagal memadam: "+err};showSave();});}
   else{saveState={s:"",msg:""};render();}
 });
-let resetT=0;function confirmReset(){if(Date.now()-resetT<3000){resetT=0;$("reset").textContent="Kumpulan baharu";return true}resetT=Date.now();$("reset").textContent="Tekan sekali lagi";setTimeout(()=>{$("reset").textContent="Kumpulan baharu"},3000);return false}
-$("grps").addEventListener("click",e=>{const b=e.target.closest(".gch");if(!b)return;grp=b.dataset.g;sent=false;saveState={s:"",msg:""};render();$("grps").classList.remove("need");autoSave();});
+let resetT=0;function confirmReset(){if(Date.now()-resetT<3000){resetT=0;$("reset").textContent="Kosongkan semua rekod";return true}resetT=Date.now();$("reset").textContent="Tekan sekali lagi";setTimeout(()=>{$("reset").textContent="Kosongkan semua rekod"},3000);return false}
+$("grps").addEventListener("click",e=>{const b=e.target.closest(".gch");if(!b)return;if(b.dataset.g===grp)return;switchGroup(b.dataset.g);saveState={s:"",msg:""};render();$("grps").classList.remove("need");if(rounds.length&&!sent)autoSave();});
 $("send").addEventListener("click",()=>{if($("send").getAttribute("aria-disabled")==="true")return;sent=true;setTimeout(render,50);});
 $("wsave").addEventListener("click",()=>{const u=$("wurl").value.trim();if(u&&!okUrl(u)){$("wstat").textContent="Pautan tidak sah. Ia mesti bermula dengan https:\/\/script.google.com/ dan berakhir dengan /exec.";return;}wurl=u;try{localStorage.setItem("husUrl",u)}catch(e){}render();});
 document.addEventListener("keydown",e=>{if(!$("play").classList.contains("on"))return;if(e.key==="ArrowRight")mark(true);if(e.key==="ArrowLeft")mark(false);});
 /* Pautan ke sistem permarkahan tidak dipaparkan: peserta guna pautan yang sama. */
-gasParams(p=>{const g=String(p.g||"").toUpperCase();if(/^[A-E]$/.test(g)&&g!==grp&&!rounds.length){grp=g;render();}});
+gasParams(p=>{const g=String(p.g||"").toUpperCase();if(/^[A-E]$/.test(g)&&g!==grp){switchGroup(g);render();}});
 document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&lock){try{lock=await navigator.wakeLock.request("screen")}catch(e){}}});
 render();
 }
