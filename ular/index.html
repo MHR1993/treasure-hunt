@@ -581,7 +581,7 @@ function finish(won){
   const used=Date.now()-startT;
   rec=rec.filter(r=>r.g!==grp);rec.push({g:grp,pos,qOk,qAll,fails,won,ms:won?used:0,t:won?fmt(used):"-"});save();
   if(won){arp([523,659,784,1047,1319],120);confetti(220);setTimeout(()=>confetti(160),600);}else beep(260,800,"triangle",.15);
-  const me=rec.find(r=>r.g===grp);
+  const me=rec.find(r=>r.g===grp);autoSave(me);
   modal(`${banner("")}<div class="in"><h2 style="font-family:Bungee,sans-serif;font-weight:400">${won?"Superbug ditewaskan!":"Masa tamat!"}</h2>
   <p>Kumpulan ${esc(grp)} · Petak ${pos}/${N} · Soalan betul ${qOk}/${qAll} · Cabaran gagal ${fails}${won?" · Siap dalam "+fmt(used):""}</p>
   <p style="color:var(--q);font-size:18px"><b>Fasilitator:</b> berapa orang ahli yang tidak terlibat (membaling dadu dan menjawab)?</p>
@@ -606,9 +606,11 @@ function renderRec(){
 }
 let clrT=0;function confirmClr(){const c=$("clr");if(Date.now()-clrT<3000)return true;clrT=Date.now();c.textContent=GAS?"Tekan sekali lagi (rekod dan sistem permarkahan akan dikosongkan)":"Tekan sekali lagi untuk padam";setTimeout(()=>{if($("clr"))$("clr").textContent="Padam rekod";},3000);return false;}
 function autoSave(r){
-  if(!GAS||!r||!(r.pen===0||r.pen===1||r.pen===2))return;
+  if(!GAS||!r)return;
+  const hasD=(r.pen===0||r.pen===1||r.pen===2);
   const m=marks(r);r.ss="busy";renderRec();note("Menyimpan markah Kumpulan "+r.g+" ke sistem permarkahan…","");
-  gasSave(3,r.g,{a:m.a,b:m.b,c:m.c,d:m.d},(res,err)=>{r.ss=res?"ok":"err";save();renderRec();
+  const data=hasD?{a:m.a,b:m.b,c:m.c,d:m.d}:{a:m.a,b:m.b,c:m.c};
+  gasSave(3,r.g,data,(res,err)=>{r.ss=res?"ok":"err";save();renderRec();
     if(res)note("✓ Markah Kumpulan "+r.g+" telah disimpan ke sistem permarkahan.","ok");
     else{note("⚠️ Markah Kumpulan "+r.g+" gagal disimpan: "+err,"err");const b=document.createElement("button");b.textContent="Cuba lagi";b.onclick=()=>autoSave(r);$("syncNote").appendChild(b);}
   });
@@ -617,7 +619,8 @@ function note(t,cls){const n=$("syncNote");n.hidden=!GAS;n.className="syncnote"+
 function openSetup(){renderRec.open=false;renderRec();$("setup").classList.add("on");}
 chips($("grp"),GROUPS.map(([g,c])=>[g,g,c]),()=>grp,v=>{grp=v});
 gasHome($("gasHome"));
-if(GAS)note("Markah disimpan automatik ke sistem permarkahan selepas fasilitator memilih tahap penglibatan.","");
+if(GAS)note("Markah A, B dan C disimpan automatik bila pusingan tamat; D disimpan selepas fasilitator memilih tahap penglibatan.","");
+if(GAS)setTimeout(()=>{(rec||[]).filter(r=>r&&r.ss!=="ok").forEach(r=>autoSave(r));},1500);
 gasParams(p=>{const g=String(p.g||"").toUpperCase();if(/^[A-E]$/.test(g)&&!playing){grp=g;chips($("grp"),GROUPS.map(([x,c])=>[x,x,c]),()=>grp,v=>{grp=v});}});
 chips($("dur"),[10,12,15].map(d=>[d,d+" minit"]),()=>dur,v=>{dur=+v});
 async function intro(){const el=$("intro"),n=$("introN");el.classList.add("on");
@@ -634,7 +637,7 @@ $("start").onclick=async()=>{
 };
 $("roll").onclick=roll;
 $("menuBtn").onclick=()=>{if(playing)return say("Tamatkan pusingan dahulu untuk ke menu.");openSetup();};
-$("endBtn").onclick=()=>{if(playing&&!busy)finish(false);};
+$("endBtn").onclick=()=>{if(!playing)return say("Tiada pusingan yang sedang berjalan.");if(busy){busy=false;closeModal();}finish(false);};
 function fs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch(e){}}
 $("fsBtn").onclick=fs;
 document.addEventListener("keydown",e=>{
