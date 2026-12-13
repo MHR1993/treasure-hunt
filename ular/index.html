@@ -189,6 +189,7 @@ h1{background:none;-webkit-background-clip:initial;background-clip:initial;color
 .go{box-shadow:0 5px 0 #9b0d4f,0 0 30px rgba(255,46,136,.45)}
 .wtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .wtags .capsule{margin:0 2px}
+.go.lock.armed{outline:3px solid #ffc928;outline-offset:2px;animation:lkp .5s ease-in-out infinite alternate}@keyframes lkp{to{filter:brightness(1.25)}}
 </style>
 <style>[hidden]{display:none!important}
 .gashome{position:fixed;left:10px;bottom:10px;z-index:200;background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:12px;opacity:.5}
@@ -510,7 +511,7 @@ function banner(kind,cat){
   if(kind==="mys")return `<div class="ban" style="background:conic-gradient(from 90deg,#7cf0ff,#b98cff,#ff8ac6,#ffd36b,#7cf0ff);color:#2a0b4a"><svg><use href="#star"/></svg><b>Kad Misteri</b></div>`;
   return `<div class="ban" style="background:linear-gradient(160deg,#0d5cc4,#04245e)"><svg><use href="#bug"/></svg></div>`;
 }
-function modal(html){const m=$("ev");$("evbox").innerHTML=html;m.classList.add("on");return new Promise(res=>{m.onclick=e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)res(b);};});}
+function modal(html){const m=$("ev");$("evbox").innerHTML=html;m.classList.add("on");return new Promise(res=>{m.onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;/* butang berkunci (keputusan fasilitator): mesti ditekan dua kali dalam 3 saat */if(b.classList.contains("lock")){const now=Date.now();if(b._armed&&now-b._armed<3000){res(b);return;}m.querySelectorAll(".lock").forEach(x=>{x._armed=0;x.classList.remove("armed");x.innerHTML=x.dataset.lbl;});b._armed=now;b.classList.add("armed");b.innerHTML="Tekan "+b.dataset.k+" sekali lagi untuk sahkan";beep(700,60,"sine",.08);clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){b._armed=0;b.classList.remove("armed");b.innerHTML=b.dataset.lbl;}},3000);return;}res(b);};});}
 function closeModal(){$("ev").classList.remove("on");$("ev").onclick=null;clearInterval(qTimer);}
 
 async function walk(steps){for(let i=0;i<steps&&playing&&pos<N;i++){pos++;placePawn(true);beep(480+pos*8,55);await wait(210);}}
@@ -526,7 +527,7 @@ async function landEvents(skipM){
     if(shield){shield=false;$("pawn").classList.remove("shield");arp([880,1175],100);
       await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Tetapi Perisai Vaksin melindungi anda! Kekal di petak ${pos}.</p><button class="go" data-a="1">Hebat!</button></div>`);closeModal();return;}
     shake();flash("red");beep(140,600,"sawtooth",.1);const ci=Math.floor(Math.random()*CHAL.length);const [ch,chA]=CHAL[ci];
-    const b=await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Amalan salah! Turun ke petak ${t}.</p><p style="color:var(--q)"><b>Cabaran:</b> ${esc(ch)}</p><p style="font-size:16px;color:var(--mut)">Fasilitator menentukan keputusan. Jika gagal, kumpulan undur 3 petak lagi.</p><p style="font-size:14px;color:var(--mut);margin:2px 0 12px">Cabaran no. ${ci+1}</p><div class="row2"><button class="go" data-a="ok">1 · Cabaran berjaya</button><button class="go alt" data-a="fail">2 · Gagal</button></div></div>`);
+    const b=await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Amalan salah! Turun ke petak ${t}.</p><p style="color:var(--q)"><b>Cabaran:</b> ${esc(ch)}</p><p style="font-size:16px;color:var(--mut)">Fasilitator menentukan keputusan. Jika gagal, kumpulan undur 3 petak lagi.</p><p style="font-size:14px;color:var(--mut);margin:2px 0 12px">Cabaran no. ${ci+1}</p><div class="row2"><button class="go lock" data-a="ok" data-k="1" data-lbl="1 · Cabaran berjaya">1 · Cabaran berjaya</button><button class="go alt lock" data-a="fail" data-k="2" data-lbl="2 · Gagal">2 · Gagal</button></div><p style="font-size:13px;color:var(--mut);margin:8px 0 0">\u{1F512} Untuk fasilitator: tekan kekunci (atau butang) dua kali untuk mengesahkan keputusan.</p></div>`);
     closeModal();const from=pos;await slither(from,t);popText("-"+(from-t),"#ff2e88");
     if(b.dataset.a==="fail"){fails++;say("Cabaran gagal. Undur 3 petak lagi.");await wait(400);await back(3);stats();}
     if(!playing||!QSQ.includes(pos))return;await wait(500);return question(2,false,false,"\u{1F340} Peluang Kedua! Jawab betul untuk maju 2 petak. Salah, tiada penalti.");}
@@ -673,7 +674,7 @@ document.addEventListener("keydown",e=>{
   if($("ev").classList.contains("on")){
     const bs=[...$("evbox").querySelectorAll("[data-a]")].filter(b=>!b.disabled);
     if(/^[1-9]$/.test(k)){const b=bs[+k-1];if(b){e.preventDefault();b.click();}return;}
-    if(k==="Enter"||k===" "){e.preventDefault();if(bs.length&&!bs[0].classList.contains("opt")&&!bs[0].classList.contains("pen"))bs[0].click();}
+    if(k==="Enter"||k===" "){e.preventDefault();if(bs.length&&!bs[0].classList.contains("opt")&&!bs[0].classList.contains("pen")&&!bs[0].classList.contains("lock"))bs[0].click();}
     return;}
   if(k===" "||k==="Enter"){e.preventDefault();roll();}
 });
