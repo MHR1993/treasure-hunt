@@ -227,7 +227,7 @@ input.txt{width:100%;border:2px solid var(--line);border-radius:12px;padding:11p
 </script>
 <script>
 var STATIONS=[
- {n:1,name:'Kuman Bercahaya',col:'var(--s1)',icon:'\u{1F590}️',desc:'Semakan hand sanitizer UV'},
+ {n:1,name:'Kuman Bercahaya',col:'var(--s1)',icon:'\u{1F590}️',desc:'Gosok serentak, semak tangan bercahaya di bawah UV'},
  {n:2,name:'Heads Up Superbug',col:'var(--s2)',icon:'\u{1F4F1}',desc:'Teka perkataan AMR'},
  {n:3,name:'Ular & Tangga Superbug',col:'var(--s3)',icon:'\u{1F3B2}',desc:'Main papan ular & tangga, jawab soalan AMR'},
  {n:4,name:'Piramid Pertahanan',col:'var(--s4)',icon:'\u{1F6E1}️',desc:'Bina piramid cawan, ambil cubaan terbaik'},
@@ -281,10 +281,8 @@ function calc(st,d){
     var k=d.members.filter(function(m){return isNum(m.kawasan)});
     var l=d.members.filter(function(m){return isNum(m.langkah)});
     if(!k.length)return{parts:[],total:''};
-    var A=rnd(k.reduce(function(s,m){return s+Number(m.kawasan)},0)/k.length*2);
-    var B=l.length?band(l.reduce(function(s,m){return s+Number(m.langkah)},0),[[0,0],[1,1],[20,2],[25,3],[30,4],[35,5],[40,6]]):0;
-    var C=band(d.members.filter(function(m){return m.gosok}).length,[[0,0],[2,1],[4,2],[5,3],[6,4]]);
-    return{parts:[['A. Liputan UV',A,10],['B. 7 langkah',B,6],['C. Tempoh gosokan',C,4]],total:A+B+C};
+    var A=rnd(k.reduce(function(s,m){return s+Number(m.kawasan)},0)/k.length*4);
+    return{parts:[['Liputan UV (purata '+k.length+' ahli)',A,20]],total:A};
   }
   if(st==2){
     if(!isNum(d.betul))return{parts:[],total:''};
@@ -329,7 +327,7 @@ function refreshField(path){
 }
 function renderLive(){
   renderScore();if(!cur)return;var c=calc(selSt,cur);
-  if(selSt==1)cur.members.forEach(function(m,i){var p=document.getElementById('pm'+i);if(p)p.textContent=isNum(m.kawasan)?'UV '+(m.kawasan*2)+'/10':'belum diisi'});
+  if(selSt==1)cur.members.forEach(function(m,i){var p=document.getElementById('pm'+i);if(p)p.textContent=isNum(m.kawasan)?'UV '+(m.kawasan*4)+'/20':'belum diisi'});
   if(selSt==4)cur.attempts.forEach(function(a,i){var p=document.getElementById('pa'+i);var sc=c.attempts&&c.attempts[i];if(p)p.textContent=sc?sc.t+'/20':'belum diisi'});
 }
 function lab(label,sub){return '<div class="lab">'+label+(sub?'<small>'+sub+'</small>':'')+'</div>'}
@@ -465,14 +463,12 @@ function load(){
 function renderForm(){
   if(!cur)return;FIELDS={};var h='';var c=calc(selSt,cur);
   if(selSt==1){
-    h+='<div class="hint">Isi markah setiap ahli selepas semakan UV. Tandakan kawasan yang bercahaya dan langkah yang dilakukan.</div>';
+    h+='<div class="hint">Semua ahli menggosok serentak. Selepas semakan UV, tandakan kawasan yang bercahaya bagi setiap ahli. Markah hanya berdasarkan liputan UV.</div>';
     cur.members.forEach(function(m,i){
-      h+='<div class="box"><h4>Ahli '+(i+1)+'<span class="pill" id="pm'+i+'">'+(isNum(m.kawasan)?'UV '+(m.kawasan*2)+'/10':'belum diisi')+'</span></h4>'+
-       checklist('members.'+i+'.kawasan','Kawasan yang bercahaya','2 markah setiap kawasan (purata kumpulan)',AREAS,true)+
-       checklist('members.'+i+'.langkah','Langkah yang dilakukan','Dijumlahkan untuk seluruh kumpulan',STEPS,true)+
-       tog('members.'+i+'.gosok','Gosok 20 hingga 30 saat','Sehingga tangan kering')+'</div>';
+      h+='<div class="box"><h4>Ahli '+(i+1)+'<span class="pill" id="pm'+i+'">'+(isNum(m.kawasan)?'UV '+(m.kawasan*4)+'/20':'belum diisi')+'</span></h4>'+
+       checklist('members.'+i+'.kawasan','Kawasan yang bercahaya','4 markah setiap kawasan (markah kumpulan = purata ahli)',AREAS,true)+'</div>';
     });
-    h+='<div class="hint" style="margin-top:12px"><b>B. 7 langkah</b> (jumlah 6 ahli): 40–42 langkah = 6 markah · 35–39 = 5 · 30–34 = 4 · 25–29 = 3 · 20–24 = 2 · 1–19 = 1<br><b>C. Tempoh gosokan</b> (bilangan ahli): 6 ahli = 4 markah · 5 ahli = 3 · 4 ahli = 2 · 2–3 ahli = 1 · 0–1 ahli = 0</div>';
+    h+='<div class="hint" style="margin-top:12px"><b>Liputan UV (20):</b> 5 kawasan disemak bagi setiap ahli, 4 markah bagi setiap kawasan yang bercahaya sepenuhnya (maksimum 20 seorang). Markah kumpulan ialah purata ahli yang diisi, dibundarkan.</div>';
   }else if(selSt==2){
     var p2=c.parts||[];
     h+='<div class="hint">Jumlah betul diisi automatik selepas setiap pusingan Heads Up. Jika kosong, salin daripada rekod halaman Heads Up (6 pusingan). Jangan kira perkataan yang tersebut oleh pemberi petunjuk.</div><div class="panel">';
