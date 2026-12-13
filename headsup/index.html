@@ -447,7 +447,7 @@ function autoSave(){
   if(!GAS||!grp||!rounds.length)return;
   const tOk=Math.min(60,base+rounds.reduce((a,r)=>a+r.ok,0)),g=grp;
   saveState={s:"busy",msg:"Menyimpan ke sistem permarkahan…"};showSave();
-  gasSave(2,g,{betul:tOk},(r,err)=>{
+  gasSave(2,g,{betul:tOk,rounds:JSON.stringify(rounds)},(r,err)=>{
     if(r){sent=true;keep();saveState={s:"ok",msg:"✓ Disimpan ke sistem permarkahan · Kumpulan "+g+" ("+r.at+")"};}
     else saveState={s:"err",msg:"⚠️ Gagal menyimpan: "+err};
     showSave();
@@ -515,6 +515,15 @@ function syncGroup(g){
       keep();if(g===grp){saveState={s:"ok",msg:"Markah Kumpulan "+g+" telah dipadam dalam sistem permarkahan, jadi rekod pusingan di telefon ini turut dikosongkan."};render();}
       return;
     }
+    /* rekod pusingan dari sistem (dimain di telefon lain): guna jika telefon ini tiada pusingan yang belum dihantar */
+    let srv=null;try{srv=v.rounds?cleanR(JSON.parse(v.rounds)):null}catch(e){}
+    if(srv&&srv.length&&(!has||cur.sent)){
+      if(JSON.stringify(srv)!==JSON.stringify(cur.rounds||[])||cur.base){
+        if(g===grp){rounds=srv;sent=true;base=0;}byG[g]={rounds:srv,sent:true,base:0};
+        keep();if(g===grp)render();
+      }
+      return;
+    }
     const n=Number(v.betul);
     /* telefon ini tiada rekod tetapi sistem ada markah (cth. dimain di telefon lain atau pelayar lain) */
     if(!has&&!isNaN(n)&&n>=0&&cur.base!==n){
@@ -533,6 +542,6 @@ render();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 16:30</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 16:45</div>
 </body>
 </html>
