@@ -332,6 +332,7 @@ window.gasSave=function(st,g,data,cb){
       .catch(function(e2){fin(null,"Tidak dapat berhubung dengan sistem ("+((e1&&e1.message)||e1)+" / "+((e2&&e2.message)||e2)+")")});
    });
 };
+window.gasPeek=function(st,g,cb){var p={st:String(st),g:String(g),peek:"1"};gasPost(p).then(function(r){cb(r&&r.ok?r.vals:null)}).catch(function(){gasGet(p).then(function(j){cb(j&&j.ok?j.vals:null)}).catch(function(){cb(null)})});};
 window.gasParams=function(cb){try{var p={};new URLSearchParams(location.search).forEach(function(v,k){p[k]=v});cb(p)}catch(e){cb({})}};
 window.gasHome=function(){};
 </script>
@@ -440,7 +441,24 @@ async function draw(){
  rec[grp]={ti:r.ti,mi:r.mi,at:Date.now()};save();chips();renderRec();confetti();autoSave(grp);
  $("redo").hidden=false;busy=false;$("draw").disabled=false;$("redo").disabled=false;
 }
-$("draw").onclick=draw;
+/* Selaras dengan sistem permarkahan: tema dan melodi kumpulan lain (dari peranti lain) tidak dicabut lagi */
+function syncRec(cb){
+ if(!GAS||typeof gasPeek!=="function"){cb&&cb();return}
+ let left=GROUPS.length,changed=false;
+ GROUPS.forEach(([g])=>gasPeek(5,g,v=>{
+  if(v&&!busy){
+   const cur=rec[g];
+   if(v.tema===""&&v.melodi===""){if(cur&&cur.ss==="ok"){delete rec[g];changed=true;}}
+   else{const ti=THEMES.findIndex(t=>t.t===v.tema),mi=MELODIES.findIndex(m=>m[0]===v.melodi);
+    if(ti>=0&&mi>=0&&(!cur||(cur.ss==="ok"&&(cur.ti!==ti||cur.mi!==mi)))){rec[g]={ti,mi,at:Date.now(),ss:"ok",sent:true};changed=true;}}
+  }
+  if(--left===0){if(changed){save();chips();renderRec();if(!busy)show(rec[grp]);}cb&&cb();}
+ }));
+}
+let syncing=false;
+$("draw").onclick=()=>{if(busy||syncing)return;if(!GAS)return draw();syncing=true;$("draw").disabled=true;$("vMsg").textContent="Menyemak cabutan kumpulan lain…";
+ let done=false;const go=()=>{if(done)return;done=true;syncing=false;$("draw").disabled=false;draw();};syncRec(go);setTimeout(go,6000);};
+if(GAS){setTimeout(()=>syncRec(),1200);setInterval(()=>{if(document.visibilityState==="visible"&&!busy)syncRec();},20000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!busy)syncRec();});}
 let redoT=0;$("redo").onclick=()=>{if(Date.now()-redoT<3000){redoT=0;$("redo").textContent="Cabut semula";draw();}else{redoT=Date.now();$("redo").textContent="Tekan sekali lagi";setTimeout(()=>{$("redo").textContent="Cabut semula"},3000);}};
 const WEBAPP_DEFAULT="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
 const UKEY="sidolUrl";

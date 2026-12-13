@@ -224,6 +224,7 @@ window.gasSave=function(st,g,data,cb){
       .catch(function(e2){fin(null,"Tidak dapat berhubung dengan sistem ("+((e1&&e1.message)||e1)+" / "+((e2&&e2.message)||e2)+")")});
    });
 };
+window.gasPeek=function(st,g,cb){var p={st:String(st),g:String(g),peek:"1"};gasPost(p).then(function(r){cb(r&&r.ok?r.vals:null)}).catch(function(){gasGet(p).then(function(j){cb(j&&j.ok?j.vals:null)}).catch(function(){cb(null)})});};
 window.gasParams=function(cb){try{var p={};new URLSearchParams(location.search).forEach(function(v,k){p[k]=v});cb(p)}catch(e){cb({})}};
 window.gasHome=function(){};
 </script>
@@ -579,8 +580,8 @@ function loop(){const left=end-Date.now();$("tm").textContent=fmt(left);$("tm").
 function mA(p){return p>=60?10:p>=50?8:p>=40?6:p>=30?4:p>=20?2:1;}
 function mB(ok,all){if(!all)return 3;const x=ok*100/all;return x>=90?6:x>=75?5:x>=60?4:x>=45?3:x>=30?2:1;}
 function mC(f){return !f?2:f===1?1:0;}
-function marks(r){const a=mA(r.pos),b=mB(r.qOk,r.qAll),c=mC(r.fails||0),d=(r.pen===0||r.pen===1||r.pen===2)?r.pen:null;return{a,b,c,d,t:a+b+c+(d??0)};}
-function rank(){return rec.slice().sort((x,y)=>(marks(y).t-marks(x).t)||(y.won-x.won)||(x.won?x.ms-y.ms:0)||(y.pos-x.pos));}
+function marks(r){if(r.m){const d=(r.pen===0||r.pen===1||r.pen===2)?r.pen:(r.m.d===""||r.m.d==null?null:+r.m.d);const a=+r.m.a||0,b=+r.m.b||0,c=+r.m.c||0;return{a,b,c,d,t:a+b+c+(d??0)};}const a=mA(r.pos),b=mB(r.qOk,r.qAll),c=mC(r.fails||0),d=(r.pen===0||r.pen===1||r.pen===2)?r.pen:null;return{a,b,c,d,t:a+b+c+(d??0)};}
+function rank(){return rec.slice().sort((x,y)=>(marks(y).t-marks(x).t)||(y.won-x.won)||(x.won?x.ms-y.ms:0)||((+y.pos||0)-(+x.pos||0)));}
 function finish(won){
   if(!playing)return;playing=false;clearInterval(tick);busy=false;$("roll").disabled=true;closeModal();
   const used=Date.now()-startT;
@@ -615,6 +616,7 @@ function autoSave(r){
   const hasD=(r.pen===0||r.pen===1||r.pen===2);
   const m=marks(r);r.ss="busy";renderRec();note("Menyimpan markah Kumpulan "+r.g+" ke sistem permarkahan…","");
   const data=hasD?{a:m.a,b:m.b,c:m.c,d:m.d}:{a:m.a,b:m.b,c:m.c};
+  if(!r.m){const k={};["g","pos","qOk","qAll","fails","won","ms","t","pen"].forEach(x=>{if(r[x]!==undefined)k[x]=r[x]});data.rec=JSON.stringify(k);}
   gasSave(3,r.g,data,(res,err)=>{r.ss=res?"ok":"err";save();renderRec();
     if(res)note(res.opaque?"⚠️ Markah Kumpulan "+r.g+" dihantar tetapi tiada pengesahan daripada sistem ("+res.at+"). Semak Google Sheet.":"✓ Markah Kumpulan "+r.g+" telah disimpan ke sistem permarkahan ("+res.at+").","ok");
     else{note("⚠️ Markah Kumpulan "+r.g+" gagal disimpan: "+err,"err");const b=document.createElement("button");b.textContent="Cuba lagi";b.onclick=()=>autoSave(r);$("syncNote").appendChild(b);}
@@ -626,6 +628,21 @@ chips($("grp"),GROUPS.map(([g,c])=>[g,g,c]),()=>grp,v=>{grp=v});
 gasHome($("gasHome"));
 if(GAS)note("Markah A, B dan C disimpan automatik bila pusingan tamat; D disimpan selepas fasilitator memilih tahap penglibatan.","");
 if(GAS)setTimeout(()=>{(rec||[]).filter(r=>r&&r.ss!=="ok").forEach(r=>autoSave(r));},1500);
+/* Selaras dengan sistem permarkahan: pulihkan markah kumpulan yang dimain di peranti lain, dan buang rekod yang telah dipadam dalam sistem */
+function syncRec(){
+  if(!GAS||playing)return;
+  ["A","B","C","D","E"].forEach(g=>gasPeek(3,g,v=>{
+    if(!v||playing)return;const loc=rec.find(r=>r.g===g);
+    if(v.a===""){if(loc&&loc.ss==="ok"){rec=rec.filter(r=>r!==loc);save();renderRec();}return;}
+    if(loc)return;
+    let r=null;try{r=v.rec?JSON.parse(v.rec):null}catch(e){}
+    if(r&&r.g===g){const m=marks(r);if(m.a!==+v.a||m.b!==+v.b||m.c!==+v.c)r=null;}
+    if(!r)r={g,pos:"?",qOk:"?",qAll:"?",fails:"?",won:false,ms:0,t:"-",m:{a:v.a,b:v.b,c:v.c,d:v.d}};
+    if(v.d!==""&&v.d!=null&&!(r.pen===0||r.pen===1||r.pen===2))r.pen=+v.d;
+    r.ss="ok";if(!rec.find(x=>x.g===g)){rec.push(r);save();renderRec();}
+  }));
+}
+if(GAS){setTimeout(syncRec,2500);setInterval(()=>{if(document.visibilityState==="visible")syncRec();},15000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")syncRec();});}
 gasParams(p=>{const g=String(p.g||"").toUpperCase();if(/^[A-E]$/.test(g)&&!playing){grp=g;chips($("grp"),GROUPS.map(([x,c])=>[x,x,c]),()=>grp,v=>{grp=v});}});
 chips($("dur"),[10,12,15].map(d=>[d,d+" minit"]),()=>dur,v=>{dur=+v});
 async function intro(){const el=$("intro"),n=$("introN");el.classList.add("on");
