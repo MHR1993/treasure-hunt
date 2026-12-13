@@ -413,17 +413,17 @@ function finish(){
   render();show("done");autoSave();
 }
 const WEBAPP_DEFAULT="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
-let grp="",sent=false,wurl="";
+let grp="",sent=false,wurl="",base=0;
 let byG={};const cleanR=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.ok>=0&&x.ok<=60).slice(0,6);
 try{const r=JSON.parse(localStorage.getItem("husR")||"null");if(r){grp=r.grp||"";(r.used||[]).forEach(w=>used.add(w));
-  if(r.by&&typeof r.by==="object"){Object.keys(r.by).forEach(g=>{if(/^[A-E]$/.test(g))byG[g]={rounds:cleanR(r.by[g].rounds),sent:!!r.by[g].sent}})}
+  if(r.by&&typeof r.by==="object"){Object.keys(r.by).forEach(g=>{if(/^[A-E]$/.test(g))byG[g]={rounds:cleanR(r.by[g].rounds),sent:!!r.by[g].sent,base:Math.max(0,Math.min(60,+r.by[g].base||0))}})}
   else if(grp&&r.rounds){byG[grp]={rounds:cleanR(r.rounds),sent:!!r.sent}}
-  if(grp&&byG[grp]){rounds=byG[grp].rounds;sent=byG[grp].sent;}}}catch(e){}
+  if(grp&&byG[grp]){rounds=byG[grp].rounds;sent=byG[grp].sent;base=byG[grp].base||0;}}}catch(e){}
 /* tukar kumpulan: simpan rekod kumpulan semasa, muat rekod kumpulan yang dipilih */
-function switchGroup(g){if(grp)byG[grp]={rounds,sent};grp=g;const s=byG[g]||{rounds:[],sent:false};rounds=s.rounds;sent=s.sent;}
+function switchGroup(g){if(grp)byG[grp]={rounds,sent,base};grp=g;const s=byG[g]||{rounds:[],sent:false,base:0};rounds=s.rounds;sent=s.sent;base=s.base||0;}
 try{wurl=localStorage.getItem("husUrl")||WEBAPP_DEFAULT}catch(e){wurl=WEBAPP_DEFAULT}
 const okUrl=u=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(u);
-function keep(){try{if(grp)byG[grp]={rounds,sent};localStorage.setItem("husR",JSON.stringify({by:byG,grp,used:[...used]}))}catch(e){}}
+function keep(){try{if(grp)byG[grp]={rounds,sent,base};localStorage.setItem("husR",JSON.stringify({by:byG,grp,used:[...used]}))}catch(e){}}
 function renderSend(){
   $("grps").innerHTML=[["A","Merah"],["B","Biru"],["C","Hijau"],["D","Kuning"],["E","Ungu"]].map(([g,w])=>`<button class="gch" data-g="${g}" style="--gc:var(--${g})" aria-pressed="${g===grp}"><b>${g}</b><small>${w}</small>${(()=>{const n=(g===grp?rounds:(byG[g]&&byG[g].rounds)||[]).length;return n?`<em class="rc">${n}/6</em>`:""})()}</button>`).join("");
   const tOk=rounds.reduce((a,r)=>a+r.ok,0),a=$("send");
@@ -445,7 +445,7 @@ let saveState={s:"",msg:""},peek=false;
 })();
 function autoSave(){
   if(!GAS||!grp||!rounds.length)return;
-  const tOk=rounds.reduce((a,r)=>a+r.ok,0),g=grp;
+  const tOk=Math.min(60,base+rounds.reduce((a,r)=>a+r.ok,0)),g=grp;
   saveState={s:"busy",msg:"Menyimpan ke sistem permarkahan…"};showSave();
   gasSave(2,g,{betul:tOk},(r,err)=>{
     if(r){sent=true;keep();saveState={s:"ok",msg:"✓ Disimpan ke sistem permarkahan · Kumpulan "+g+" ("+r.at+")"};}
@@ -464,11 +464,12 @@ function showSave(){
 function render(){
   $("rnum").textContent=rounds.length+1;$("rgrp").textContent=grp?"Kumpulan "+grp+" \u00b7 "+dur+" saat":"Pilih kumpulan dahulu";keep();renderSend();
   if(GAS){$("send").hidden=true;$("syncBox").hidden=true;showSave();}
-  $("wipe").hidden=!rounds.length&&!(GAS&&grp&&sent);
+  $("wipe").hidden=!rounds.length&&!base&&!(GAS&&grp&&sent);
   const tOk=rounds.reduce((a,r)=>a+r.ok,0),tNo=rounds.reduce((a,r)=>a+r.no,0),n=Math.max(6,rounds.length+(rounds.length>=6?0:0));
   let tiles="";for(let i=0;i<n;i++){const r=rounds[i];tiles+=`<div class="rd${r?" on":i===rounds.length?" next":""}"><b${r&&!peek?' class="ck"':''}>${r?(peek?r.ok:"\u2713"):"\u2013"}</b><small>P${i+1}</small></div>`}
-  $("rec").innerHTML=`<div class="rounds">${tiles}</div>`+(rounds.length?(peek?`<div class="tally"><span class="big-n">${tOk}</span><span>jumlah betul<br>${tNo} langkau &middot; ${rounds.length}/6 pusingan</span></div>`:`<p class="empty">${rounds.length}/6 pusingan selesai. Markah tidak dipaparkan kepada peserta.</p>`):`<p class="empty">Setiap ahli bermain satu pusingan (6 pusingan). Markah dikira sendiri dan tidak dipaparkan.</p>`);
-  $("peek").hidden=!rounds.length;
+  const bnote=base?`<p class="empty">Sistem sudah ada <b>${peek?base+" betul":"markah"}</b> untuk Kumpulan ${grp} dari peranti lain. Pusingan baharu akan ditambah kepada markah itu.</p>`:"";
+  $("rec").innerHTML=`<div class="rounds">${tiles}</div>`+bnote+(rounds.length?(peek?`<div class="tally"><span class="big-n">${tOk+base}</span><span>jumlah betul<br>${tNo} langkau &middot; ${rounds.length}/6 pusingan</span></div>`:`<p class="empty">${rounds.length}/6 pusingan selesai. Markah tidak dipaparkan kepada peserta.</p>`):`<p class="empty">Setiap ahli bermain satu pusingan (6 pusingan). Markah dikira sendiri dan tidak dipaparkan.</p>`);
+  $("peek").hidden=!rounds.length&&!base;
 }
 
 function needGroup(){if(!GAS||grp)return false;const c=$("grps");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");c.scrollIntoView({behavior:"smooth",block:"center"});saveState={s:"err",msg:"Pilih huruf kumpulan dahulu sebelum mula."};showSave();return true}
@@ -483,12 +484,12 @@ $("play").addEventListener("pointercancel",()=>{drag=null;});
 $("undo").addEventListener("click",e=>{e.stopPropagation();undo();});
 $("zok").addEventListener("click",()=>{if(swiped){swiped=false;return;}mark(true);});
 $("zskip").addEventListener("click",()=>{if(swiped){swiped=false;return;}mark(false);});
-$("reset").addEventListener("click",()=>{if(Object.values(byG).some(x=>x.rounds&&x.rounds.length)&&!confirmReset())return;byG={};rounds=[];used.clear();grp="";sent=false;saveState={s:"",msg:""};render();});
+$("reset").addEventListener("click",()=>{if(Object.values(byG).some(x=>x.rounds&&x.rounds.length)&&!confirmReset())return;byG={};rounds=[];used.clear();grp="";sent=false;base=0;saveState={s:"",msg:""};render();});
 let wipeT=0;
 $("wipe").addEventListener("click",()=>{
   const w=$("wipe");
   if(Date.now()-wipeT>3000){wipeT=Date.now();w.textContent=GAS?"Tekan sekali lagi: padam pusingan dan markah Kumpulan "+grp+" dalam sistem":"Tekan sekali lagi untuk padam";setTimeout(()=>{w.textContent="Padam markah kumpulan ini"},3000);return}
-  wipeT=0;w.textContent="Padam markah kumpulan ini";const g=grp;rounds=[];used.clear();sent=false;
+  wipeT=0;w.textContent="Padam markah kumpulan ini";const g=grp;rounds=[];used.clear();sent=false;base=0;
   if(GAS&&g){saveState={s:"busy",msg:"Memadam markah Kumpulan "+g+" dalam sistem permarkahan…"};render();
     gasSave(2,g,{betul:""},(r,err)=>{saveState=r?{s:"ok",msg:"✓ Markah Kumpulan "+g+" telah dipadam dalam sistem permarkahan."}:{s:"err",msg:"⚠️ Gagal memadam: "+err};showSave();});}
   else{saveState={s:"",msg:""};render();}
@@ -504,13 +505,22 @@ gasParams(p=>{const g=String(p.g||"").toUpperCase();if(/^[A-E]$/.test(g)&&g!==gr
 /* Selaras dengan sistem permarkahan: jika markah kumpulan dipadam dalam sistem, kosongkan rekod di telefon ini */
 function syncGroup(g){
   if(!g||typeof gasPeek!=="function")return;
-  const s=g===grp?{rounds,sent}:byG[g];
-  if(!s||!s.rounds||!s.rounds.length||!s.sent)return;
   gasPeek(2,g,v=>{
-    if(!v||v.betul!=="")return;
-    const cur=g===grp?{rounds,sent}:byG[g];if(!cur||!cur.sent)return;
-    if(g===grp){rounds=[];sent=false;}byG[g]={rounds:g===grp?rounds:[],sent:false};
-    keep();saveState={s:"ok",msg:"Markah Kumpulan "+g+" telah dipadam dalam sistem permarkahan, jadi rekod pusingan di telefon ini turut dikosongkan."};render();
+    if(!v)return;
+    const cur=g===grp?{rounds,sent,base}:(byG[g]||{rounds:[],sent:false,base:0});
+    const has=cur.rounds&&cur.rounds.length;
+    if(v.betul===""){
+      if(!(has&&cur.sent)&&!cur.base)return;
+      if(g===grp){rounds=[];sent=false;base=0;}byG[g]={rounds:[],sent:false,base:0};
+      keep();if(g===grp){saveState={s:"ok",msg:"Markah Kumpulan "+g+" telah dipadam dalam sistem permarkahan, jadi rekod pusingan di telefon ini turut dikosongkan."};render();}
+      return;
+    }
+    const n=Number(v.betul);
+    /* telefon ini tiada rekod tetapi sistem ada markah (cth. dimain di telefon lain atau pelayar lain) */
+    if(!has&&!isNaN(n)&&n>=0&&cur.base!==n){
+      if(g===grp)base=n;byG[g]={rounds:cur.rounds||[],sent:true,base:n};if(g===grp)sent=true;
+      keep();if(g===grp)render();
+    }
   });
 }
 function syncAll(){["A","B","C","D","E"].forEach(syncGroup);}
@@ -523,6 +533,6 @@ render();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 05:50</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 16:30</div>
 </body>
 </html>
