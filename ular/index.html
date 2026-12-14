@@ -284,6 +284,7 @@ window.gasHome=function(){};
 </script>
 <link rel="stylesheet" href="../assets/waaw-fx.css">
 <script src="../assets/waaw-fx.js" defer></script>
+<link rel="preload" as="image" href="img/kepala-hijau.png"><link rel="preload" as="image" href="img/kepala-merah.png"><link rel="preload" as="image" href="img/kepala-ungu.png"><link rel="preload" as="image" href="img/kepala-teal.png">
 </head>
 <body><div id="dback"></div><div id="dval"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -501,34 +502,31 @@ function draw(){
     <g stroke="#ffd8a3" stroke-width="${cw*.018}" opacity=".8"><line x1="${ax+nx*1.08}" y1="${ay+ny*1.08}" x2="${bx+nx*1.08}" y2="${by+ny*1.08}"/><line x1="${ax-nx*.92}" y1="${ay-ny*.92}" x2="${bx-nx*.92}" y2="${by-ny*.92}"/></g></g>`;
   }
   defs+=`<filter id="sblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(cw*.04).toFixed(1)}"/></filter><filter id="sblur2"><feGaussianBlur stdDeviation="${(cw*.012).toFixed(1)}"/></filter>`;
-  let gi=0;const PAL=[["#4caf2a","#1d4d12","#b8f27a","#0b1f06"],["#c0182b","#4a0610","#ff8a8a","#1f0206"],["#6d28b8","#250b45","#c9a2ff","#10041f"],["#0f8f88","#053532","#7ff5e8","#021514"]];
+  let gi=0;const PAL=[["#7cc42a","#2f6e1a","#c5e88a","#1f3d0d","#d9ef5a","hijau"],["#d9342b","#7a1414","#f39a8a","#4a0a0a","#ff7a66","merah"],["#9b3fd0","#4a1670","#cfa2ee","#2a0b45","#e27cff","ungu"],["#23a0a0","#0d4a4f","#8fe0d8","#06292c","#5fe8e8","teal"]];
   for(const [h,[t]] of Object.entries(SNAKES)){
     const [x1,y1]=center(+h,W,H),[x2,y2]=center(t,W,H);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
-    const [c1,c2,cl,co]=PAL[gi%PAL.length];const id="sg"+(gi++);const amp=Math.min(cw*.32,L*.14),wav=Math.max(1,Math.round(L/(cw*1.6)))*.5+.5;
-    const N2=48,pts=[];for(let k=0;k<=N2;k++){const t=k/N2,o=amp*Math.sin(t*Math.PI*2*wav)*Math.min(1,t*4);pts.push([x1+dx*t+nx*o,y1+dy*t+ny*o,t]);}
-    const wid=t=>cw*(.15*(1-t)+.025)*(t<.06?.85+t*2.5:1);
-    const poly=(sc,ox,oy,tipk)=>{const lf=[],rt=[];for(let k=0;k<=N2;k++){const A=pts[Math.max(0,k-1)],B=pts[Math.min(N2,k+1)];let tx=B[0]-A[0],ty=B[1]-A[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=wid(pts[k][2]),ww=w*sc,cx=pts[k][0]+ox*w,cy=pts[k][1]+oy*w;lf.push([cx-ty*ww,cy+tx*ww]);rt.push([cx+ty*ww,cy-tx*ww]);}
-      const tp=[x2+ux*cw*.06*tipk+ox*cw*.02,y2+uy*cw*.06*tipk+oy*cw*.02];return "M"+lf.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+" L"+tp[0].toFixed(1)+","+tp[1].toFixed(1)+" L"+rt.reverse().map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+"Z";};
-    const body=poly(1,0,0,1);
-    const cen="M"+pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L");
-    let spots="";for(let k=5;k<N2-3;k+=4){const q=pts[k],w=wid(q[2]);spots+=`<ellipse cx="${(q[0]+w*.1).toFixed(1)}" cy="${(q[1]+w*.1).toFixed(1)}" rx="${(w*.5).toFixed(1)}" ry="${(w*.34).toFixed(1)}" fill="${co}" opacity=".35"/>`;const A=pts[k-1],B=pts[k+1];let tx=B[0]-A[0],ty=B[1]-A[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const sx=-ty,sy=tx,bx0=q[0]+sx*w*.9,by0=q[1]+sy*w*.9;spots+=`<path d="M${(bx0-tx*w*.35).toFixed(1)},${(by0-ty*w*.35).toFixed(1)} L${(bx0+sx*w*.55).toFixed(1)},${(by0+sy*w*.55).toFixed(1)} L${(bx0+tx*w*.35).toFixed(1)},${(by0+ty*w*.35).toFixed(1)}Z" fill="${co}"/>`;}
-    const hr=cw*.2,ang=Math.atan2(dy,dx),fx=ux,fy=uy,ex=nx*hr*.42,ey=ny*hr*.42,deg=ang*180/Math.PI;
-    const hx=x1-fx*hr*.15,hy=y1-fy*hr*.15,tgx=hx-fx*hr*1.05,tgy=hy-fy*hr*1.05;
-    defs+=`<radialGradient id="${id}h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${cl}"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`;
-    out+=`<g class="snk"><path d="${poly(1.05,.55,.75,1)}" fill="#000" opacity=".28" filter="url(#sblur)"/>
-    <path d="${body}" fill="${c2}" stroke="${co}" stroke-width="${(cw*.02).toFixed(1)}" stroke-linejoin="round"/>
-    <path d="${poly(.72,-.12,-.12,.6)}" fill="${c1}"/>${spots}
-    <path d="${poly(.3,-.38,-.38,.2)}" fill="${cl}" opacity=".55" filter="url(#sblur2)"/>
-    <path d="${poly(.1,-.45,-.45,0)}" fill="#fff" opacity=".7"/>
+    const [c1,c2,cl,co,sp,nm]=PAL[gi%PAL.length];const id="sg"+(gi++);const amp=Math.min(cw*.34,L*.14),wav=Math.max(1,Math.round(L/(cw*1.5)))*.5+.5;
+    const N2=60,pts=[];for(let k=0;k<=N2;k++){const t=k/N2,o=amp*Math.sin(t*Math.PI*2*wav)*Math.min(1,t*3);pts.push([x1+dx*t+nx*o,y1+dy*t+ny*o,t]);}
+    const wid=t=>cw*(.165*(1-Math.pow(t,1.6)*.85)+.014);
+    const tan=k=>{const A=pts[Math.max(0,k-1)],B=pts[Math.min(N2,k+1)];let tx=B[0]-A[0],ty=B[1]-A[1];const l=Math.hypot(tx,ty)||1;return[tx/l,ty/l];};
+    const poly=(sc,off)=>{const lf=[],rt=[];for(let k=0;k<=N2;k++){const [tx,ty]=tan(k),w=wid(pts[k][2]),c0=w*off,cx=pts[k][0]-ty*c0,cy=pts[k][1]+tx*c0,ww=w*sc;lf.push([cx-ty*ww,cy+tx*ww]);rt.push([cx+ty*ww,cy-tx*ww]);}
+      const tp=[x2+ux*cw*.05,y2+uy*cw*.05];return "M"+lf.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+" L"+tp[0].toFixed(1)+","+tp[1].toFixed(1)+" L"+rt.reverse().map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+"Z";};
+    const body=poly(1,0);const cen="M"+pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L");
+    /* jalur gelap melintang */
+    let bands="";const bl=cw*.16;let acc=0,on=false,last=null;
+    for(let k=1;k<=N2;k++){const [x,y]=pts[k],[px,py]=pts[k-1];acc+=Math.hypot(x-px,y-py);if(acc>=(on?bl*.9:bl*1.1)){acc=0;on=!on;if(on)last=k;else if(last!=null){const ks=[];for(let m=last;m<=k;m++){const [tx,ty]=tan(m),w=wid(pts[m][2])*1.2;ks.push([pts[m][0]-ty*w,pts[m][1]+tx*w,pts[m][0]+ty*w,pts[m][1]-tx*w]);}
+      bands+=`<path d="M${ks.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")} L${ks.reverse().map(q=>q[2].toFixed(1)+","+q[3].toFixed(1)).join(" L")}Z" fill="${c2}" opacity=".85"/>`;}}}
+    /* perut cerah bergaris */
+    let belly=`<path d="${poly(.38,-.5)}" fill="${cl}" opacity=".8"/>`;for(let k=2;k<N2-4;k+=2){const [tx,ty]=tan(k),w=wid(pts[k][2]),cx=pts[k][0]+ty*w*.5,cy=pts[k][1]-tx*w*.5;belly+=`<line x1="${(cx-ty*w*.36).toFixed(1)}" y1="${(cy+tx*w*.36).toFixed(1)}" x2="${(cx+ty*w*.36).toFixed(1)}" y2="${(cy-tx*w*.36).toFixed(1)}" stroke="${c2}" stroke-width="${(cw*.008).toFixed(1)}" opacity=".5"/>`;}
+    /* bintik */
+    let spots="";for(let k=4;k<N2-6;k+=3){const [tx,ty]=tan(k),w=wid(pts[k][2]),o=((k*37)%7/7-.15)*w*.9;const cx=pts[k][0]-ty*o,cy=pts[k][1]+tx*o;spots+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(w*.17).toFixed(1)}" fill="${sp}" stroke="${co}" stroke-width="${(cw*.006).toFixed(1)}" opacity=".9"/>`;}
+    defs+=`<clipPath id="${id}c"><path d="${body}"/></clipPath>`;
+    const hw=cw*.8,hh=hw*1.45;
+    out+=`<g class="snk"><path d="${poly(1.05,-.6)}" fill="#000" opacity=".3" filter="url(#sblur)" transform="translate(${(cw*.05).toFixed(1)},${(cw*.07).toFixed(1)})"/>
+    <path d="${body}" fill="${c1}"/><g clip-path="url(#${id}c)">${bands}${belly}${spots}<path d="${poly(.16,.55)}" fill="#fff" opacity=".35" filter="url(#sblur2)"/></g>
+    <path d="${body}" fill="none" stroke="${co}" stroke-width="${(cw*.022).toFixed(1)}" stroke-linejoin="round"/>
     <path data-h="${h}" d="${cen}" fill="none" stroke="none"/>
-    <path class="tongue" d="M${hx-fx*hr*.8},${hy-fy*hr*.8} L${tgx},${tgy} m0,0 l${(-fx*hr*.3+nx*hr*.22).toFixed(1)},${(-fy*hr*.3+ny*hr*.22).toFixed(1)} M${tgx},${tgy} l${(-fx*hr*.3-nx*hr*.22).toFixed(1)},${(-fy*hr*.3-ny*hr*.22).toFixed(1)}" stroke="#e5132f" stroke-width="${(cw*.022).toFixed(1)}" stroke-linecap="round" fill="none"/>
-    <g transform="rotate(${deg.toFixed(1)} ${hx} ${hy})"><path d="M${hx+hr*.8},${hy-hr*.55} Q${hx+hr*.5},${hy-hr*1.15} ${hx-hr*.2},${hy-hr*.95} Q${hx-hr*1.25},${hy-hr*.5} ${hx-hr*1.32},${hy} Q${hx-hr*1.25},${hy+hr*.5} ${hx-hr*.2},${hy+hr*.95} Q${hx+hr*.5},${hy+hr*1.15} ${hx+hr*.8},${hy+hr*.55}Z" fill="url(#${id}h)" stroke="${co}" stroke-width="${(cw*.024).toFixed(1)}"/>
-    <path d="M${hx-hr*1.12},${hy-hr*.12} L${hx-hr*1.5},${hy-hr*.24} L${hx-hr*1.12},${hy-hr*.36}Z M${hx-hr*1.12},${hy+hr*.12} L${hx-hr*1.5},${hy+hr*.24} L${hx-hr*1.12},${hy+hr*.36}Z" fill="#fff" stroke="${co}" stroke-width="${(cw*.008).toFixed(1)}"/>
-    <circle cx="${hx-hr*1.05}" cy="${hy-hr*.1}" r="${hr*.05}" fill="${co}"/><circle cx="${hx-hr*1.05}" cy="${hy+hr*.1}" r="${hr*.05}" fill="${co}"/>
-    <ellipse cx="${hx-hr*.45}" cy="${hy-hr*.45}" rx="${hr*.3}" ry="${hr*.21}" fill="#ffd400" stroke="${co}" stroke-width="${(cw*.012).toFixed(1)}"/><ellipse cx="${hx-hr*.45}" cy="${hy+hr*.45}" rx="${hr*.3}" ry="${hr*.21}" fill="#ffd400" stroke="${co}" stroke-width="${(cw*.012).toFixed(1)}"/>
-    <ellipse cx="${hx-hr*.45}" cy="${hy-hr*.45}" rx="${hr*.2}" ry="${hr*.05}" fill="#111"/><ellipse cx="${hx-hr*.45}" cy="${hy+hr*.45}" rx="${hr*.2}" ry="${hr*.05}" fill="#111"/>
-    <path d="M${hx-hr*.85},${hy-hr*.22} L${hx-hr*.1},${hy-hr*.8} M${hx-hr*.85},${hy+hr*.22} L${hx-hr*.1},${hy+hr*.8}" stroke="${co}" stroke-width="${(cw*.03).toFixed(1)}" stroke-linecap="round"/>
-    <ellipse cx="${hx+hr*.15}" cy="${hy}" rx="${hr*.4}" ry="${hr*.14}" fill="#fff" opacity=".25"/></g></g>`;
+    <image href="img/kepala-${nm}.png" x="${(x1-hw/2).toFixed(1)}" y="${(y1-hh*.42).toFixed(1)}" width="${hw.toFixed(1)}" height="${hh.toFixed(1)}" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 ${(cw*.03).toFixed(1)}px ${(cw*.03).toFixed(1)}px #0007)"/></g>`;
   }
   s.innerHTML=defs+out;placePawn(false);
 }
@@ -779,6 +777,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 01:30</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 01:50</div>
 </body>
 </html>
