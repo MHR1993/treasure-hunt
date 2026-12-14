@@ -190,6 +190,27 @@ h1{background:none;-webkit-background-clip:initial;background-clip:initial;color
 .wtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .wtags .capsule{margin:0 2px}
 .go.lock.armed{outline:3px solid #ffc928;outline-offset:2px;animation:lkp .5s ease-in-out infinite alternate}@keyframes lkp{to{filter:brightness(1.25)}}
+
+.turn{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(90deg,#ffc92833,#ff2e8822);border:2px solid #ffc928;border-radius:14px;padding:8px 12px;cursor:pointer;user-select:none}
+.turn span{font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.turn b{font-size:clamp(20px,2.4vw,30px);color:#ffc928}
+.turn small{margin-left:auto;font-size:11px;opacity:.6}
+.turn.bump{animation:tb .6s ease}
+@keyframes tb{0%{transform:scale(1)}35%{transform:scale(1.12);box-shadow:0 0 24px #ffc928}100%{transform:scale(1)}}
+body.lastmin .frame{box-shadow:0 0 0 4px #ff2e88,0 0 40px #ff2e88aa;animation:lm 1s infinite}
+@keyframes lm{50%{box-shadow:0 0 0 4px #ff2e8855,0 0 12px #ff2e8855}}
+#cd{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:60;font:900 clamp(80px,18vw,240px)/1 system-ui,sans-serif;color:#ff2e88;text-shadow:0 0 30px #ff2e88,0 6px 0 #0006;opacity:0}
+#cd.on{animation:cdp .9s ease-out}
+@keyframes cdp{0%{opacity:0;transform:scale(1.8)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.85)}}
+#atk{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:8px;pointer-events:none;z-index:55;opacity:0;background:radial-gradient(circle,#0000 30%,#c2003c99 100%)}
+#atk svg{width:clamp(120px,22vw,260px);height:clamp(120px,22vw,260px);color:#ff2e88;filter:drop-shadow(0 0 20px #ff2e88)}
+#atk b{font:900 clamp(28px,5vw,64px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 0 18px #ff2e88,0 4px 0 #0008;letter-spacing:.04em}
+#atk.on{animation:atk 1.3s ease-out}
+@keyframes atk{0%{opacity:0}10%{opacity:1}20%{transform:translateX(-12px)}30%{transform:translateX(12px)}40%{transform:translateX(-8px)}50%{transform:translateX(0)}80%{opacity:1}100%{opacity:0}}
+.shout{margin:0 0 6px;font-weight:900;font-size:clamp(15px,1.6vw,20px);letter-spacing:.02em}
+.shout.good{color:#2fd27a}.shout.bad{color:#ff2e88}
+h2.big-amalan{font-size:clamp(24px,3vw,40px)!important;line-height:1.2}
+@media (prefers-reduced-motion:reduce){#cd.on,#atk.on,.turn.bump,body.lastmin .frame{animation:none}}
 </style>
 <style>[hidden]{display:none!important}
 .gashome{position:fixed;left:10px;bottom:10px;z-index:200;background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:12px;opacity:.5}
@@ -255,6 +276,7 @@ window.gasHome=function(){};
     <div class="card">
       <div class="dicebox"><div class="scene"><div class="cube" id="cube"></div></div><button class="big" id="roll">Baling dadu</button></div>
       <p id="msg">Pilih kumpulan dan tekan Mula.</p>
+      <div class="turn" id="turn" title="Tekan untuk tukar bilangan ahli"><span>Giliran</span><b id="turnN">Ahli 1</b><small id="turnC">6 ahli · tekan untuk tukar</small></div>
     </div>
     <div class="card"><ul class="rules">
       <li><svg><use href="#lad"/></svg>Tangga: amalan baik, naik ke atas</li>
@@ -285,6 +307,7 @@ window.gasHome=function(){};
 </div></div>
 
 <div class="modal" id="ev"><div class="box" id="evbox"></div></div>
+<div id="cd"></div><div id="atk"><svg><use href="#bug"/></svg><b>SUPERBUG MENYERANG!</b></div>
 <div id="intro"><b id="introN">3</b></div>
 <div id="flash"></div>
 <canvas id="fx"></canvas>
@@ -486,6 +509,7 @@ function showDie(v,spin){const [x,y]=SHOW[v];const k=spin?2+Math.floor(Math.rand
   rx=Math.round(rx/360)*360+360*k+x;ry=Math.round(ry/360)*360+360*k+y;$("cube").style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
 
 /* bunyi */
+function attack(){const a=$("atk");a.classList.remove("on");void a.offsetWidth;a.classList.add("on");try{if(ac){const o=ac.createOscillator(),g=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(220,ac.currentTime);o.frequency.exponentialRampToValueAtTime(55,ac.currentTime+.9);g.gain.setValueAtTime(.16,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1);}}catch(e){}}
 function beep(f,ms,type,vol){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.value=vol||.12;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+ms/1000);o.stop(ac.currentTime+ms/1000);}catch(e){}}
 function arp(fs,gap){fs.forEach((f,i)=>setTimeout(()=>beep(f,180,"triangle"),i*gap));}
 /* konfeti */
@@ -520,14 +544,14 @@ async function back(steps){for(let i=0;i<steps&&playing&&pos>1;i++){pos--;placeP
 async function landEvents(skipM){
   if(!playing)return;
   if(pos===N)return finish(true);
-  if(LADDERS[pos]){const [t,txt]=LADDERS[pos];arp([523,659,784],80);glow();flash("green");
-    await modal(`${banner("lad")}<div class="in"><h2>${esc(txt)}</h2><p>Amalan baik! Naik ke petak ${t}.</p><button class="go" data-a="1">Naik tangga</button></div>`);
+  if(LADDERS[pos]){const [t,txt]=LADDERS[pos];arp([523,659,784,1047,1319],90);glow();flash("green");
+    await modal(`${banner("lad")}<div class="in"><p class="shout good">\u{1F4E3} Baca kuat-kuat bersama!</p><h2 class="big-amalan">${esc(txt)}</h2><p>Amalan baik! Naik ke petak ${t}.</p><button class="go" data-a="1">Naik tangga</button></div>`);
     closeModal();const from=pos;const [bx,by]=boardPt();confetti(60,bx,by);await climb(from,t);popText("+"+(t-from),"#2fd27a");await wait(500);return tailEvent();}
   if(SNAKES[pos]){const [t,txt]=SNAKES[pos];
     if(shield){shield=false;$("pawn").classList.remove("shield");arp([880,1175],100);
       await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Tetapi Perisai Vaksin melindungi anda! Kekal di petak ${pos}.</p><button class="go" data-a="1">Hebat!</button></div>`);closeModal();return;}
-    shake();flash("red");beep(140,600,"sawtooth",.1);const ci=Math.floor(Math.random()*CHAL.length);const [ch,chA]=CHAL[ci];
-    const b=await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Amalan salah! Turun ke petak ${t}.</p><p style="color:var(--q)"><b>Cabaran:</b> ${esc(ch)}</p><p style="font-size:16px;color:var(--mut)">Fasilitator menentukan keputusan. Jika gagal, kumpulan undur 3 petak lagi.</p><p style="font-size:14px;color:var(--mut);margin:2px 0 12px">Cabaran no. ${ci+1}</p><div class="row2"><button class="go lock" data-a="ok" data-k="1" data-lbl="1 · Cabaran berjaya">1 · Cabaran berjaya</button><button class="go alt lock" data-a="fail" data-k="2" data-lbl="2 · Gagal">2 · Gagal</button></div><p style="font-size:13px;color:var(--mut);margin:8px 0 0">\u{1F512} Untuk fasilitator: tekan kekunci (atau butang) dua kali untuk mengesahkan keputusan.</p></div>`);
+    shake();flash("red");attack();const ci=Math.floor(Math.random()*CHAL.length);const [ch,chA]=CHAL[ci];
+    const b=await modal(`${banner("sna")}<div class="in"><p class="shout bad">\u{1F4E3} Baca kuat-kuat: ini amalan salah, elakkan!</p><h2 class="big-amalan">${esc(txt)}</h2><p>Amalan salah! Turun ke petak ${t}.</p><p style="color:var(--q)"><b>Cabaran:</b> ${esc(ch)}</p><p style="font-size:16px;color:var(--mut)">Fasilitator menentukan keputusan. Jika gagal, kumpulan undur 3 petak lagi.</p><p style="font-size:14px;color:var(--mut);margin:2px 0 12px">Cabaran no. ${ci+1}</p><div class="row2"><button class="go lock" data-a="ok" data-k="1" data-lbl="1 · Cabaran berjaya">1 · Cabaran berjaya</button><button class="go alt lock" data-a="fail" data-k="2" data-lbl="2 · Gagal">2 · Gagal</button></div><p style="font-size:13px;color:var(--mut);margin:8px 0 0">\u{1F512} Untuk fasilitator: tekan kekunci (atau butang) dua kali untuk mengesahkan keputusan.</p></div>`);
     closeModal();const from=pos;await slither(from,t);popText("-"+(from-t),"#ff2e88");
     if(b.dataset.a==="fail"){fails++;say("Cabaran gagal. Undur 3 petak lagi.");await wait(400);await back(3);stats();}
     if(!playing||!QSQ.includes(pos))return;await wait(500);return question(2,false,false,"\u{1F340} Peluang Kedua! Jawab betul untuk maju 2 petak. Salah, tiada penalti.");}
@@ -574,10 +598,20 @@ async function roll(){
   else{say(`Dadu ${v}. Terlebih ${v-room}, berpatah balik!`);await walk(room);await wait(150);await back(v-room);}
   stats();await landEvents();
   busy=false;
-  if(playing){$("roll").disabled=false;if(again){again=false;say("Baling lagi! Ahli yang sama membaling sekali lagi.");}else say(`Petak ${pos}. Ahli seterusnya, baling dadu!`);}
+  if(playing){$("roll").disabled=false;if(again){again=false;say("Baling lagi! Ahli yang sama membaling sekali lagi.");}else{tIdx=(tIdx+1)%tCnt;showTurn(true);say(`Petak ${pos}. Giliran Ahli ${tIdx+1}, baling dadu!`);}}
 }
 function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
-function loop(){const left=end-Date.now();$("tm").textContent=fmt(left);$("tm").classList.toggle("low",left<=60000);if(left<=0)finish(false);}
+function loop(){const left=end-Date.now();$("tm").textContent=fmt(left);$("tm").classList.toggle("low",left<=60000);
+  const sec=Math.ceil(left/1000);
+  if(playing&&sec>0&&sec<=60&&sec!==lastSec){lastSec=sec;document.body.classList.add("lastmin");
+    if(sec===60){popBig("1 MINIT LAGI!");beep(660,250,"triangle",.12);}
+    else if(sec<=10){popBig(String(sec));beep(sec<=3?1175:880,120,"square",.1);}
+    else beep(1000,35,"square",.035);}
+  if(left<=0){document.body.classList.remove("lastmin");$("cd").classList.remove("on");finish(false);}}
+let lastSec=0,tIdx=0,tCnt=6;try{tCnt=+localStorage.getItem("utTc")||6}catch(e){}
+function showTurn(anim){$("turnN").textContent="Ahli "+(tIdx+1);$("turnC").textContent=tCnt+" ahli \u00b7 tekan untuk tukar";if(anim){const t=$("turn");t.classList.remove("bump");void t.offsetWidth;t.classList.add("bump");}}
+function popBig(t){const c=$("cd");c.textContent=t;c.classList.remove("on");void c.offsetWidth;c.classList.add("on");}
+$("turn").onclick=()=>{tCnt=tCnt<=3?6:tCnt-1;if(tIdx>=tCnt)tIdx=0;try{localStorage.setItem("utTc",tCnt)}catch(e){}showTurn(true);};
 function mA(p){return p>=60?10:p>=50?8:p>=40?6:p>=30?4:p>=20?2:1;}
 function mB(ok,all){if(!all)return 3;const x=ok*100/all;return x>=90?6:x>=75?5:x>=60?4:x>=45?3:x>=30?2:1;}
 function mC(f){return !f?2:f===1?1:0;}
@@ -652,11 +686,11 @@ async function intro(){const el=$("intro"),n=$("introN");el.classList.add("on");
 $("start").onclick=async()=>{
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();}catch(e){}
   const g=GROUPS.find(x=>x[0]===grp);const p=$("pawn");p.textContent=grp;p.style.background=`radial-gradient(circle at 35% 30%,#fff6 0 18%,transparent 19%),${g[1]}`;
-  pos=1;qOk=0;qAll=0;fails=0;shield=false;again=false;p.classList.remove("shield");stats();placePawn(false);
+  pos=1;qOk=0;qAll=0;fails=0;shield=false;again=false;tIdx=0;showTurn(false);lastSec=0;document.body.classList.remove('lastmin');p.classList.remove("shield");stats();placePawn(false);
   $("setup").classList.remove("on");await intro();
   playing=true;busy=false;$("roll").disabled=false;
   startT=Date.now();end=startT+dur*60000;clearInterval(tick);tick=setInterval(loop,250);loop();
-  say(`Kumpulan ${grp} (${g[2]}) mula! Ahli pertama, baling dadu.`);
+  say(`Kumpulan ${grp} (${g[2]}) mula! Giliran Ahli 1, baling dadu.`);
 };
 $("roll").onclick=roll;
 $("menuBtn").onclick=()=>{if(playing)return say("Tamatkan pusingan dahulu untuk ke menu.");openSetup();};
@@ -684,6 +718,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 05:20</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 23:20</div>
 </body>
 </html>
