@@ -39,8 +39,42 @@ h2{font-size:clamp(30px,4.2vw,58px);text-shadow:0 4px 0 #0006}
 .bar{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--yel));z-index:6;transition:width .5s}
 </style>
 <div class="bar" id="bar"></div>
-<div class="bgfx" id="bgfx"></div>
+<div class="aurora"><i></i><i></i><i></i></div><div class="grid"></div><div class="bgfx" id="bgfx"></div>
 
+
+<style>
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.75}
+.aurora i{position:absolute;width:45vmax;height:45vmax;border-radius:50%;mix-blend-mode:screen;animation:au 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#1e7bff;left:5%;top:10%}
+.aurora i:nth-child(2){background:#ff3ea5;right:5%;top:30%;animation-duration:22s;animation-delay:-6s;opacity:.55}
+.aurora i:nth-child(3){background:#38e8ff;left:35%;bottom:0;animation-duration:26s;animation-delay:-12s;opacity:.45}
+@keyframes au{0%{transform:translate(0,0) scale(1)}50%{transform:translate(12vw,-8vh) scale(1.25)}100%{transform:translate(-10vw,10vh) scale(.9)}}
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%)}
+.s>*{filter:blur(10px)}.s.in>*{filter:none}
+.s>*{transform:translateY(40px) scale(.96)}
+.cover h1{background-size:200% auto;animation:shine 4s linear infinite;font-size:clamp(48px,8.4vw,128px)}
+.cover h1{background-image:linear-gradient(90deg,#38e8ff,#fff,#ff3ea5,#ffd23f,#38e8ff)}
+@keyframes shine{to{background-position:200% center}}
+.orbit{position:relative;width:clamp(170px,24vw,320px);aspect-ratio:1;display:grid;place-items:center}
+.orbit .hero{width:62%;filter:drop-shadow(0 0 30px #ff3ea5aa)}
+.orbit .ring{position:absolute;inset:12%;border-radius:50%;border:3px solid #ff3ea566;animation:ring 2.6s ease-out infinite}
+.orbit .ring.r2{animation-delay:1.3s}
+@keyframes ring{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.orbit b{position:absolute;inset:0;animation:orb 6s linear infinite}
+.orbit b::after{content:"";position:absolute;left:50%;top:-2%;width:22%;height:9%;border-radius:99px;transform:translateX(-50%) rotate(30deg);background:linear-gradient(90deg,var(--c) 50%,#fff 50%);box-shadow:0 0 16px var(--c)}
+.orbit .o1{--c:#38e8ff}.orbit .o2{--c:#ffd23f;animation-duration:8s;animation-delay:-3s}.orbit .o3{--c:#2fe3b0;animation-duration:10s;animation-direction:reverse}
+@keyframes orb{to{transform:rotate(360deg)}}
+.steps div,.rules div,.score div,.chips div,.nums div,.wc{backdrop-filter:blur(8px)}
+.steps div,.rules div,.score div,.chips div{background:linear-gradient(160deg,#ffffff1f,#ffffff08);border:1px solid #ffffff2e;box-shadow:0 10px 30px #0006,inset 0 1px 0 #ffffff30;transition:transform .3s,box-shadow .3s}
+.steps div:hover,.rules div:hover,.score div:hover,.chips div:hover{transform:translateY(-6px);box-shadow:0 16px 40px #0008,0 0 0 2px #38e8ff88,0 0 30px #38e8ff55}
+h2{background:linear-gradient(90deg,#fff 60%,#9fdcff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0006)}
+.k{display:inline-block;padding:4px 12px;border-radius:999px;background:#38e8ff1a;border:1px solid #38e8ff55;box-shadow:0 0 18px #38e8ff33;width:max-content}
+.cover .k{margin:0 auto}
+.big,.nums b,.chips b{text-shadow:0 0 24px currentColor}
+#cnt{animation:neon 1.6s ease-in-out infinite alternate}
+@keyframes neon{from{text-shadow:0 0 20px #ffd23f,0 0 60px #ffd23f88}to{text-shadow:0 0 40px #ff3ea5,0 0 100px #ff3ea5aa;color:#fff3b0}}
+.final{animation:pulse2 1.8s ease-in-out infinite}@keyframes pulse2{50%{box-shadow:0 0 70px #ff3ea5cc;transform:scale(1.04)}}
+</style>
 <main class="deck" id="deck">
 
 <style>
@@ -55,7 +89,7 @@ h2{font-size:clamp(30px,4.2vw,58px);text-shadow:0 4px 0 #0006}
 @keyframes pulse{50%{opacity:.4}}
 </style>
 <section class="s cover">
-<svg class="hero" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#ff3ea5" stroke-width="6" stroke-linecap="round"><line x1="50" y1="4" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="96"/><line x1="4" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="96" y2="50"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="73" y1="73" x2="83" y2="83"/><line x1="83" y1="17" x2="73" y2="27"/><line x1="27" y1="73" x2="17" y2="83"/></g><circle cx="50" cy="50" r="31" fill="#ff3ea5"/><circle cx="40" cy="45" r="8" fill="#fff"/><circle cx="60" cy="45" r="8" fill="#fff"/><circle cx="41" cy="47" r="4" fill="#04163d"/><circle cx="59" cy="47" r="4" fill="#04163d"/><path d="M36 64q14-9 28 0" fill="none" stroke="#04163d" stroke-width="4.5" stroke-linecap="round"/></svg>
+<div class="orbit"><i class="ring"></i><i class="ring r2"></i><b class="o1"></b><b class="o2"></b><b class="o3"></b><svg class="hero" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#ff3ea5" stroke-width="6" stroke-linecap="round"><line x1="50" y1="4" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="96"/><line x1="4" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="96" y2="50"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="73" y1="73" x2="83" y2="83"/><line x1="83" y1="17" x2="73" y2="27"/><line x1="27" y1="73" x2="17" y2="83"/></g><circle cx="50" cy="50" r="31" fill="#ff3ea5"/><circle cx="40" cy="45" r="8" fill="#fff"/><circle cx="60" cy="45" r="8" fill="#fff"/><circle cx="41" cy="47" r="4" fill="#04163d"/><circle cx="59" cy="47" r="4" fill="#04163d"/><path d="M36 64q14-9 28 0" fill="none" stroke="#04163d" stroke-width="4.5" stroke-linecap="round"/></svg></div>
 <span class="k" style="font-size:clamp(16px,1.6vw,26px)">TREASURE HUNT WAAW 2026</span>
 <h1>Misi Memburu Superbug</h1>
 <div class="tag"><span class="b">#GoBlue</span><span>Majlis Perasmian · Hospital Setiu</span></div>
@@ -79,9 +113,8 @@ h2{font-size:clamp(30px,4.2vw,58px);text-shadow:0 4px 0 #0006}
 <span class="k">PENGENALAN</span>
 <h2>Apa itu Misi Memburu Superbug?</h2>
 <div class="intro">
-<div><p>Satu <b style="color:var(--yel)">pertandingan berkumpulan</b> sempena Minggu Kesedaran AMR Sedunia (WAAW) 2026.</p><p>Setiap kumpulan bergerak dari satu stesen ke stesen lain, menyelesaikan cabaran dan mengikut <b style="color:var(--cyan)">petunjuk</b> untuk mencari stesen seterusnya.</p><p>Belajar tentang <b style="color:var(--pink)">penggunaan antibiotik yang betul</b> sambil bermain!</p>
-<div class="path"><i style="--d:0s">?</i><span></span><i style="--d:.4s">?</i><span></span><i style="--d:.8s">?</i><span></span><i style="--d:1.2s">?</i><span></span><i class="x" style="--d:1.6s">★</i></div></div>
-<div class="chips"><div><b style="--c:var(--yel)">5</b>kumpulan bertanding</div><div><b style="--c:var(--cyan)">5</b>stesen cabaran</div><div><b style="--c:var(--pink)">1</b>mesej rahsia untuk dibongkar</div></div>
+<div><p>Satu <b style="color:var(--yel)">pertandingan berkumpulan</b> sempena Minggu Kesedaran AMR Sedunia (WAAW) 2026.</p><p>Belajar tentang <b style="color:var(--pink)">penggunaan antibiotik yang betul</b> sambil bermain!</p></div>
+<div class="chips"><div><b style="--c:var(--yel)" data-n="5">5</b>kumpulan bertanding</div><div><b style="--c:var(--cyan)" data-n="5">5</b>stesen cabaran</div><div><b style="--c:var(--pink)">1</b>mesej rahsia untuk dibongkar</div></div>
 </div>
 </section>
 
@@ -118,7 +151,7 @@ h2{font-size:clamp(30px,4.2vw,58px);text-shadow:0 4px 0 #0006}
 <span class="k">MASA</span>
 <h2>20 minit setiap stesen</h2>
 <div class="tl"><div style="--f:5;--c:var(--pink);--d:.2s">5 min bergerak ke stesen</div><div style="--f:15;--c:#1e7bff;--d:.6s">15 minit di stesen</div></div>
-<div class="nums"><div><b>5</b>stesen</div><div><b>100</b>minit keseluruhan</div><div><b>15</b>minit untuk setiap cabaran</div></div>
+<div class="nums"><div><b data-n="5">5</b>stesen</div><div><b data-n="100">100</b>minit keseluruhan</div><div><b data-n="15">15</b>minit untuk setiap cabaran</div></div>
 <p class="note">Masa 15 minit bermula sebaik kumpulan sampai di stesen. Urus setia akan memberitahu bila masa tamat.</p>
 </section>
 
@@ -203,6 +236,9 @@ $("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():do
 addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(cur+1);}else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(cur-1);}else if(e.key==="f"||e.key==="F")$("fs").click();});
 addEventListener("resize",()=>go(cur));
 
+
+/* nombor mengira naik bila slaid masuk */
+new MutationObserver(ms=>ms.forEach(m=>{const t=m.target;if(!t.classList.contains("in")||t._cnt)return;t._cnt=1;t.querySelectorAll("[data-n]").forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});})).observe(deck,{subtree:true,attributes:true,attributeFilter:["class"]});
 /* bunyi dan konfeti */
 let ac=null;function beep(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.12);o.stop(ac.currentTime+.13);}catch(e){}}
 const cv=$("cf"),cx=cv.getContext("2d");let P=[];
