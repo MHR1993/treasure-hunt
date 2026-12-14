@@ -215,6 +215,20 @@ h2.big-amalan{font-size:clamp(24px,3vw,40px)!important;line-height:1.2}
 .scene{transition:transform .38s cubic-bezier(.3,1.3,.5,1);position:relative}.scene.zoom{z-index:70}
 #dback{display:none}.bwrap,.panel .card{transition:filter .3s}body.dz .panel{position:relative;z-index:70}body.dz .bwrap,body.dz .panel .card:not(:has(.scene)),body.dz #roll,body.dz #msg,body.dz .panel>div:not(.card){filter:brightness(.35) blur(1px)}
 #dval{position:fixed;left:50%;top:calc(50% + min(19vw,19vh) + 10px);transform:translate(-50%,0) scale(.6);z-index:71;font:400 clamp(28px,4vw,54px)/1 Bungee,sans-serif;color:#ffc928;text-shadow:0 4px 0 #0007;opacity:0;pointer-events:none;transition:all .25s}#dval.on{opacity:1;transform:translate(-50%,0) scale(1)}
+
+.box{position:relative;overflow:hidden auto;border:2px solid rgba(255,255,255,.18);border-radius:30px}
+.ban{overflow:hidden;padding:22px 20px 16px;gap:8px}
+.ban::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27150%27%20height%3D%27110%27%3E%3Cg%20fill%3D%27white%27%20opacity%3D%27.28%27%3E%3Cg%20transform%3D%27rotate%28-35%2035%2030%29%27%3E%3Crect%20x%3D%2712%27%20y%3D%2722%27%20width%3D%2746%27%20height%3D%2718%27%20rx%3D%279%27/%3E%3C/g%3E%3Cg%20transform%3D%27rotate%28-35%2035%2030%29%27%20opacity%3D%27.55%27%3E%3Crect%20x%3D%2735%27%20y%3D%2722%27%20width%3D%2723%27%20height%3D%2718%27%20rx%3D%279%27/%3E%3C/g%3E%3Ccircle%20cx%3D%27112%27%20cy%3D%2730%27%20r%3D%2711%27/%3E%3Cg%20transform%3D%27rotate%2825%2095%2082%29%27%3E%3Crect%20x%3D%2772%27%20y%3D%2774%27%20width%3D%2742%27%20height%3D%2716%27%20rx%3D%278%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2788%27%20r%3D%277%27/%3E%3C/g%3E%3Cg%20stroke%3D%27white%27%20stroke-width%3D%272.5%27%20opacity%3D%27.35%27%3E%3Cline%20x1%3D%27104%27%20y1%3D%2730%27%20x2%3D%27120%27%20y2%3D%2730%27/%3E%3C/g%3E%3C/svg%3E") 0 0/150px 110px;animation:pillmv 14s linear infinite}
+.ban::after{content:"";position:absolute;left:-30%;top:0;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3s ease-in-out infinite}
+@keyframes pillmv{to{background-position:150px 110px}}@keyframes shine{0%,40%{left:-30%}80%,100%{left:130%}}
+.ban>*:not(.ring):not(.cat){position:relative;z-index:1}.ban .cat{z-index:2}
+.ban .badge{width:clamp(92px,7.5vw,130px);height:clamp(92px,7.5vw,130px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#eef3ff);display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.18),0 0 0 6px rgba(255,255,255,.35),0 0 30px rgba(255,255,255,.5);animation:bob 2s ease-in-out infinite}
+.ban .badge svg{width:64%;height:64%}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.ban b{background:rgba(0,0,0,.22);color:#fff;padding:6px 18px;border-radius:999px;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.ban .ring{z-index:2}
+.big-amalan{display:inline-block;padding:10px 22px;border-radius:22px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.25)}
+.caps{display:flex;justify-content:center;gap:10px;margin:6px 0 2px}.caps i{width:34px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--a) 50%,#fff 50%);box-shadow:0 2px 0 rgba(0,0,0,.25);transform:rotate(-20deg)}.caps i:nth-child(2){transform:rotate(15deg)}
 </style>
 <style>[hidden]{display:none!important}
 .gashome{position:fixed;left:10px;bottom:10px;z-index:200;background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:12px;opacity:.5}
@@ -296,7 +310,7 @@ window.gasHome=function(){};
 
 <a class="gashome" id="gasHome" hidden target="_top">‹ Sistem permarkahan</a>
 <div class="modal on" id="setup"><div class="box">
-  <div class="ban" style="background:linear-gradient(160deg,#0d5cc4,#04245e)"><svg><use href="#bug"/></svg></div>
+  <div class="ban" style="background:linear-gradient(160deg,#1e7bff,#04245e)"><div class="badge"><svg><use href="#bug"/></svg></div></div>
   <div class="in">
     <h2 style="font-family:Bungee,sans-serif;font-weight:400">Ular &amp; Tangga Superbug</h2>
     <p style="color:var(--mut);font-size:18px">Sampai tepat di petak 60 sebelum masa tamat. Ahli bergilir-gilir membaling dadu. Tekan A–E untuk memilih kumpulan dan Enter untuk bermula.</p>
@@ -472,19 +486,30 @@ function draw(){
     <g stroke="url(#wood)" stroke-width="${cw*.065}"><line x1="${ax+nx}" y1="${ay+ny}" x2="${bx+nx}" y2="${by+ny}"/><line x1="${ax-nx}" y1="${ay-ny}" x2="${bx-nx}" y2="${by-ny}"/></g>
     <g stroke="#ffd8a3" stroke-width="${cw*.018}" opacity=".8"><line x1="${ax+nx*1.08}" y1="${ay+ny*1.08}" x2="${bx+nx*1.08}" y2="${by+ny*1.08}"/><line x1="${ax-nx*.92}" y1="${ay-ny*.92}" x2="${bx-nx*.92}" y2="${by-ny*.92}"/></g></g>`;
   }
-  let gi=0;
+  let gi=0;const PAL=[["#ff3d8b","#b5179e","#ffd1e6","#5a0b46"],["#9be15d","#1f9e6e","#eaffd0","#0b4a32"],["#ff9f43","#e8432c","#ffe3c4","#6b1a08"],["#b07cff","#5b2bd6","#ecdfff","#2a0f6b"]];
   for(const [h,[t]] of Object.entries(SNAKES)){
-    const [x1,y1]=center(+h,W,H),[x2,y2]=center(t,W,H);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),bend=cw*.24,px=-dy/L*bend,py=dx/L*bend;
-    const d=`M${x1},${y1} C${x1+dx*.3+px},${y1+dy*.3+py} ${x1+dx*.55-px},${y1+dy*.55-py} ${x1+dx*.78+px*.6},${y1+dy*.78+py*.6} S${x2-dx*.05},${y2-dy*.05} ${x2},${y2}`;
-    const id="sg"+(gi++);
-    defs+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#8b2fd6"/></linearGradient>`;
-    const hr=cw*.17,ang=Math.atan2(dy,dx),fx=Math.cos(ang),fy=Math.sin(ang),ex=-fy*hr*.48,ey=fx*hr*.48,tx=x1-fx*hr,ty=y1-fy*hr;
-    out+=`<g filter="url(#sh)"><g fill="none" stroke-linecap="round"><path d="${d}" stroke="#4a0a3c" stroke-width="${cw*.19}"/><path data-h="${h}" d="${d}" stroke="url(#${id})" stroke-width="${cw*.13}"/>
-    <path d="${d}" stroke="#ffd1e6" stroke-width="${cw*.045}" stroke-dasharray="0 ${cw*.16}" opacity=".9"/></g>
-    <path d="M${tx},${ty} l${-fx*hr*.6-fy*hr*.25},${-fy*hr*.6+fx*hr*.25} M${tx},${ty} l${-fx*hr*.6+fy*hr*.25},${-fy*hr*.6-fx*hr*.25}" stroke="#e5132f" stroke-width="${cw*.025}" stroke-linecap="round"/>
-    <ellipse cx="${x1}" cy="${y1}" rx="${hr*1.1}" ry="${hr*.95}" transform="rotate(${ang*180/Math.PI} ${x1} ${y1})" fill="#ff2e88" stroke="#4a0a3c" stroke-width="${cw*.03}"/>
-    <circle cx="${x1+ex}" cy="${y1+ey}" r="${hr*.32}" fill="#fff"/><circle cx="${x1-ex}" cy="${y1-ey}" r="${hr*.32}" fill="#fff"/>
-    <circle cx="${x1+ex-fx*hr*.08}" cy="${y1+ey-fy*hr*.08}" r="${hr*.16}" fill="#0b2e33"/><circle cx="${x1-ex-fx*hr*.08}" cy="${y1-ey-fy*hr*.08}" r="${hr*.16}" fill="#0b2e33"/></g>`;
+    const [x1,y1]=center(+h,W,H),[x2,y2]=center(t,W,H);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+    const [c1,c2,cl,co]=PAL[gi%PAL.length];const id="sg"+(gi++);const amp=Math.min(cw*.32,L*.14),wav=Math.max(1,Math.round(L/(cw*1.6)))*.5+.5;
+    const N2=48,pts=[];for(let k=0;k<=N2;k++){const t=k/N2,o=amp*Math.sin(t*Math.PI*2*wav)*Math.min(1,t*4);pts.push([x1+dx*t+nx*o,y1+dy*t+ny*o,t]);}
+    const wid=t=>cw*(.15*(1-t)+.025)*(t<.06?.85+t*2.5:1);
+    const lf=[],rt=[];for(let k=0;k<=N2;k++){const a=pts[Math.max(0,k-1)],b=pts[Math.min(N2,k+1)];let tx=b[0]-a[0],ty=b[1]-a[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=wid(pts[k][2]);lf.push([pts[k][0]-ty*w,pts[k][1]+tx*w]);rt.push([pts[k][0]+ty*w,pts[k][1]-tx*w]);}
+    const tip=[x2+ux*cw*.06,y2+uy*cw*.06];
+    const body="M"+lf.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+" L"+tip.join(",")+" L"+rt.reverse().map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+"Z";
+    const cen="M"+pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L");
+    let spots="";for(let k=5;k<N2-3;k+=4){const q=pts[k],w=wid(q[2]);spots+=`<ellipse cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" rx="${(w*.55).toFixed(1)}" ry="${(w*.38).toFixed(1)}" fill="${co}" opacity=".35"/><circle cx="${(q[0]+nx*w*.25).toFixed(1)}" cy="${(q[1]+ny*w*.25).toFixed(1)}" r="${(w*.16).toFixed(1)}" fill="${cl}" opacity=".85"/>`;}
+    defs+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1+nx*cw*.15}" y1="${y1+ny*cw*.15}" x2="${x1-nx*cw*.15}" y2="${y1-ny*cw*.15}" spreadMethod="reflect"><stop offset="0" stop-color="${c2}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+    const hr=cw*.2,ang=Math.atan2(dy,dx),fx=ux,fy=uy,ex=nx*hr*.42,ey=ny*hr*.42,deg=ang*180/Math.PI;
+    const hx=x1-fx*hr*.15,hy=y1-fy*hr*.15,tgx=hx-fx*hr*1.05,tgy=hy-fy*hr*1.05;
+    out+=`<g class="snk" filter="url(#sh)"><path d="${body}" fill="url(#${id})" stroke="${co}" stroke-width="${(cw*.022).toFixed(1)}" stroke-linejoin="round"/>${spots}
+    <path d="${cen}" fill="none" stroke="${cl}" stroke-width="${(cw*.018).toFixed(1)}" stroke-linecap="round" opacity=".55" stroke-dasharray="${(cw*.02).toFixed(1)} ${(cw*.09).toFixed(1)}"/>
+    <path data-h="${h}" d="${cen}" fill="none" stroke="none"/>
+    <path class="tongue" d="M${hx-fx*hr*.8},${hy-fy*hr*.8} L${tgx},${tgy} m0,0 l${(-fx*hr*.3+nx*hr*.22).toFixed(1)},${(-fy*hr*.3+ny*hr*.22).toFixed(1)} M${tgx},${tgy} l${(-fx*hr*.3-nx*hr*.22).toFixed(1)},${(-fy*hr*.3-ny*hr*.22).toFixed(1)}" stroke="#e5132f" stroke-width="${(cw*.022).toFixed(1)}" stroke-linecap="round" fill="none"/>
+    <g transform="rotate(${deg.toFixed(1)} ${hx} ${hy})"><path d="M${hx+hr*.9},${hy} C${hx+hr*.6},${hy-hr*1.05} ${hx-hr*1.1},${hy-hr*1.0} ${hx-hr*1.05},${hy} C${hx-hr*1.1},${hy+hr*1.0} ${hx+hr*.6},${hy+hr*1.05} ${hx+hr*.9},${hy}Z" fill="${c1}" stroke="${co}" stroke-width="${(cw*.024).toFixed(1)}"/>
+    <ellipse cx="${hx-hr*.2}" cy="${hy}" rx="${hr*.55}" ry="${hr*.75}" fill="${cl}" opacity=".25"/></g>
+    <circle cx="${hx+ex}" cy="${hy+ey}" r="${hr*.3}" fill="#fff" stroke="${co}" stroke-width="${(cw*.01).toFixed(1)}"/><circle cx="${hx-ex}" cy="${hy-ey}" r="${hr*.3}" fill="#fff" stroke="${co}" stroke-width="${(cw*.01).toFixed(1)}"/>
+    <circle cx="${hx+ex-fx*hr*.1}" cy="${hy+ey-fy*hr*.1}" r="${hr*.17}" fill="#111"/><circle cx="${hx-ex-fx*hr*.1}" cy="${hy-ey-fy*hr*.1}" r="${hr*.17}" fill="#111"/>
+    <circle cx="${hx+ex-fx*hr*.16+nx*hr*.05}" cy="${hy+ey-fy*hr*.16+ny*hr*.05}" r="${hr*.06}" fill="#fff"/><circle cx="${hx-ex-fx*hr*.16+nx*hr*.05}" cy="${hy-ey-fy*hr*.16+ny*hr*.05}" r="${hr*.06}" fill="#fff"/>
+    <path d="M${hx+ex*1.5+fx*hr*.12},${hy+ey*1.5+fy*hr*.12} L${hx+ex*.6-fx*hr*.38},${hy+ey*.6-fy*hr*.38} M${hx-ex*1.5+fx*hr*.12},${hy-ey*1.5+fy*hr*.12} L${hx-ex*.6-fx*hr*.38},${hy-ey*.6-fy*hr*.38}" stroke="${co}" stroke-width="${(cw*.022).toFixed(1)}" stroke-linecap="round"/></g>`;
   }
   s.innerHTML=defs+out;placePawn(false);
 }
@@ -533,11 +558,11 @@ function say(t){$("msg").textContent=t;}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
 
 function banner(kind,cat){
-  if(kind==="lad")return `<div class="ban" style="background:linear-gradient(160deg,#3be38f,#16924f);color:#06331b"><svg><use href="#lad"/></svg><b>Tangga</b></div>`;
-  if(kind==="sna")return `<div class="ban" style="background:linear-gradient(160deg,#ff4f9d,#8b2fd6);color:#fff"><svg><use href="#sna"/></svg><b>Awas Superbug!</b></div>`;
-  if(kind==="que")return `<div class="ban" style="background:linear-gradient(160deg,#ffe27a,#ffb800);color:#5a3d00"><span class="cat">${esc(cat||"")}</span><svg><use href="#que"/></svg><b>Soalan</b><svg class="ring" viewBox="0 0 70 70"><circle cx="35" cy="35" r="29" stroke="rgba(0,0,0,.15)"/><circle id="rg" cx="35" cy="35" r="29" stroke="#c8106a" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="0" transform="rotate(-90 35 35)"/><text id="rgt" x="35" y="43" text-anchor="middle">${QTIME}</text></svg></div>`;
-  if(kind==="mys")return `<div class="ban" style="background:conic-gradient(from 90deg,#7cf0ff,#b98cff,#ff8ac6,#ffd36b,#7cf0ff);color:#2a0b4a"><svg><use href="#star"/></svg><b>Kad Misteri</b></div>`;
-  return `<div class="ban" style="background:linear-gradient(160deg,#0d5cc4,#04245e)"><svg><use href="#bug"/></svg></div>`;
+  if(kind==="lad")return `<div class="ban" style="background:linear-gradient(160deg,#3be38f,#0f8a54)"><div class="badge"><svg><use href="#lad"/></svg></div><b>Amalan Baik! \u{1F48A}</b></div>`;
+  if(kind==="sna")return `<div class="ban" style="background:linear-gradient(160deg,#ff4f9d,#6a1fc4)"><div class="badge"><svg><use href="#bug"/></svg></div><b>Awas Superbug! \u{1F9A0}</b></div>`;
+  if(kind==="que")return `<div class="ban" style="background:linear-gradient(160deg,#ffe27a,#ffb800);color:#5a3d00"><span class="cat">${esc(cat||"")}</span><div class="badge"><svg><use href="#que"/></svg></div><b>Soalan \u{1F9EA}</b><svg class="ring" viewBox="0 0 70 70"><circle cx="35" cy="35" r="29" stroke="rgba(0,0,0,.15)"/><circle id="rg" cx="35" cy="35" r="29" stroke="#c8106a" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="0" transform="rotate(-90 35 35)"/><text id="rgt" x="35" y="43" text-anchor="middle">${QTIME}</text></svg></div>`;
+  if(kind==="mys")return `<div class="ban" style="background:conic-gradient(from 90deg,#7cf0ff,#b98cff,#ff8ac6,#ffd36b,#7cf0ff);color:#2a0b4a"><div class="badge"><svg><use href="#star"/></svg></div><b>Kad Misteri \u{2728}</b></div>`;
+  return `<div class="ban" style="background:linear-gradient(160deg,#1e7bff,#04245e)"><div class="badge"><svg><use href="#bug"/></svg></div></div>`;
 }
 function modal(html){const m=$("ev");$("evbox").innerHTML=html;m.classList.add("on");return new Promise(res=>{m.onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;/* butang berkunci (keputusan fasilitator): mesti ditekan dua kali dalam 3 saat */if(b.classList.contains("lock")){const now=Date.now();if(b._armed&&now-b._armed<3000){res(b);return;}m.querySelectorAll(".lock").forEach(x=>{x._armed=0;x.classList.remove("armed");x.innerHTML=x.dataset.lbl;});b._armed=now;b.classList.add("armed");b.innerHTML="Tekan "+b.dataset.k+" sekali lagi untuk sahkan";beep(700,60,"sine",.08);clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){b._armed=0;b.classList.remove("armed");b.innerHTML=b.dataset.lbl;}},3000);return;}res(b);};});}
 function closeModal(){$("ev").classList.remove("on");$("ev").onclick=null;clearInterval(qTimer);}
@@ -735,6 +760,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 00:20</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 00:40</div>
 </body>
 </html>
