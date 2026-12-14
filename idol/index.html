@@ -304,6 +304,18 @@ h1{text-shadow:0 0 6px #fff,0 0 18px var(--blue),0 0 36px var(--waaw),0 0 60px r
  .tbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.tbtns .ghost{font-size:13px;padding:0 6px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#mkBox summary{cursor:pointer;font-weight:900;font-size:16px;list-style:none;text-align:center}
+#mkBox summary::-webkit-details-marker{display:none}
+#mkBox[open] summary{margin-bottom:10px}
+.mkq{margin:12px 0 0}.mkq>b{display:block;font-size:15px;margin-bottom:2px}.mkq>small{display:block;color:var(--mut,#b9c6e6);font-size:12.5px;margin-bottom:6px}
+.mkopts{display:flex;flex-wrap:wrap;gap:6px}
+.mkopts button{min-height:40px;padding:6px 12px;border-radius:14px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:var(--ink);font-weight:800;font-size:13.5px;text-align:left;line-height:1.2}
+.mkopts button i{font-style:normal;display:inline-block;min-width:22px;margin-right:6px;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.14);text-align:center}
+.mkopts button[aria-pressed=true]{border-color:#ffd23f;background:rgba(255,210,63,.18);box-shadow:0 0 14px rgba(255,210,63,.35)}
+.mkstep{display:flex;align-items:center;gap:10px}.mkstep button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:var(--ink);font-size:22px;font-weight:900}.mkstep b{font-size:22px;min-width:28px;text-align:center}
+.mktot{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:14px;font-weight:900}.mktot b{font-size:40px;color:#ffd23f}.mktot small{font-size:18px;opacity:.8}
+.mksave{min-height:56px;font-size:20px}
 </style>
 <script>
 /* Versi dihoskan di luar Google (GitHub Pages). Markah dihantar terus ke Apps Script tanpa log masuk Google,
@@ -372,6 +384,13 @@ window.gasHome=function(){};
 </div>
 
 <div class="mini" id="mini" aria-live="polite"><span class="mp" id="miniP"></span><span class="mc" id="miniC">7:00</span><button id="miniGo" type="button">Lihat</button></div>
+<details class="panel" id="mkBox">
+<summary id="mkSum">&#128221; Markah fasilitator · Kumpulan <b id="mkG">A</b></summary>
+<div id="mkForm"></div>
+<div class="mktot"><span>Jumlah</span><b id="mkTot">–</b><small>/20</small></div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="go mksave" id="mkSave" type="button">Simpan markah ke sistem</button></div>
+<p class="hint" id="mkStat" style="text-align:center;margin:8px 0 0"></p>
+</details>
 <details class="panel" id="recBox">
 <summary id="recSum">Rekod cabutan &amp; hantar ke sistem permarkahan</summary>
 <div id="rec" style="margin-top:8px"></div>
@@ -486,7 +505,7 @@ $("rec").addEventListener("click",e=>{const a=e.target.closest(".send");if(!a)re
 $("wsave").onclick=()=>{const u=$("wurl").value.trim();if(u&&!okUrl(u)){$("wstat").textContent="Pautan tidak sah. Ia mesti bermula dengan https:\/\/script.google.com/ dan berakhir dengan /exec.";return;}wurl=u;try{localStorage.setItem(UKEY,u)}catch(e){}renderRec();};
 function askPin(){const v=prompt("Masukkan PIN fasilitator untuk memadam markah:");if(v===null)return false;if(String(v).trim()!=="2026"){alert("PIN salah. Markah tidak dipadam.");return false}return true}
 let clrT=0;$("clr").onclick=()=>{if(askPin()){const gs=Object.keys(rec);rec={};save();chips();renderRec();show(null);$("clr").textContent="Padam rekod";
- if(GAS&&gs.length){let left=gs.length,bad=0;$("recSum").textContent="Memadam tema dan melodi dalam sistem permarkahan…";gs.forEach(g=>gasSave(5,g,{tema:"",melodi:""},(r)=>{if(!r)bad++;if(--left===0)$("recSum").textContent=bad?"Rekod dipadam, tetapi "+bad+" kumpulan gagal dipadam dalam sistem permarkahan. Cuba lagi.":"Rekod dipadam, termasuk tema dan melodi dalam sistem permarkahan.";}));}
+ if(GAS&&gs.length){let left=gs.length,bad=0;$("recSum").textContent="Memadam tema dan melodi dalam sistem permarkahan…";try{mk={};localStorage.removeItem("sidolMk1");mkRender();}catch(e){}gs.forEach(g=>gasSave(5,g,{tema:"",melodi:"",mesej:"",salah:"",kreativiti:"",ahli:"",katakunci:"",daya:"",lebih:false},(r)=>{if(!r)bad++;if(--left===0)$("recSum").textContent=bad?"Rekod dipadam, tetapi "+bad+" kumpulan gagal dipadam dalam sistem permarkahan. Cuba lagi.":"Rekod dipadam, termasuk tema dan melodi dalam sistem permarkahan.";}));}
 }};
 // timer
 let tEnd=0,tTot=420,tick=null,warned={};
@@ -513,6 +532,49 @@ function loop(){const left=Math.max(0,Math.ceil((tEnd-Date.now())/1000));$("cloc
  const label=()=>{b.innerHTML=isFs()?"&#x2715; Keluar skrin penuh":"&#x26F6; Skrin penuh"};
  b.onclick=()=>{try{isFs()?exit.call(d):req.call(el)}catch(e){}keep();};
  d.addEventListener("fullscreenchange",label);d.addEventListener("webkitfullscreenchange",label);label();
+
+/* ===== Markah fasilitator (masuk terus ke sistem permarkahan) ===== */
+const MKKEY="sidolMk1";let mk={};try{mk=JSON.parse(localStorage.getItem(MKKEY)||"{}")||{}}catch(e){mk={}}
+const MKQ=[
+ {k:"mesej",t:"A. Mesej tema disampaikan",s:"Mesej utama tema yang dicabut (lihat baris “Mesej” di atas)",o:[[3,6,"Jelas dan betul"],[2,4,"Ada, tetapi kurang jelas atau sebahagian"],[1,2,"Sedikit sahaja berkaitan"],[0,0,"Tidak disampaikan"]]},
+ {k:"salah",t:"Kesilapan fakta yang besar",s:"Tolak 1 markah setiap satu (contoh: “antibiotik untuk selsema”)",step:[0,10]},
+ {k:"kreativiti",t:"B. Kreativiti lirik dan gaya",o:[[5,5,"Lirik asli dan berima, gaya kreatif, ada unsur tambahan"],[4,4,"Berima dengan beberapa unsur kreatif"],[3,3,"Berima dengan sedikit unsur kreatif"],[2,2,"Lirik ringkas, persembahan biasa"],[1,1,"Sangat ringkas, kurang bermaya"],[0,0,"Tiada lirik asli"]]},
+ {k:"ahli",t:"C. Ahli yang hadir tetapi TIDAK menyanyi",o:[[0,4,"Semua menyanyi"],[1,3,"1 orang"],[2,2,"2 orang"],[3,1,"3 orang atau lebih"]]},
+ {k:"katakunci",t:"D. Kata kunci digunakan dengan betul",o:[[3,3,"Ketiga-tiga"],[2,2,"2 kata kunci"],[1,1,"1 kata kunci"],[0,0,"Tiada"]]},
+ {k:"daya",t:"E. Daya tarikan",o:[[2,2,"Yakin, bertenaga, menghiburkan"],[1,1,"Sederhana"],[0,0,"Kurang yakin"]]},
+ {k:"lebih",t:"Penalti: persembahan melebihi 2 minit",o:[[false,0,"Tidak"],[true,-1,"Ya (−1)"]]}
+];
+function mkCur(){return mk[grp]||(mk[grp]={salah:0,lebih:false});}
+function mkTotal(d){if(d.mesej===undefined||d.mesej===""||d.mesej===null)return null;
+ const A=Math.max(0,Math.min(3,+d.mesej)*2-(+d.salah||0));const C=d.ahli===undefined||d.ahli===""?0:[4,3,2,1][Math.min(3,+d.ahli)];
+ return Math.max(0,A+(+d.kreativiti||0)+C+(+d.katakunci||0)+(+d.daya||0)-(d.lebih?1:0));}
+function mkRender(){
+ $("mkG").textContent=grp;const d=mkCur();
+ $("mkForm").innerHTML=MKQ.map(q=>q.step?`<div class="mkq"><b>${q.t}</b><small>${q.s}</small><div class="mkstep"><button type="button" data-k="${q.k}" data-d="-1">−</button><b>${+d[q.k]||0}</b><button type="button" data-k="${q.k}" data-d="1">+</button></div></div>`
+  :`<div class="mkq"><b>${q.t}</b>${q.s?`<small>${q.s}</small>`:""}<div class="mkopts">${q.o.map(([v,m,t])=>`<button type="button" data-k="${q.k}" data-v="${v}" aria-pressed="${String(d[q.k])===String(v)}"><i>${m>0?m:m}</i>${t}</button>`).join("")}</div></div>`).join("");
+ const t=mkTotal(d);$("mkTot").textContent=t===null?"–":t;
+ $("mkStat").textContent=d.ss==="ok"?"✓ Disimpan dalam sistem permarkahan"+(d.at?" ("+d.at+")":""):d.ss==="busy"?"Menyimpan…":d.ss==="err"?"⚠️ Gagal disimpan. Tekan Simpan sekali lagi.":d.dirty?"Belum disimpan":"";
+ $("mkStat").style.color=d.ss==="err"?"#ff8a8a":d.ss==="ok"&&!d.dirty?"#7dffb4":"";
+}
+function mkKeep(){try{localStorage.setItem(MKKEY,JSON.stringify(mk))}catch(e){}}
+$("mkForm").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=mkCur(),k=b.dataset.k;
+ if(b.dataset.d){d[k]=Math.max(0,Math.min(10,(+d[k]||0)+(+b.dataset.d)));}
+ else{const v=b.dataset.v;d[k]=v==="true"?true:v==="false"?false:+v;}
+ d.dirty=true;if(d.ss==="ok")d.ss="";mkKeep();mkRender();};
+$("mkSave").onclick=()=>{const d=mkCur(),g=grp;
+ if(d.mesej===undefined){$("mkStat").textContent="Pilih sekurang-kurangnya markah A dahulu.";return;}
+ if(!GAS){$("mkStat").textContent="Buka halaman ini melalui pautan sistem permarkahan untuk menyimpan.";return;}
+ const data={mesej:d.mesej,salah:+d.salah||0,kreativiti:d.kreativiti??"",ahli:d.ahli??"",katakunci:d.katakunci??"",daya:d.daya??"",lebih:!!d.lebih};
+ if(rec[g]){data.tema=THEMES[rec[g].ti].t;data.melodi=MELODIES[rec[g].mi][0];}
+ d.ss="busy";mkRender();
+ gasSave(5,g,data,(r,err)=>{d.ss=r?"ok":"err";if(r){d.dirty=false;d.at=r.at||"";}mkKeep();if(grp===g)mkRender();});};
+function mkLoad(g){if(!GAS||typeof gasPeek!=="function")return;gasPeek(5,g,v=>{if(!v)return;const d=mk[g]||{};if(d.dirty)return;
+ if(v.mesej===""||v.mesej===undefined){if(d.ss==="ok"){delete mk[g];mkKeep();if(grp===g)mkRender();}return;}
+ mk[g]={mesej:+v.mesej,salah:+v.salah||0,kreativiti:v.kreativiti===""?undefined:+v.kreativiti,ahli:v.ahli===""?undefined:+v.ahli,katakunci:v.katakunci===""?undefined:+v.katakunci,daya:v.daya===""?undefined:+v.daya,lebih:v.lebih===true||v.lebih==="TRUE",ss:"ok"};
+ mkKeep();if(grp===g)mkRender();});}
+$("mkBox").addEventListener("toggle",()=>{if($("mkBox").open)mkLoad(grp);});
+$("grp").addEventListener("click",()=>setTimeout(()=>{mkRender();if($("mkBox").open)mkLoad(grp);},0));
+mkRender();
 })();
 
 // bar pemasa kecil: muncul bila pemasa berjalan tetapi panel pemasa di luar skrin
@@ -531,6 +593,6 @@ chips();renderRec();show(rec[grp]);
 })();
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 00:20</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 02:20</div>
 </body>
 </html>
