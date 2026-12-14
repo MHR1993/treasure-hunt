@@ -4,265 +4,226 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taklimat Misi Memburu Superbug</title>
-<meta name="claude:search" content="Slaid taklimat interaktif untuk Treasure Hunt WAAW 2026, Misi Memburu Superbug, sempena Minggu Kesedaran AMR Sedunia. Peserta melihat pengenalan, misi, masa, peraturan dan markah. Gaya gelap kebiruan dengan kuman dan kapsul terapung, peralihan slaid bergerak dan kiraan detik penutup.">
+<meta name="claude:search" content="Slaid taklimat untuk Treasure Hunt WAAW 2026, Misi Memburu Superbug. Peserta melihat pengenalan, misi kumpulan, masa, peraturan dan markah, kemudian kiraan detik 3-2-1. Gaya poster pop berwarna terang dengan latar biru, kad putih bergaris hitam tebal, tulisan hitam besar dan pelekat kuman serta kapsul yang bergerak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bungee&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bungee&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#04163d;--bg2:#0a2a6b;--ink:#f4f8ff;--mut:#a9bde6;--pink:#ff3ea5;--yel:#ffd23f;--cyan:#38e8ff;--A:#e5484d;--B:#3b82f6;--C:#22a35a;--D:#e0a100;--E:#8b5cf6}
+:root{color-scheme:light;--blue:#1446ff;--ink:#0b0b14;--yel:#ffd400;--pink:#ff2e88;--cyan:#00d4ff;--green:#00c26e;--purple:#8b3dff;--white:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 90% at 30% 0%,#123d9a 0%,var(--bg) 60%);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow:hidden}
-h1,h2{font-family:Bungee,"Baloo 2",sans-serif;font-weight:400;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4.2vw,58px);text-shadow:0 4px 0 #0006}
-.k{font-weight:800;color:var(--cyan);font-size:clamp(14px,1.2vw,20px);letter-spacing:.06em}
+body{margin:0;background:var(--blue);color:var(--white);font:800 20px/1.35 "Baloo 2","Arial Rounded MT Bold",Arial,sans-serif;overflow:hidden}
+h1,h2{font-family:Bungee,"Arial Black",Arial,sans-serif;font-weight:400;line-height:1.02;margin:0;color:var(--white);text-shadow:4px 4px 0 var(--ink)}
+h2{font-size:clamp(30px,4vw,60px)}
+.tag{display:inline-block;width:max-content;padding:6px 16px;border:3px solid var(--ink);border-radius:999px;background:var(--yel);color:var(--ink);font-size:clamp(15px,1.3vw,22px);box-shadow:4px 4px 0 var(--ink)}
+.card{background:var(--white);color:var(--ink);border:4px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.bgfx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.bgfx i{position:absolute;opacity:.28;animation:fl linear infinite}
-.bgfx .cap{width:70px;height:26px;border-radius:13px;background:linear-gradient(90deg,var(--c1) 50%,#fff 50%)}
-.bgfx .bug{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8fc8,var(--pink));box-shadow:0 0 0 6px #ff3ea533}
-@keyframes fl{0%{transform:translateY(110vh) rotate(0)}100%{transform:translateY(-20vh) rotate(360deg)}}
-.deck{position:fixed;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;z-index:1;scrollbar-width:none}
+.bgdots{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(#ffffff26 2.5px,transparent 3px);background-size:34px 34px}
+.stk{position:fixed;z-index:0;pointer-events:none;animation:wig 3.2s ease-in-out infinite}
+.stk svg{width:100%;height:100%;filter:drop-shadow(5px 5px 0 #0b0b14)}
+@keyframes wig{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-12px)}}
+.deck{position:fixed;inset:0;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.s{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:5vh 6vw 12vh;gap:2.2vh;position:relative;overflow:hidden}
-.s>*{opacity:0;transform:translateY(40px);transition:opacity .6s,transform .7s cubic-bezier(.2,1.2,.4,1)}
-.s.in>*{opacity:1;transform:none}
-.s.in>*:nth-child(2){transition-delay:.12s}.s.in>*:nth-child(3){transition-delay:.24s}.s.in>*:nth-child(4){transition-delay:.36s}.s.in>*:nth-child(5){transition-delay:.48s}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px}
-.nav button{min-width:48px;height:48px;border-radius:24px;border:2px solid #ffffff40;background:#0a2a6bcc;color:var(--ink);font:800 18px "Baloo 2";padding:0 16px;cursor:pointer}
-.nav button:focus-visible{outline:3px solid var(--yel)}
-.dots{display:flex;gap:7px}.dots b{width:10px;height:10px;border-radius:50%;background:#ffffff40;transition:.3s}.dots b.on{background:var(--yel);width:28px;border-radius:6px}
-.bar{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--yel));z-index:6;transition:width .5s}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;padding:5vh 7vw 13vh;position:relative;overflow:hidden}
+.s>*{opacity:0;transform:translateY(60px) scale(.9) rotate(-2deg)}
+.s.in>*{animation:pop .7s cubic-bezier(.2,1.6,.4,1) forwards}
+.s.in>*:nth-child(2){animation-delay:.12s}.s.in>*:nth-child(3){animation-delay:.26s}.s.in>*:nth-child(4){animation-delay:.4s}.s.in>*:nth-child(5){animation-delay:.54s}
+@keyframes pop{to{opacity:1;transform:none}}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:14px;padding:14px}
+.nav button{height:52px;min-width:52px;padding:0 18px;border:3px solid var(--ink);border-radius:26px;background:var(--white);color:var(--ink);font:800 19px "Baloo 2",Arial,sans-serif;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.nav button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.nav button:focus-visible{outline:4px solid var(--yel)}
+.nav button:disabled{opacity:.5}
+.dots{display:flex;gap:8px}.dots b{width:14px;height:14px;border-radius:50%;background:var(--white);border:3px solid var(--ink);transition:.3s}.dots b.on{background:var(--yel);width:34px;border-radius:8px}
 </style>
-<div class="bar" id="bar"></div>
-<div class="aurora"><i></i><i></i><i></i></div><div class="grid"></div><div class="bgfx" id="bgfx"></div>
+<div class="bgdots"></div>
+<div id="stk"></div>
 
-
-<style>
-.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.75}
-.aurora i{position:absolute;width:45vmax;height:45vmax;border-radius:50%;mix-blend-mode:screen;animation:au 18s ease-in-out infinite alternate}
-.aurora i:nth-child(1){background:#1e7bff;left:5%;top:10%}
-.aurora i:nth-child(2){background:#ff3ea5;right:5%;top:30%;animation-duration:22s;animation-delay:-6s;opacity:.55}
-.aurora i:nth-child(3){background:#38e8ff;left:35%;bottom:0;animation-duration:26s;animation-delay:-12s;opacity:.45}
-@keyframes au{0%{transform:translate(0,0) scale(1)}50%{transform:translate(12vw,-8vh) scale(1.25)}100%{transform:translate(-10vw,10vh) scale(.9)}}
-.grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%)}
-.s>*{filter:blur(10px)}.s.in>*{filter:none}
-.s>*{transform:translateY(40px) scale(.96)}
-.cover h1{background-size:200% auto;animation:shine 4s linear infinite;font-size:clamp(48px,8.4vw,128px)}
-.cover h1{background-image:linear-gradient(90deg,#38e8ff,#fff,#ff3ea5,#ffd23f,#38e8ff)}
-@keyframes shine{to{background-position:200% center}}
-.orbit{position:relative;width:clamp(170px,24vw,320px);aspect-ratio:1;display:grid;place-items:center}
-.orbit .hero{width:62%;filter:drop-shadow(0 0 30px #ff3ea5aa)}
-.orbit .ring{position:absolute;inset:12%;border-radius:50%;border:3px solid #ff3ea566;animation:ring 2.6s ease-out infinite}
-.orbit .ring.r2{animation-delay:1.3s}
-@keyframes ring{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.35);opacity:0}}
-.orbit b{position:absolute;inset:0;animation:orb 6s linear infinite}
-.orbit b::after{content:"";position:absolute;left:50%;top:-2%;width:22%;height:9%;border-radius:99px;transform:translateX(-50%) rotate(30deg);background:linear-gradient(90deg,var(--c) 50%,#fff 50%);box-shadow:0 0 16px var(--c)}
-.orbit .o1{--c:#38e8ff}.orbit .o2{--c:#ffd23f;animation-duration:8s;animation-delay:-3s}.orbit .o3{--c:#2fe3b0;animation-duration:10s;animation-direction:reverse}
-@keyframes orb{to{transform:rotate(360deg)}}
-.steps div,.rules div,.score div,.chips div,.nums div,.wc{backdrop-filter:blur(8px)}
-.steps div,.rules div,.score div,.chips div{background:linear-gradient(160deg,#ffffff1f,#ffffff08);border:1px solid #ffffff2e;box-shadow:0 10px 30px #0006,inset 0 1px 0 #ffffff30;transition:transform .3s,box-shadow .3s}
-.steps div:hover,.rules div:hover,.score div:hover,.chips div:hover{transform:translateY(-6px);box-shadow:0 16px 40px #0008,0 0 0 2px #38e8ff88,0 0 30px #38e8ff55}
-h2{background:linear-gradient(90deg,#fff 60%,#9fdcff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0006)}
-.k{display:inline-block;padding:4px 12px;border-radius:999px;background:#38e8ff1a;border:1px solid #38e8ff55;box-shadow:0 0 18px #38e8ff33;width:max-content}
-.cover .k{margin:0 auto}
-.big,.nums b,.chips b{text-shadow:0 0 24px currentColor}
-#cnt{animation:neon 1.6s ease-in-out infinite alternate}
-@keyframes neon{from{text-shadow:0 0 20px #ffd23f,0 0 60px #ffd23f88}to{text-shadow:0 0 40px #ff3ea5,0 0 100px #ff3ea5aa;color:#fff3b0}}
-.final{animation:pulse2 1.8s ease-in-out infinite}@keyframes pulse2{50%{box-shadow:0 0 70px #ff3ea5cc;transform:scale(1.04)}}
-</style>
-
-<style>
-/* kejelasan teks */
-.aurora{opacity:.5}
-h2{background:none!important;color:#fff!important;-webkit-background-clip:initial!important;background-clip:initial!important;filter:none!important;text-shadow:0 3px 0 #000a,0 0 24px #000c}
-.note,.go{color:#f1f6ff!important;font-weight:700;text-shadow:0 2px 8px #000c}
-.steps div,.rules div,.score div,.chips div{background:linear-gradient(160deg,#0b2a6fe6,#061a48e6)!important;border:1px solid #7cc4ff66!important;color:#fff}
-.steps div,.rules div,.score div,.chips div,.intro p,.amr p{font-weight:600}
-.intro p{text-shadow:0 2px 10px #000c;color:#fff}
-.k{background:#04163dcc!important;color:#7df3ff!important;border-color:#38e8ff99!important}
-.tag span{background:#04163dcc;color:#fff}
-.wc{color:#04163d}
-.tl div{text-shadow:0 1px 4px #0008}
-.nums div{color:#fff;font-weight:700;text-shadow:0 2px 8px #000c}
-</style>
 <main class="deck" id="deck">
 
 <style>
-.cover{align-items:center;text-align:center}
-.cover h1{font-size:clamp(44px,8vw,120px);background:linear-gradient(90deg,var(--cyan),#fff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 #0005)}
-.tag{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.tag span{padding:6px 16px;border-radius:999px;background:#ffffff14;border:2px solid #ffffff30;font-weight:800}
-.tag span.b{background:#1e7bff;border-color:#7cb4ff}
-.hero{width:clamp(140px,20vw,260px);animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-14px) rotate(-6deg)}}
-.go{font-weight:800;color:var(--yel);animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.4}}
+.cover{align-items:center;text-align:center;gap:1.6vh;padding-top:3vh}
+.cover h1{font-size:clamp(40px,min(6.2vw,11vh),112px);text-shadow:6px 6px 0 var(--ink)}
+.cover h1 span{color:var(--yel)}
+.bugwrap{position:relative;width:clamp(100px,22vh,220px);aspect-ratio:1}
+.bugwrap svg{position:relative;width:100%;height:100%;animation:boing 1.6s ease-in-out infinite;filter:drop-shadow(7px 7px 0 #0b0b14)}
+@keyframes boing{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.1) rotate(4deg)}}
+.burst{position:absolute;inset:-22%;background:repeating-conic-gradient(var(--yel) 0 10deg,transparent 10deg 20deg);border-radius:50%;opacity:.6;animation:spin 14s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hint{color:var(--white);font-size:clamp(17px,1.4vw,24px);text-shadow:2px 2px 0 var(--ink);animation:blink 1.2s steps(2) infinite;margin:0}
+@keyframes blink{50%{opacity:.35}}
 </style>
 <section class="s cover">
-<div class="orbit"><i class="ring"></i><i class="ring r2"></i><b class="o1"></b><b class="o2"></b><b class="o3"></b><svg class="hero" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#ff3ea5" stroke-width="6" stroke-linecap="round"><line x1="50" y1="4" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="96"/><line x1="4" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="96" y2="50"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="73" y1="73" x2="83" y2="83"/><line x1="83" y1="17" x2="73" y2="27"/><line x1="27" y1="73" x2="17" y2="83"/></g><circle cx="50" cy="50" r="31" fill="#ff3ea5"/><circle cx="40" cy="45" r="8" fill="#fff"/><circle cx="60" cy="45" r="8" fill="#fff"/><circle cx="41" cy="47" r="4" fill="#04163d"/><circle cx="59" cy="47" r="4" fill="#04163d"/><path d="M36 64q14-9 28 0" fill="none" stroke="#04163d" stroke-width="4.5" stroke-linecap="round"/></svg></div>
-<span class="k" style="font-size:clamp(16px,1.6vw,26px)">TREASURE HUNT WAAW 2026</span>
-<h1>Misi Memburu Superbug</h1>
-<div class="tag"><span class="b">#GoBlue</span><span>Majlis Perasmian · Hospital Setiu</span></div>
-<p class="go">Tekan → atau butang Seterusnya untuk mula</p>
+<div class="bugwrap"><div class="burst"></div><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#ff2e88" stroke-width="7" stroke-linecap="round"><line x1="50" y1="4" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="96"/><line x1="4" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="96" y2="50"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="73" y1="73" x2="83" y2="83"/><line x1="83" y1="17" x2="73" y2="27"/><line x1="27" y1="73" x2="17" y2="83"/></g><circle cx="50" cy="50" r="31" fill="#ff2e88" stroke="#0b0b14" stroke-width="3.5"/><circle cx="40" cy="45" r="8" fill="#fff" stroke="#0b0b14" stroke-width="2"/><circle cx="60" cy="45" r="8" fill="#fff" stroke="#0b0b14" stroke-width="2"/><circle cx="41" cy="47" r="4" fill="#0b0b14"/><circle cx="59" cy="47" r="4" fill="#0b0b14"/><path d="M36 64q14-9 28 0" fill="none" stroke="#0b0b14" stroke-width="4.5" stroke-linecap="round"/></svg></div>
+<span class="tag">TREASURE HUNT WAAW 2026</span>
+<h1>Misi Memburu <span>Superbug</span></h1>
+<div class="row"><span class="tag" style="background:var(--cyan)">#GoBlue</span><span class="tag" style="background:var(--white)">Majlis Perasmian · Hospital Setiu</span></div>
+<p class="hint">Tekan → untuk mula</p>
 </section>
 
 <style>
-.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4vw;align-items:center}
-.intro p{font-size:clamp(18px,1.8vw,28px);margin:0 0 1.6vh}
-.chips{display:grid;gap:1.6vh}
-.chips div{display:flex;align-items:center;gap:18px;padding:14px 20px;border-radius:20px;background:#ffffff10;font-size:clamp(16px,1.5vw,24px)}
-.chips b{font-family:Bungee;font-weight:400;font-size:clamp(40px,5vw,76px);color:var(--c);line-height:1;min-width:1.6em;text-align:center}
-.path{display:flex;align-items:center;gap:10px;margin-top:1vh}
-.path i{width:clamp(34px,3.4vw,52px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Bungee;background:#ffffff14;border:3px dashed #ffffff50;animation:hop 2.5s ease-in-out infinite;animation-delay:var(--d)}
-.path i.x{background:var(--pink);border:0;color:#fff}
-.path span{flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--yel) 0 10px,transparent 10px 18px)}
-@keyframes hop{0%,100%{transform:none}15%{transform:translateY(-10px) scale(1.1)}}
-@media(max-width:800px){.intro{grid-template-columns:1fr}}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3vw;align-items:stretch}
+.intro .card{padding:clamp(18px,2.4vw,34px);font-size:clamp(20px,2vw,32px);line-height:1.3;display:flex;flex-direction:column;justify-content:center;gap:2vh}
+.intro .card p{margin:0}
+.hl{background:var(--yel);padding:0 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl.p{background:var(--pink);color:#fff}
+.stats{display:grid;gap:14px}
+.stats div{display:flex;align-items:center;gap:18px;padding:12px 20px;border:4px solid var(--ink);border-radius:20px;background:var(--c);color:var(--ink);box-shadow:6px 6px 0 var(--ink);font-size:clamp(18px,1.7vw,28px)}
+.stats b{font-family:Bungee,"Arial Black",sans-serif;font-weight:400;font-size:clamp(46px,5.4vw,84px);line-height:1;min-width:1.2em;text-align:center}
+@media(max-width:850px){.intro{grid-template-columns:1fr}}
 </style>
 <section class="s">
-<span class="k">PENGENALAN</span>
+<span class="tag">PENGENALAN</span>
 <h2>Apa itu Misi Memburu Superbug?</h2>
 <div class="intro">
-<div><p>Satu <b style="color:var(--yel)">pertandingan berkumpulan</b> sempena Minggu Kesedaran AMR Sedunia (WAAW) 2026.</p><p>Belajar tentang <b style="color:var(--pink)">penggunaan antibiotik yang betul</b> sambil bermain!</p></div>
-<div class="chips"><div><b style="--c:var(--yel)" data-n="5">5</b>kumpulan bertanding</div><div><b style="--c:var(--cyan)" data-n="5">5</b>stesen cabaran</div><div><b style="--c:var(--pink)">1</b>mesej rahsia untuk dibongkar</div></div>
+<div class="card"><p>Satu <span class="hl">pertandingan berkumpulan</span> sempena Minggu Kesedaran AMR Sedunia (WAAW) 2026.</p><p>Belajar tentang <span class="hl p">penggunaan antibiotik yang betul</span> sambil bermain!</p></div>
+<div class="stats"><div style="--c:var(--yel)"><b data-n="5">5</b>kumpulan bertanding</div><div style="--c:var(--cyan)"><b data-n="5">5</b>stesen cabaran</div><div style="--c:var(--pink);color:#fff"><b data-n="1">1</b>mesej rahsia</div></div>
 </div>
 </section>
 
 <style>
-.mission{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.wc{width:clamp(110px,12vw,170px);aspect-ratio:3/4;border-radius:16px;background:linear-gradient(160deg,#fff,#dfe8ff);color:#04163d;display:grid;place-items:center;font-family:Bungee;font-size:clamp(14px,1.4vw,22px);box-shadow:0 10px 0 #0004;transform:rotate(var(--r));animation:flip 4s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes flip{0%,70%,100%{transform:rotate(var(--r)) rotateY(0)}80%{transform:rotate(var(--r)) rotateY(180deg)}}
-.arrow{font-size:clamp(30px,4vw,60px);color:var(--yel)}
-.final{padding:18px 26px;border-radius:20px;background:linear-gradient(135deg,var(--pink),#7a2cff);font-family:Bungee;font-size:clamp(18px,2vw,30px);box-shadow:0 0 40px #ff3ea566}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;font-size:clamp(16px,1.5vw,24px)}
-.steps div{padding:16px 18px;border-radius:18px;background:#ffffff10}
-.steps b{display:block;font-family:Bungee;color:var(--yel);font-size:clamp(22px,2.2vw,34px)}
-@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.flow{display:flex;align-items:center;gap:1.2vw;flex-wrap:wrap}
+.kad{width:clamp(78px,8.3vw,128px);aspect-ratio:3/4;display:grid;place-items:center;background:var(--white);color:var(--ink);border:4px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);font-family:Bungee,"Arial Black",sans-serif;font-size:clamp(15px,1.4vw,22px);transform:rotate(var(--r));animation:flip 3.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes flip{0%,75%,100%{transform:rotate(var(--r))}85%{transform:rotate(var(--r)) translateY(-16px) scale(1.08)}}
+.arr{font-family:Bungee,"Arial Black",sans-serif;font-size:clamp(34px,4vw,64px);color:var(--yel);text-shadow:3px 3px 0 var(--ink)}
+.board{padding:16px 22px;background:var(--white);color:var(--ink);border:4px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);font-family:Bungee,"Arial Black",sans-serif;font-size:clamp(16px,1.6vw,26px);text-align:center;position:relative}
+.board::before{content:"";position:absolute;left:50%;top:-14px;width:22px;height:22px;border-radius:50%;background:var(--pink);border:3px solid var(--ink);transform:translateX(-50%)}
+.board small{display:block;font-family:"Baloo 2",Arial,sans-serif;font-size:clamp(15px,1.2vw,19px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw}
+.steps .card{padding:16px 18px;font-size:clamp(17px,1.5vw,24px);line-height:1.3}
+.steps .card b{display:inline-grid;place-items:center;width:46px;height:46px;margin-bottom:8px;border:3px solid var(--ink);border-radius:50%;background:var(--c);color:var(--ink);font-family:Bungee,"Arial Black",sans-serif;font-weight:400;font-size:24px}
+@media(max-width:850px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="s">
-<span class="k">MISI KUMPULAN ANDA</span>
-<h2>Kumpul 5 kad, bina 1 mesej</h2>
-<div class="mission"><div class="wc" style="--r:-6deg;--d:0s">KAD 1</div><div class="wc" style="--r:4deg;--d:.4s">KAD 2</div><div class="wc" style="--r:-3deg;--d:.8s">KAD 3</div><div class="wc" style="--r:6deg;--d:1.2s">KAD 4</div><div class="wc" style="--r:-4deg;--d:1.6s">KAD 5</div><span class="arrow">➜</span><div class="final">MESEJ RAHSIA</div></div>
-<div class="steps"><div><b>1</b>Selesaikan cabaran di setiap stesen.</div><div><b>2</b>Dapatkan <b style="display:inline;font-size:inherit;color:var(--cyan);font-family:inherit">kad perkataan</b> dan <b style="display:inline;font-size:inherit;color:var(--cyan);font-family:inherit">petunjuk</b> ke stesen seterusnya.</div><div><b>3</b>Di stesen terakhir, susun 5 kad menjadi satu ayat dan baca dengan lantang!</div></div>
+<span class="tag">MISI KUMPULAN ANDA</span>
+<h2>Kumpul 5 kad, bongkar mesej rahsia</h2>
+<div class="flow"><div class="kad" style="--r:-6deg;--d:0s">KAD 1</div><div class="kad" style="--r:5deg;--d:.3s">KAD 2</div><div class="kad" style="--r:-3deg;--d:.6s">KAD 3</div><div class="kad" style="--r:6deg;--d:.9s">KAD 4</div><div class="kad" style="--r:-5deg;--d:1.2s">KAD 5</div><span class="arr">➜</span><div class="board">PAPAN PUTIH<small>di lobi hospital</small></div></div>
+<div class="steps">
+<div class="card"><b style="--c:var(--yel)">1</b><br>Selesaikan cabaran di setiap stesen.</div>
+<div class="card"><b style="--c:var(--cyan)">2</b><br>Dapatkan <span class="hl">kad perkataan</span> dan <span class="hl">petunjuk</span> ke stesen seterusnya.</div>
+<div class="card"><b style="--c:var(--pink)">3</b><br>Gabungkan 5 kad menjadi satu mesej rahsia, kemudian <span class="hl p">tampal di papan putih di lobi hospital</span>!</div>
+</div>
 </section>
 
-
-
-
-
 <style>
-.tl{display:flex;gap:6px;height:clamp(60px,9vh,90px)}
-.tl div{flex:var(--f);border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:clamp(13px,1.2vw,19px);background:var(--c);transform-origin:left;animation:grow 1s cubic-bezier(.2,1,.3,1) both;animation-delay:var(--d)}
+.tl{display:flex;gap:10px;height:clamp(70px,10vh,100px)}
+.tl div{flex:var(--f);display:grid;place-items:center;border:4px solid var(--ink);border-radius:18px;background:var(--c);color:var(--ink);box-shadow:6px 6px 0 var(--ink);font-size:clamp(17px,1.6vw,26px);text-align:center;padding:0 10px;transform-origin:left}
+.s.in .tl div{animation:grow .9s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}
 @keyframes grow{from{transform:scaleX(0)}}
-.nums{display:flex;gap:3vw;flex-wrap:wrap}
-.nums div{font-size:clamp(16px,1.5vw,24px)}.nums b{display:block;font-family:Bungee;font-size:clamp(40px,5vw,78px);color:var(--yel);line-height:1}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw}
+.nums .card{padding:14px 20px;font-size:clamp(17px,1.5vw,24px)}
+.nums b{display:block;font-family:Bungee,"Arial Black",sans-serif;font-weight:400;font-size:clamp(50px,6vw,96px);line-height:1;color:var(--blue)}
+.note{margin:0;color:var(--white);font-size:clamp(17px,1.4vw,23px);text-shadow:2px 2px 0 var(--ink)}
+@media(max-width:850px){.nums{grid-template-columns:1fr}}
 </style>
 <section class="s">
-<span class="k">MASA</span>
+<span class="tag">MASA</span>
 <h2>20 minit setiap stesen</h2>
-<div class="tl"><div style="--f:5;--c:var(--pink);--d:.2s">5 min bergerak ke stesen</div><div style="--f:15;--c:#1e7bff;--d:.6s">15 minit di stesen</div></div>
-<div class="nums"><div><b data-n="5">5</b>stesen</div><div><b data-n="100">100</b>minit keseluruhan</div><div><b data-n="15">15</b>minit untuk setiap cabaran</div></div>
+<div class="tl"><div style="--f:5;--c:var(--pink);--d:.3s;color:#fff">5 min bergerak ke stesen</div><div style="--f:15;--c:var(--yel);--d:.7s">15 minit di stesen</div></div>
+<div class="nums"><div class="card"><b data-n="5">5</b>stesen</div><div class="card"><b data-n="100">100</b>minit keseluruhan</div><div class="card"><b data-n="15">15</b>minit setiap cabaran</div></div>
 <p class="note">Masa 15 minit bermula sebaik kumpulan sampai di stesen. Urus setia akan memberitahu bila masa tamat.</p>
 </section>
 
 <style>
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw}
-.rules div{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:18px;background:#ffffff10;font-size:clamp(15px,1.35vw,21px)}
-.rules em{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);font-style:normal;font-family:Bungee;font-size:20px}
+.rules .card{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;font-size:clamp(17px,1.45vw,23px);line-height:1.28;transition:transform .2s}
+.rules .card:hover{transform:rotate(-1.5deg) scale(1.03)}
+.rules em{flex:none;width:48px;height:48px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--c);color:var(--ink);font-style:normal;font-family:Bungee,"Arial Black",sans-serif;font-size:22px}
 @media(max-width:900px){.rules{grid-template-columns:1fr}}
 </style>
 <section class="s">
-<span class="k">PERATURAN</span>
-<h2>Main dengan adil dan selamat</h2>
+<span class="tag">PERATURAN</span>
+<h2>Main adil, main selamat</h2>
 <div class="rules">
-<div><em style="--c:var(--A)">1</em><span>Bergerak <b>bersama</b> sebagai satu kumpulan. Jangan tinggalkan ahli.</span></div>
-<div><em style="--c:var(--B)">2</em><span><b>Semua ahli mesti terlibat</b> dalam setiap cabaran.</span></div>
-<div><em style="--c:var(--C)">3</em><span>Ikut <b>masa</b> dan arahan urus setia. Keputusan urus setia adalah muktamad.</span></div>
-<div><em style="--c:var(--D)">4</em><span>Simpan <b>kad perkataan</b> dan <b>petunjuk</b> dengan baik. Jangan hilangkan!</span></div>
-<div><em style="--c:var(--E)">5</em><span><b>Jangan berlari</b> dan rendahkan suara berhampiran wad.</span></div>
-<div><em style="--c:var(--pink)">6</em><span>Bersemangat, kreatif dan bersenang-senang!</span></div>
+<div class="card"><em style="--c:var(--yel)">1</em><span>Bergerak <b>bersama</b> sebagai satu kumpulan. Jangan tinggalkan ahli.</span></div>
+<div class="card"><em style="--c:var(--cyan)">2</em><span><b>Semua ahli mesti terlibat</b> dalam setiap cabaran.</span></div>
+<div class="card"><em style="--c:var(--pink)">3</em><span>Ikut <b>masa</b> dan arahan urus setia. Keputusan urus setia adalah muktamad.</span></div>
+<div class="card"><em style="--c:var(--green)">4</em><span>Simpan <b>kad perkataan</b> dan <b>petunjuk</b> dengan baik. Jangan hilangkan!</span></div>
+<div class="card"><em style="--c:var(--purple);color:#fff">5</em><span><b>Jangan berlari</b> dan rendahkan suara berhampiran wad.</span></div>
+<div class="card"><em style="--c:var(--yel)">6</em><span><b>Bersemangat</b>, kreatif dan bersenang-senang!</span></div>
 </div>
 </section>
 
 <style>
-.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw}
-.score div{padding:22px;border-radius:22px;background:#ffffff10;font-size:clamp(16px,1.5vw,24px)}
-.score b.h{display:block;font-family:Bungee;font-size:clamp(20px,2vw,32px);color:var(--yel);margin-bottom:6px}
-.trophy{font-size:clamp(60px,8vw,120px);line-height:1;animation:bob 2.4s ease-in-out infinite;display:inline-block}
-@media(max-width:800px){.score{grid-template-columns:1fr}}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:2vw;align-items:stretch}
+.score .card{padding:22px 24px;font-size:clamp(18px,1.6vw,26px);line-height:1.3}
+.score .card h3{margin:0 0 8px;font-family:Bungee,"Arial Black",sans-serif;font-weight:400;font-size:clamp(22px,2.1vw,34px);color:var(--blue)}
+.cup{width:clamp(120px,14vw,210px);align-self:center;animation:boing 1.8s ease-in-out infinite;filter:drop-shadow(7px 7px 0 #0b0b14)}
+@media(max-width:850px){.score{grid-template-columns:1fr}}
 </style>
 <section class="s">
-<span class="k">MARKAH</span>
+<span class="tag">MARKAH</span>
 <h2>Siapa juara Superbug?</h2>
 <div class="score">
-<div><b class="h">Markah stesen</b>Urus setia menilai setiap cabaran. Markah <b>tidak diumumkan</b> sehingga keputusan rasmi di majlis.</div>
-<div><b class="h">Pemenang</b>Kumpulan dengan jumlah markah tertinggi daripada kelima-lima stesen dinobatkan sebagai <b>Juara Superbug</b>.</div>
+<div class="card"><h3>Markah stesen</h3>Urus setia menilai setiap cabaran. Markah <span class="hl">tidak diumumkan</span> sehingga keputusan rasmi di majlis.</div>
+<div class="card"><h3>Pemenang</h3>Kumpulan dengan <span class="hl">jumlah markah tertinggi</span> daripada kelima-lima stesen menjadi <span class="hl p">Juara Superbug</span>!</div>
+<svg class="cup" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 10h44v22c0 16-10 28-22 28S28 48 28 32z" fill="#ffd400" stroke="#0b0b14" stroke-width="4"/><path d="M28 18H13c0 14 6 22 16 24M72 18h15c0 14-6 22-16 24" fill="none" stroke="#0b0b14" stroke-width="5"/><rect x="43" y="58" width="14" height="16" fill="#ffd400" stroke="#0b0b14" stroke-width="4"/><rect x="28" y="74" width="44" height="14" rx="4" fill="#ff2e88" stroke="#0b0b14" stroke-width="4"/><path d="M41 28l7 7 13-15" fill="none" stroke="#0b0b14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
-<div class="trophy" aria-hidden="true">🏆</div>
 </section>
-
-
 
 <style>
 .end{align-items:center;text-align:center}
-#cnt{font-family:Bungee;font-size:clamp(120px,22vw,320px);line-height:1;color:var(--yel);text-shadow:0 0 50px #ffd23f99}
-.end .start{height:64px;padding:0 36px;border:0;border-radius:32px;background:linear-gradient(90deg,var(--pink),#7a2cff);color:#fff;font:400 24px Bungee;cursor:pointer;box-shadow:0 10px 0 #0005}
+.end h2{font-size:clamp(30px,4vw,60px)}
+#cnt{font-family:Bungee,"Arial Black",sans-serif;font-size:clamp(110px,20vw,300px);line-height:1;color:var(--yel);text-shadow:10px 10px 0 var(--ink)}
+#cnt.go{color:var(--pink);animation:boing .6s ease-in-out infinite}
+.start{height:68px;padding:0 38px;border:4px solid var(--ink);border-radius:34px;background:var(--pink);color:#fff;font:400 clamp(18px,1.7vw,26px) Bungee,"Arial Black",sans-serif;box-shadow:7px 7px 0 var(--ink);cursor:pointer}
+.start:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:4}
 </style>
 <section class="s end">
-<span class="k">SEDIA?</span>
+<span class="tag">SEDIA?</span>
 <h2>Tolak Superbug, Selamatkan Antibiotik!</h2>
 <div id="cnt">#GoBlue</div>
-<button class="start" id="startBtn" type="button">Mulakan kiraan 3-2-1</button>
+<button class="start" id="startBtn" type="button">Kiraan 3-2-1!</button>
 </section>
 
 </main>
 <canvas id="cf"></canvas>
-
-<nav class="nav"><button id="prev" type="button" aria-label="Slaid sebelum">←</button><div class="dots" id="dots"></div><button id="next" type="button" aria-label="Slaid seterusnya">Seterusnya →</button><button id="fs" type="button" aria-label="Skrin penuh">⛶</button></nav>
+<nav class="nav"><button id="prev" type="button" aria-label="Slaid sebelum">←</button><div class="dots" id="dots"></div><button id="next" type="button">Seterusnya →</button><button id="fs" type="button" aria-label="Skrin penuh">⛶</button></nav>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const deck=$("deck"),S=[...deck.querySelectorAll(".s")];
-const G=[["A","Merah","var(--A)"],["B","Biru","var(--B)"],["C","Hijau","var(--C)"],["D","Kuning","var(--D)"],["E","Ungu","var(--E)"]];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* latar belakang terapung */
-const cols=["#ff3ea5","#38e8ff","#ffd23f","#2fe3b0","#8a4dff"];
-$("bgfx").innerHTML=Array.from({length:14},(_,i)=>{const b=i%3===0;return `<i class="${b?"bug":"cap"}" style="left:${(i*37)%100}%;--c1:${cols[i%5]};animation-duration:${14+(i*7)%12}s;animation-delay:-${(i*5)%14}s;transform:scale(${.6+(i%4)*.2})"></i>`}).join("");
+/* pelekat kuman dan kapsul di tepi skrin */
+const bug=c=>`<svg viewBox="0 0 100 100"><g stroke="${c}" stroke-width="8" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="94"/><line x1="6" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="94" y2="50"/></g><circle cx="50" cy="50" r="30" fill="${c}" stroke="#0b0b14" stroke-width="4"/><circle cx="41" cy="46" r="6" fill="#fff"/><circle cx="59" cy="46" r="6" fill="#fff"/><circle cx="41" cy="47" r="3" fill="#0b0b14"/><circle cx="59" cy="47" r="3" fill="#0b0b14"/></svg>`;
+const cap=c=>`<svg viewBox="0 0 120 50"><rect x="4" y="4" width="112" height="42" rx="21" fill="#fff" stroke="#0b0b14" stroke-width="5"/><path d="M60 4H25a21 21 0 0 0 0 42h35z" fill="${c}" stroke="#0b0b14" stroke-width="5"/></svg>`;
+const ST=[[bug("#00c26e"),"2%","6%",70,0],[cap("#ff2e88"),"88%","5%",110,.6],[cap("#ffd400"),"3%","80%",100,1.2],[bug("#ffd400"),"92%","74%",64,.3]];
+$("stk").innerHTML=ST.map(([h,l,t,w,d])=>`<div class="stk" style="left:${l};top:${t};width:${w}px;height:${w}px;animation-delay:${d}s">${h}</div>`).join("");
 
 /* navigasi */
 let cur=0;
 $("dots").innerHTML=S.map(()=>"<b></b>").join("");
 const dots=[...$("dots").children];
-function go(i){i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:"smooth",inline:"start"});}
-function mark(i){cur=i;dots.forEach((d,j)=>d.classList.toggle("on",j===i));$("bar").style.width=((i+1)/S.length*100)+"%";$("prev").disabled=i===0;$("next").textContent=i===S.length-1?"Ke mula ↺":"Seterusnya →";}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){e.target.classList.add("in");mark(S.indexOf(e.target));}else if(!e.isIntersecting)e.target.classList.remove("in");}),{root:deck,threshold:[0,.6]});
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:"smooth",inline:"start"});};
+function mark(i){cur=i;dots.forEach((d,j)=>d.classList.toggle("on",j===i));$("prev").disabled=i===0;$("next").textContent=i===S.length-1?"Ke mula ↺":"Seterusnya →";}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){if(!e.target.classList.contains("in")){e.target.classList.add("in");count(e.target);}mark(S.indexOf(e.target));}else if(!e.isIntersecting)e.target.classList.remove("in");}),{root:deck,threshold:[0,.6]});
 S.forEach(s=>io.observe(s));
 $("prev").onclick=()=>go(cur-1);
 $("next").onclick=()=>go(cur===S.length-1?0:cur+1);
 $("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
-addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(cur+1);}else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(cur-1);}else if(e.key==="f"||e.key==="F")$("fs").click();});
+addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(cur+1);}else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(cur-1);}else if(e.key==="f"||e.key==="F")$("fs").click();});
 addEventListener("resize",()=>go(cur));
 
+/* nombor mengira naik */
+function count(sl){sl.querySelectorAll("[data-n]").forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
 
-/* nombor mengira naik bila slaid masuk */
-new MutationObserver(ms=>ms.forEach(m=>{const t=m.target;if(!t.classList.contains("in")||t._cnt)return;t._cnt=1;t.querySelectorAll("[data-n]").forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});})).observe(deck,{subtree:true,attributes:true,attributeFilter:["class"]});
 /* bunyi dan konfeti */
-let ac=null;function beep(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.12);o.stop(ac.currentTime+.13);}catch(e){}}
-const cv=$("cf"),cx=cv.getContext("2d");let P=[];
+let ac=null;
+function beep(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=f;g.gain.value=.05;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.18);o.stop(ac.currentTime+.2);}catch(e){}}
+const cv=$("cf"),cx=cv.getContext("2d"),cols=["#ffd400","#ff2e88","#00d4ff","#00c26e","#ffffff"];let P=[];
 function size(){cv.width=innerWidth;cv.height=innerHeight;}size();addEventListener("resize",size);
-function boom(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;for(let i=0;i<160;i++)P.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,c:cols[i%5],l:120});if(P.length<=160)requestAnimationFrame(fx);}
-function fx(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);P.forEach(p=>{p.vy+=.4;p.x+=p.vx;p.y+=p.vy;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,8,5);});if(P.length)requestAnimationFrame(fx);}
+function boom(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const st=!P.length;for(let i=0;i<180;i++)P.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*18,vy:-Math.random()*16-4,c:cols[i%5],l:130,r:Math.random()*6});if(st)requestAnimationFrame(fx);}
+function fx(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);P.forEach(p=>{p.vy+=.42;p.x+=p.vx;p.y+=p.vy;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.strokeStyle="#0b0b14";cx.lineWidth=2;cx.fillRect(-6,-4,12,8);cx.strokeRect(-6,-4,12,8);cx.restore();});if(P.length)requestAnimationFrame(fx);}
 
 /* kiraan detik */
-$("startBtn").onclick=()=>{let n=3;const c=$("cnt");const step=()=>{if(n>0){c.textContent=n;beep(440);n--;setTimeout(step,900);}else{c.textContent="MULA!";beep(880);boom();setTimeout(boom,500);}};step();};
+$("startBtn").onclick=()=>{let n=3;const c=$("cnt");c.classList.remove("go");const step=()=>{if(n>0){c.textContent=n;beep(440);n--;setTimeout(step,900);}else{c.textContent="MULA!";c.classList.add("go");beep(880);boom();setTimeout(boom,500);}};step();};
 }
 </script>
 </body>
