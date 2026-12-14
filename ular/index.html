@@ -244,16 +244,13 @@ h2.big-amalan{font-size:clamp(24px,3vw,40px)!important;line-height:1.2}
 @keyframes gglow{to{box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px #7dffb4,0 0 80px #2fd27acc}}
 .box.bad{box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px #ff2e88,0 0 50px #ff2e8899}
 
-.legend .rules{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:#fff}
-.legend .rules li{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 4px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35);line-height:1.1;text-shadow:0 1px 0 rgba(0,0,0,.25);position:relative;overflow:hidden}
-.legend .rules li::after{content:"";position:absolute;inset:0 auto 0 -40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 5s ease-in-out infinite}
-.legend .rules li:nth-child(2)::after{animation-delay:1s}.legend .rules li:nth-child(3)::after{animation-delay:2s}.legend .rules li:nth-child(4)::after{animation-delay:3s}.legend .rules li:nth-child(5)::after{animation-delay:4s}
-.legend .rules li .ic{flex:none;width:clamp(34px,2.6vw,50px);height:clamp(34px,2.6vw,50px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e8eefc);display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.2)}
-.legend .rules li .ic svg,.legend .rules li .ic img{width:68%;height:68%;object-fit:contain}
-.legend .rules li b{display:block;font:700 clamp(13px,1vw,19px)/1.1 "Baloo 2",system-ui,sans-serif}
-.legend .rules li small{display:block;font-size:clamp(11px,.8vw,15px);opacity:.92}
-.legend .rules li.full{grid-column:1/-1}
-@media(max-height:820px){.legend .rules{gap:5px}.legend .rules li{padding:4px 8px;gap:7px;border-radius:12px}.legend .rules li .ic{width:28px;height:28px}.legend .rules li b{font-size:13px}.legend .rules li small{font-size:11px}.legend .rules li.full small{display:none}}
+.legend .rules{display:grid;grid-template-columns:1fr;gap:6px;color:var(--ink)}
+.legend .rules li{display:flex;align-items:center;gap:10px;line-height:1.25;font-size:clamp(13px,.95vw,18px)}
+.legend .rules li+li{padding-top:6px;border-top:1px solid rgba(255,255,255,.1)}
+.legend .rules li .ic{flex:none;width:clamp(28px,2.2vw,40px);height:clamp(28px,2.2vw,40px);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--c)}
+.legend .rules li .ic svg{width:70%;height:70%}
+.legend .rules li b{color:#fff;margin-right:4px}
+@media(max-height:820px){.legend .rules{gap:4px}.legend .rules li+li{padding-top:4px}.legend .rules li{font-size:13px}}
 #disco{position:fixed;inset:0;pointer-events:none;z-index:12;opacity:0;transition:opacity .5s;overflow:hidden;mix-blend-mode:screen}
 body.disco #disco{opacity:1}
 body.disco .modal{background:rgba(2,14,40,.45)}
@@ -268,6 +265,7 @@ body.disco .modal{background:rgba(2,14,40,.45)}
 @keyframes twk{to{opacity:.1;transform:scale(.4)}}
 body.disco .pawn{animation:dance .5s ease-in-out infinite alternate}
 @keyframes dance{from{transform:translate(-50%,-60%) rotate(-12deg) scale(1.1)}to{transform:translate(-50%,-75%) rotate(12deg) scale(1.25)}}
+.acts3{flex-wrap:nowrap!important}.acts3 .ghost{flex:1;white-space:nowrap;padding-left:8px;padding-right:8px;font-size:clamp(12px,.9vw,17px)}
 </style>
 <style>[hidden]{display:none!important}
 .gashome{position:fixed;left:10px;bottom:10px;z-index:200;background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:12px;opacity:.5}
@@ -309,7 +307,7 @@ window.gasHome=function(){};
 </script>
 <link rel="stylesheet" href="../assets/waaw-fx.css">
 <script src="../assets/waaw-fx.js" defer></script>
-<link rel="preload" as="image" href="img/kepala-hijau.png"><link rel="preload" as="image" href="img/kepala-merah.png"><link rel="preload" as="image" href="img/kepala-ungu.png"><link rel="preload" as="image" href="img/kepala-teal.png">
+
 </head>
 <body><div id="dback"></div><div id="dval"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -327,7 +325,7 @@ window.gasHome=function(){};
   <div class="panel">
     <div class="card head"><svg aria-hidden="true"><use href="#bug"/></svg><div><h1>Ular &amp; Tangga Superbug</h1><p class="sub">Stesen 3 · Treasure Hunt WAAW 2026, Hospital Setiu</p><div class="wtags"><span class="waawtag">WAAW <b>2026</b> · #GoBlue</span><i class="capsule"></i><i class="capsule b"></i></div></div></div>
     <div class="card stats">
-      <div><b id="tm">12:00</b><span>Masa</span></div>
+      <div><b id="tm">10:00</b><span>Masa</span></div>
       <div><b id="pos">1</b><span>Petak / 84</span></div>
       <div><b id="qs">0/0</b><span>Soalan betul</span></div>
     </div>
@@ -337,13 +335,13 @@ window.gasHome=function(){};
       <div class="turn" id="turn" title="Tekan untuk tukar bilangan ahli"><span>Giliran</span><b id="turnN">Ahli 1</b><small id="turnC">6 ahli · tekan untuk tukar</small></div>
     </div>
     <div class="card legend"><ul class="rules">
-      <li style="--a:#3be38f;--b:#0f8a54"><span class="ic"><svg><use href="#lad"/></svg></span><span><b>Tangga</b><small>Amalan baik, naik ke atas</small></span></li>
-      <li style="--a:#ff4f9d;--b:#6a1fc4"><span class="ic"><svg><use href="#bug"/></svg></span><span><b>Ular superbug</b><small>Turun &amp; buat cabaran</small></span></li>
-      <li style="--a:#ffc928;--b:#e07a00"><span class="ic"><svg><use href="#que"/></svg></span><span><b>Soalan 20 saat</b><small>Betul +2 · Salah −2</small></span></li>
-      <li style="--a:#9a7cff;--b:#e0559f"><span class="ic"><svg><use href="#star"/></svg></span><span><b>Kad Misteri</b><small>Nasib baik atau buruk</small></span></li>
-      <li class="full" style="--a:#1e7bff;--b:#0b3aa8"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 8l34 12v26c0 22-15 38-34 46C31 84 16 68 16 46V20z" fill="#ff2e88"/><path d="M34 50l12 12 22-26" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Mesti mendarat tepat di petak 84</b><small>Dadu terlebih? Bidak berpatah balik</small></span></li>
+      <li><span class="ic" style="--c:#2fd27a"><svg><use href="#lad"/></svg></span><span><b>Tangga</b> naik ke atas</span></li>
+      <li><span class="ic" style="--c:#ff2e88"><svg><use href="#sna"/></svg></span><span><b>Ular</b> turun ke bawah dan buat cabaran</span></li>
+      <li><span class="ic" style="--c:#ffc928"><svg><use href="#que"/></svg></span><span><b>Soalan</b> betul maju 2, salah undur 2</span></li>
+      <li><span class="ic" style="--c:#b98cff"><svg><use href="#star"/></svg></span><span><b>Kad Misteri</b> nasib baik atau nasib malang</span></li>
+      <li><span class="ic" style="--c:#1e7bff"><svg viewBox="0 0 100 100"><path d="M24 92V10M24 14h52l-12 16 12 16H24" fill="none" stroke="#1e7bff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Petak 84</b> dadu mesti cukup-cukup; jika terlebih, bidak berundur</span></li>
     </ul></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="menuBtn">Menu &amp; rekod</button><button class="ghost" id="endBtn">Tamatkan pusingan</button><button class="ghost" id="fsBtn">Skrin penuh</button></div>
+    <div class="acts3" style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="menuBtn">Menu &amp; rekod</button><button class="ghost" id="endBtn">Tamatkan pusingan</button><button class="ghost" id="fsBtn">Skrin penuh</button></div>
     <p class="keys">Papan kekunci: <kbd>Space</kbd> baling dadu · <kbd>1</kbd>–<kbd>4</kbd> pilih jawapan · <kbd>Enter</kbd> teruskan · <kbd>F</kbd> skrin penuh</p>
   </div>
 </div>
@@ -353,7 +351,7 @@ window.gasHome=function(){};
   <div class="ban" style="background:linear-gradient(160deg,#1e7bff,#04245e)"><div class="badge"><svg><use href="#bug"/></svg></div></div>
   <div class="in">
     <h2 style="font-family:Bungee,sans-serif;font-weight:400">Ular &amp; Tangga Superbug</h2>
-    <p style="color:var(--mut);font-size:18px">Sampai tepat di petak 84 sebelum masa tamat. Ahli bergilir-gilir membaling dadu. Tekan A–E untuk memilih kumpulan dan Enter untuk bermula.</p>
+    <p style="color:var(--mut);font-size:18px">Sampai ke petak 84 sebelum masa tamat. Setiap ahli bergilir membaling dadu. Pilih kumpulan (atau tekan huruf A–E), kemudian tekan Mula (atau Enter).</p>
     <div style="font-weight:700">Kumpulan</div>
     <div class="chips" id="grp"></div>
     <div style="font-weight:700">Masa</div>
@@ -382,115 +380,113 @@ const CHAL=[["Seorang ahli tunjukkan 6 langkah membasuh tangan dalam 20 saat!", 
 const CARDS=[
  {t:"Kad Bertuah",d:"Anda mengamalkan kebersihan tangan dengan baik. Maju 3 petak!",k:"fwd",n:3,c:"#2fd27a"},
  {t:"Kad Superbug",d:"Anda terlupa membasuh tangan sebelum makan. Undur 3 petak!",k:"back",n:3,c:"#ff2e88"},
- {t:"Perisai Vaksin",d:"Anda kebal daripada ular superbug yang seterusnya!",k:"shield",c:"#7cf0ff"},
- {t:"Soalan Bonus",d:"Jawab betul, maju 4 petak. Salah, tiada penalti.",k:"bonus",c:"#ffc928"},
+ {t:"Perisai Vaksin",d:"Ular seterusnya tidak boleh menurunkan kumpulan anda!",k:"shield",c:"#7cf0ff"},
+ {t:"Soalan Bonus",d:"Jawab betul, maju 4 petak. Jawab salah, tiada penalti.",k:"bonus",c:"#ffc928"},
  {t:"Kad Superbug",d:"Anda mengambil antibiotik tanpa preskripsi. Undur 4 petak!",k:"back",n:4,c:"#ff2e88"}
 ];
 /* Bank soalan: [jenis, kategori, soalan, jawapan betul, ...pilihan salah, penerangan] ; jenis "mf" = Mitos atau Fakta */
-const QB=[
-["p","Antibiotik","Antibiotik digunakan untuk merawat jangkitan yang disebabkan oleh...","Bakteria","Virus","Semua jenis kuman","Alahan","Antibiotik tidak berkesan terhadap jangkitan virus seperti selsema dan denggi."],
-["p","Antibiotik","Selsema biasa disebabkan oleh...","Virus","Bakteria","Kulat","Parasit","Selsema disebabkan oleh virus dan biasanya sembuh sendiri dengan rehat."],
-["p","Antibiotik","Bilakah antibiotik boleh dihentikan?","Selepas tamat tempoh yang diarahkan doktor","Apabila berasa sihat","Apabila demam kebah","Selepas 2 hari","Ambil antibiotik tepat seperti yang diarahkan oleh doktor atau ahli farmasi."],
-["p","Ubat","Ubat lebihan sepatutnya...","Dipulangkan ke farmasi","Disimpan untuk lain kali","Diberi kepada kawan","Dibuang ke dalam sinki","Farmasi boleh melupuskan ubat dengan selamat tanpa mencemarkan alam sekitar."],
-["p","Fakta AMR","AMR ialah singkatan bagi...","Antimicrobial Resistance","Antibiotic Medicine Rules","Advanced Medical Research","Acute Microbial Reaction","AMR bermaksud kerintangan antimikrob."],
-["p","Fakta AMR","Superbug ialah...","Kuman yang rintang terhadap banyak antibiotik","Serangga gergasi","Vaksin baharu","Vitamin yang sangat kuat","Superbug sukar dirawat kerana banyak antibiotik tidak lagi berkesan."],
-["p","Kebersihan","Berapa lama tangan perlu digosok dengan hand sanitizer?","20 hingga 30 saat","5 saat","2 minit","1 saat","Gosok sehingga tangan kering sepenuhnya."],
-["p","Kebersihan","Berapa lama WHO mengesyorkan kita membasuh tangan dengan sabun dan air?","40 hingga 60 saat","5 hingga 10 saat","3 minit","1 saat","Termasuk membasahkan, menyabun, menggosok, membilas dan mengeringkan tangan."],
-["p","One Health","One Health menghubungkan kesihatan...","Manusia, haiwan dan alam sekitar","Manusia sahaja","Hospital dan klinik","Doktor dan jururawat","AMR melibatkan manusia, haiwan, makanan dan alam sekitar."],
-["p","Antibiotik","Siapa yang boleh memberi preskripsi antibiotik?","Doktor atau pengamal perubatan berdaftar","Jiran","Kedai runcit","Rakan sekerja","Antibiotik ialah ubat terkawal yang memerlukan preskripsi."],
-["p","Pencegahan","Apakah cara terbaik untuk mengurangkan keperluan antibiotik?","Cegah jangkitan: kebersihan tangan dan vaksin","Makan antibiotik awal-awal","Minum air sejuk","Tidur lewat malam","Kurang jangkitan bermakna kurang antibiotik digunakan."],
-["p","Fakta AMR","Minggu Kesedaran AMR Sedunia (WAAW) disambut pada...","18 hingga 24 November","1 hingga 7 Mac","10 hingga 16 Ogos","25 hingga 31 Disember","WAAW disambut setiap tahun pada 18 hingga 24 November."],
-["p","Sejarah","Antibiotik pertama yang ditemui ialah...","Penisilin","Paracetamol","Aspirin","Insulin","Penisilin ditemui pada tahun 1928."],
-["p","Sejarah","Siapakah yang menemui penisilin?","Alexander Fleming","Louis Pasteur","Isaac Newton","Marie Curie","Alexander Fleming menemui penisilin pada tahun 1928."],
-["p","Ubat","Jika terlupa satu dos antibiotik, apakah yang patut dilakukan?","Rujuk ahli farmasi dan jangan gandakan dos","Gandakan dos seterusnya","Berhenti terus","Tukar ke ubat lain","Ahli farmasi boleh memberi panduan yang betul."],
-["p","Antibiotik","Demam denggi disebabkan oleh...","Virus","Bakteria","Kulat","Cacing","Denggi disebabkan oleh virus yang dibawa nyamuk Aedes, jadi antibiotik tidak membantu."],
-["p","Fakta AMR","Bakteria menjadi rintang terutamanya kerana...","Penggunaan antibiotik yang tidak betul","Minum air yang banyak","Bersenam","Makan sayur","Penyalahgunaan dan penggunaan berlebihan mempercepatkan kerintangan."],
-["p","Kebersihan","Antara 5 Saat Kebersihan Tangan WHO ialah...","Sebelum menyentuh pesakit","Selepas bangun tidur","Sebelum menonton TV","Selepas bersenam","Kelima-lima saat ini berkaitan dengan penjagaan pesakit."],
-["p","Situasi","Jangkitan tidak sembuh walaupun antibiotik sudah habis. Apakah yang patut dilakukan?","Jumpa doktor semula","Beli antibiotik lain sendiri","Gandakan dos","Abaikan sahaja","Doktor perlu menilai semula keadaan pesakit."],
-["p","Antibiotik","Kebanyakan sakit tekak disebabkan oleh...","Virus","Bakteria","Makanan pedas","Air sejuk","Kebanyakan sakit tekak sembuh sendiri tanpa antibiotik."],
-["p","Situasi","Mak Cik Siti sudah 2 hari selsema dan meminta antibiotik. Apakah nasihat terbaik?","Berehat dan minum air; antibiotik tidak membantu selsema","Beri antibiotik paling kuat","Pinjam ubat jiran","Makan antibiotik lama di rumah","Selsema disebabkan oleh virus."],
-["p","Situasi","Ali berasa sihat pada hari ketiga daripada 7 hari rawatan antibiotik. Apakah yang patut dilakukan?","Teruskan hingga habis seperti yang diarahkan doktor","Berhenti dan simpan baki","Beri baki kepada adik","Buang baki ke tong sampah","Ikut tempoh rawatan yang ditetapkan."],
-["p","Situasi","Abang anda ada antibiotik lebihan dan simptom anda sama dengannya. Patutkah anda mengambilnya?","Tidak, jumpa doktor dahulu","Ya, jimat masa","Ya, separuh dos","Ya, jika belum tamat tempoh","Antibiotik dipreskripsi khusus untuk pesakit dan jangkitan tertentu."],
-["p","Kebersihan","Bahan dalam hand sanitizer yang membunuh kuman ialah...","Alkohol","Gula","Garam","Air biasa","Hand sanitizer yang berkesan mengandungi alkohol."],
-["p","Kebersihan","Hand sanitizer berkesan jika kandungan alkohol sekurang-kurangnya...","60%","10%","30%","5%","Kandungan alkohol yang rendah kurang berkesan membunuh kuman."],
-["p","One Health","Bakteria rintang boleh merebak melalui...","Tangan, makanan, air dan alam sekitar","Telefon bimbit sahaja","Udara sejuk sahaja","Tidak boleh merebak","Oleh itu, kebersihan dan keselamatan makanan amat penting."],
-["p","Pencegahan","Vaksin membantu melawan AMR kerana...","Mencegah jangkitan, jadi kurang antibiotik digunakan","Membunuh semua bakteria","Menggantikan antibiotik","Menguatkan antibiotik","Pencegahan ialah senjata utama melawan AMR."],
-["p","Fakta AMR","MRSA ialah contoh...","Bakteria yang rintang antibiotik","Vaksin","Virus selsema","Vitamin","MRSA ialah Staphylococcus aureus yang rintang terhadap methicillin."],
-["p","Kebersihan","Langkah pertama dalam 6 langkah membasuh tangan ialah...","Gosok tapak tangan dengan tapak tangan","Gosok ibu jari","Gosok kuku","Bilas tangan","Diikuti dengan belakang tangan, celah jari, belakang jari, ibu jari, serta hujung jari dan kuku."],
-["p","Situasi","Doktor tidak memberi antibiotik untuk batuk akibat virus. Mengapa?","Antibiotik tidak berkesan terhadap virus","Doktor kedekut","Stok habis","Antibiotik terlalu mahal","Doktor yang tidak memberi antibiotik tanpa perlu sedang melindungi anda."],
-["p","Ubat","Cara menyimpan ubat yang betul?","Di tempat sejuk, kering dan jauh dari kanak-kanak","Dalam kereta yang panas","Di dalam bilik mandi","Di atas dapur","Haba dan kelembapan boleh merosakkan ubat."],
-["p","Ubat","Antara kesan sampingan biasa antibiotik ialah...","Cirit-birit","Rambut tumbuh cepat","Penglihatan lebih tajam","Badan bertambah tinggi","Antibiotik juga membunuh bakteria baik di dalam usus."],
-["p","Situasi","Timbul ruam dan sesak nafas selepas makan antibiotik. Apakah yang patut dilakukan?","Dapatkan rawatan segera","Teruskan makan","Gandakan dos","Tunggu seminggu","Ini mungkin tanda alahan yang serius."],
-["p","Fakta AMR","Pertubuhan yang mengetuai kempen WAAW di peringkat global ialah...","WHO","FIFA","NASA","UNESCO","WHO bekerjasama dengan FAO, UNEP dan WOAH di bawah pendekatan One Health."],
-["p","Fakta AMR","Antimikrob merangkumi...","Antibiotik, antivirus, antikulat dan antiparasit","Antibiotik sahaja","Vitamin","Vaksin sahaja","Kerintangan boleh berlaku pada semua jenis kuman."],
-["p","Situasi","Bilakah jururawat di wad perlu membersihkan tangan?","Sebelum dan selepas menyentuh pesakit","Hanya apabila tangan nampak kotor","Sekali sehari","Hanya selepas makan","Ini mengelakkan kuman berpindah antara pesakit."],
-["p","One Health","Penggunaan antibiotik berlebihan dalam ternakan boleh...","Menyebarkan bakteria rintang","Menjadikan haiwan kebal terhadap virus","Menjadikan daging lebih sedap","Tiada kesan langsung","Bakteria rintang boleh sampai kepada manusia melalui makanan dan alam sekitar."],
-["p","Pencegahan","Pelitup muka membantu...","Mengurangkan penyebaran jangkitan pernafasan","Membunuh bakteria dalam badan","Menggantikan antibiotik","Menyembuhkan demam","Apabila kurang jangkitan merebak, kurang antibiotik diperlukan."],
-["mf","Mitos atau Fakta","Antibiotik boleh menyembuhkan selsema.",false,"Mitos. Selsema disebabkan oleh virus."],
-["mf","Mitos atau Fakta","Bakteria, bukan badan manusia, yang menjadi rintang terhadap antibiotik.",true,"Fakta. Bakterialah yang berubah dan menjadi kebal."],
-["mf","Mitos atau Fakta","Antibiotik lebihan boleh disimpan untuk kegunaan lain kali.",false,"Mitos. Pulangkan ubat lebihan ke farmasi."],
-["mf","Mitos atau Fakta","Hand sanitizer perlu digosok sehingga tangan kering.",true,"Fakta. Gosok selama 20 hingga 30 saat."],
-["mf","Mitos atau Fakta","Semua demam memerlukan antibiotik.",false,"Mitos. Banyak demam disebabkan virus."],
-["mf","Mitos atau Fakta","Haiwan juga boleh membawa bakteria yang rintang antibiotik.",true,"Fakta. Inilah sebabnya AMR ialah isu One Health."],
-["mf","Mitos atau Fakta","Antibiotik yang lebih mahal sentiasa lebih berkesan.",false,"Mitos. Pilihan antibiotik bergantung pada jenis jangkitan."],
-["mf","Mitos atau Fakta","Vaksin membantu mengurangkan penggunaan antibiotik.",true,"Fakta. Vaksin mencegah jangkitan."],
-["mf","Mitos atau Fakta","Berkongsi antibiotik dengan ahli keluarga adalah selamat jika simptomnya sama.",false,"Mitos. Simptom yang sama tidak semestinya jangkitan yang sama."],
-["mf","Mitos atau Fakta","AMR boleh menyebabkan jangkitan biasa sukar dirawat.",true,"Fakta. Jangkitan mudah boleh menjadi berbahaya."],
-["mf","Mitos atau Fakta","Antibiotik boleh membunuh virus jika diambil awal.",false,"Mitos. Antibiotik tidak berkesan terhadap virus."],
-["mf","Mitos atau Fakta","Basuh tangan ialah antara cara paling berkesan mencegah jangkitan.",true,"Fakta. Tangan bersih memutuskan rantaian jangkitan."],
-["mf","Mitos atau Fakta","Hingus berwarna hijau bermaksud antibiotik diperlukan.",false,"Mitos. Warna hingus tidak menentukan jangkitan bakteria."],
-["mf","Mitos atau Fakta","Penisilin ditemui oleh Alexander Fleming.",true,"Fakta. Ditemui pada tahun 1928."],
-["mf","Mitos atau Fakta","Berhenti makan antibiotik sebaik sahaja berasa sihat ialah amalan yang baik.",false,"Mitos. Ikut tempoh yang diarahkan doktor."],
-["mf","Mitos atau Fakta","AMR hanya berlaku di hospital.",false,"Mitos. AMR berlaku di komuniti, ladang dan alam sekitar."],
-["mf","Mitos atau Fakta","Membuang ubat ke dalam tandas boleh mencemarkan alam sekitar.",true,"Fakta. Pulangkan ubat ke farmasi."],
-["mf","Mitos atau Fakta","Bakteria rintang boleh merebak dari seorang ke seorang.",true,"Fakta. Melalui tangan, sentuhan dan permukaan."],
-["mf","Mitos atau Fakta","Antibiotik tidak mempunyai sebarang kesan sampingan.",false,"Mitos. Contohnya cirit-birit dan alahan."],
-["mf","Mitos atau Fakta","Memakai sarung tangan menggantikan keperluan membersihkan tangan.",false,"Mitos. Tangan tetap perlu dibersihkan sebelum dan selepas memakai sarung tangan."],
-["mf","Mitos atau Fakta","Sesiapa sahaja, tanpa mengira umur, boleh dijangkiti superbug.",true,"Fakta. AMR boleh menjejaskan semua orang."],
-["mf","Mitos atau Fakta","Kebanyakan sakit tekak sembuh sendiri tanpa antibiotik.",true,"Fakta. Kebanyakannya disebabkan oleh virus."],
-["mf","Mitos atau Fakta","Kerap makan antibiotik menjadikan badan kita kebal terhadap antibiotik.",false,"Mitos. Bakteria yang menjadi kebal, bukan badan kita."],
-["mf","Mitos atau Fakta","WAAW disambut setiap tahun pada bulan November.",true,"Fakta. Pada 18 hingga 24 November."],
-["p","Fakta AMR","Apakah maksud \u2018rintang\u2019 dalam AMR?","Kuman tidak lagi mati dengan ubat","Kuman mati lebih cepat","Ubat menjadi lebih murah","Pesakit menjadi kebal","Kuman yang rintang terus membiak walaupun diberi ubat."],
-["p","Ubat","Antibiotik sepatutnya diambil...","Pada waktu yang sama setiap hari seperti yang diarahkan","Apabila teringat sahaja","Semua sekali gus","Hanya pada waktu malam","Waktu yang tetap membantu ubat berfungsi dengan baik."],
-["p","Kebersihan","Bahagian tangan manakah yang paling kerap tertinggal semasa membasuh tangan?","Ibu jari, celah jari dan hujung jari","Tapak tangan","Belakang tangan","Lengan","Gosok semua bahagian mengikut 6 langkah."],
-["p","Fakta AMR","Apakah yang akan berlaku jika antibiotik tidak lagi berkesan?","Pembedahan dan rawatan biasa menjadi lebih berisiko","Semua penyakit hilang","Ubat menjadi lebih murah","Tiada kesan","Jangkitan selepas pembedahan atau bersalin menjadi sukar dirawat."],
-["p","One Health","Selain hospital, AMR juga boleh berlaku di...","Ladang, sungai dan komuniti","Angkasa lepas sahaja","Tiada tempat lain","Kedai buku sahaja","Bakteria rintang ditemui di banyak tempat."],
-["p","Kebersihan","Sebelum makan, kita patut...","Basuh tangan dengan sabun","Lap tangan pada baju","Tiup tangan","Tidak perlu apa-apa","Tangan membawa kuman ke mulut."],
-["p","Pencegahan","Ketika batuk atau bersin, tutup mulut dengan...","Tisu atau lengan baju","Tapak tangan","Tidak perlu ditutup","Topi","Tapak tangan akan menyebarkan kuman ke permukaan lain."],
-["p","Pencegahan","Tisu yang telah digunakan patut...","Dibuang ke dalam tong sampah bertutup, kemudian basuh tangan","Disimpan dalam poket","Dibuang di lantai","Diguna semula","Ini mengurangkan penyebaran kuman."],
-["p","Situasi","Kawan anda membeli antibiotik dalam talian tanpa preskripsi. Apakah nasihat anda?","Jumpa doktor untuk rawatan yang betul","Beli lebih banyak","Kongsi dengan keluarga","Makan dua kali ganda","Antibiotik tanpa preskripsi mungkin salah jenis, salah dos atau palsu."],
-["p","Situasi","Anak demam selsema dan nenek menyuruh anda memberi antibiotik lebihan. Apakah yang patut dilakukan?","Rujuk doktor, jangan guna antibiotik lebihan","Beri separuh dos","Ikut cakap nenek","Campur dengan susu","Selsema disebabkan oleh virus, dan antibiotik lebihan tidak sesuai."],
-["p","Antibiotik","Mengapakah doktor kadangkala mengambil sampel (kultur) sebelum memilih antibiotik?","Untuk mengenal pasti bakteria dan antibiotik yang sesuai","Untuk koleksi makmal","Untuk melambatkan rawatan","Untuk mengira darah sahaja","Antibiotik yang tepat lebih berkesan dan mengurangkan kerintangan."],
-["p","One Health","Makanan yang tidak dimasak dengan sempurna boleh...","Menyebarkan bakteria, termasuk yang rintang","Menambah vitamin","Membunuh kuman","Tiada risiko langsung","Masak makanan dengan sempurna, terutamanya daging dan telur."],
-["p","Kebersihan","Sabun membantu kerana...","Menanggalkan kotoran dan kuman dari kulit","Menjadikan tangan wangi sahaja","Membunuh virus dalam badan","Menggantikan vaksin","Gosokan dengan sabun dan bilasan air menyingkirkan kuman."],
-["p","Fakta AMR","Siapakah yang boleh membantu melawan AMR?","Semua orang","Doktor sahaja","Saintis sahaja","Kerajaan sahaja","Setiap orang ada peranan, dari rumah hinggalah ke hospital."],
-["p","Fakta AMR","Warna kempen WAAW yang dipromosikan oleh WHO ialah...","Biru","Merah jambu","Hijau","Kuning","WHO mengajak semua \u201cGo Blue\u201d sempena WAAW."],
-["p","Situasi","Tiada sabun di tandas awam. Apakah alternatif terbaik?","Guna hand sanitizer beralkohol","Lap pada seluar","Tidak perlu apa-apa","Tiup tangan","Hand sanitizer ialah pilihan apabila sabun dan air tiada."],
-["p","One Health","Antibiotik untuk haiwan ternakan sepatutnya digunakan...","Hanya untuk merawat haiwan sakit atas nasihat doktor veterinar","Untuk membesarkan haiwan dengan cepat","Setiap hari dalam makanan","Tanpa sebarang kawalan","Penggunaan berhemat dalam ternakan melindungi manusia juga."],
-["p","Situasi","Jiran anda menyimpan ubat lama yang sudah tamat tempoh. Apakah nasihat anda?","Pulangkan ke farmasi untuk dilupuskan","Makan sebelum terlalu lama","Buang ke dalam longkang","Beri kepada orang lain","Ubat tamat tempoh mungkin tidak berkesan atau tidak selamat."],
-["mf","Mitos atau Fakta","Antibiotik boleh menjejaskan bakteria baik di dalam usus.",true,"Fakta. Inilah sebabnya antibiotik boleh menyebabkan cirit-birit."],
-["mf","Mitos atau Fakta","Membasuh tangan dengan air sahaja sama berkesan dengan menggunakan sabun.",false,"Mitos. Sabun membantu menanggalkan kuman dengan lebih baik."],
-["mf","Mitos atau Fakta","Vaksin hanya untuk kanak-kanak.",false,"Mitos. Orang dewasa dan warga emas juga memerlukan vaksin."],
-["mf","Mitos atau Fakta","Doktor boleh menolak memberi antibiotik jika tidak diperlukan.",true,"Fakta. Ini untuk keselamatan pesakit dan mencegah AMR."],
-["mf","Mitos atau Fakta","Hand sanitizer sesuai digunakan apabila tangan nampak kotor.",false,"Mitos. Apabila tangan kotor, basuh dengan sabun dan air."],
-["mf","Mitos atau Fakta","AMR menyebabkan lebih sejuta kematian di seluruh dunia setiap tahun.",true,"Fakta. Kajian global menganggarkan lebih sejuta kematian setahun berpunca terus daripada AMR."],
-["mf","Mitos atau Fakta","Antibiotik ialah ubat tahan sakit.",false,"Mitos. Antibiotik melawan bakteria, bukan melegakan sakit."],
-["mf","Mitos atau Fakta","Membersihkan permukaan yang kerap disentuh membantu mencegah jangkitan.",true,"Fakta. Contohnya tombol pintu, telefon dan meja."],
-["p","Antibiotik","Antara berikut, yang manakah biasanya jangkitan bakteria?","Jangkitan saluran kencing","Selsema","Denggi","Cacar air","Jangkitan saluran kencing biasanya disebabkan oleh bakteria dan perlu dirawat oleh doktor."],
-["p","Antibiotik","Cacar air disebabkan oleh...","Virus","Bakteria","Kulat","Alahan","Antibiotik tidak merawat cacar air."],
-["p","Ubat","Di manakah tempat terbaik untuk mendapatkan nasihat tentang ubat?","Ahli farmasi atau doktor","Media sosial","Jiran","Iklan","Ahli farmasi sedia menerangkan cara mengambil ubat dengan betul."],
-["p","Ubat","Apakah tujuan label pada botol ubat?","Memberi arahan dos dan cara pengambilan","Sebagai hiasan","Menunjukkan nama kedai sahaja","Tiada tujuan","Baca label sebelum mengambil ubat."],
-["p","Ubat","Antibiotik sirap untuk kanak-kanak perlu...","Disukat dengan penyukat yang betul","Dituang agak-agak","Dicampur dalam sebotol susu","Diberi sesuka hati","Dos yang tepat penting untuk keberkesanan dan keselamatan."],
-["p","Fakta AMR","Siapakah yang paling berisiko jika dijangkiti superbug?","Warga emas, bayi dan pesakit yang lemah imun","Atlet sahaja","Tiada siapa","Pelajar sahaja","Golongan ini lebih sukar melawan jangkitan."],
-["p","Situasi","Anda melawat pesakit yang batuk teruk di wad. Apakah yang patut dilakukan?","Bersihkan tangan dan pakai pelitup muka","Bersalam dengan semua pesakit","Duduk di atas katil pesakit","Kongsi makanan dengan pesakit","Ini melindungi anda dan pesakit lain."],
-["p","Antibiotik","Bilakah seseorang perlu mengambil antibiotik?","Apabila doktor mengesahkan jangkitan bakteria dan memberi preskripsi","Setiap kali demam","Setiap kali batuk","Untuk mencegah selsema","Antibiotik hanya untuk jangkitan bakteria yang disahkan."],
-["mf","Mitos atau Fakta","Jangkitan saluran kencing biasanya disebabkan oleh bakteria.",true,"Fakta. Doktor akan menentukan rawatan yang sesuai."],
-["mf","Mitos atau Fakta","Antibiotik boleh mencegah selsema jika diambil awal.",false,"Mitos. Selsema disebabkan oleh virus."],
-["mf","Mitos atau Fakta","Kuman boleh hidup di atas permukaan seperti tombol pintu.",true,"Fakta. Oleh itu, kebersihan tangan dan permukaan amat penting."],
-["mf","Mitos atau Fakta","Ubat herba boleh menggantikan antibiotik untuk jangkitan bakteria yang serius.",false,"Mitos. Jangkitan bakteria yang serius perlu dirawat oleh doktor."]
-];
+const QB=[["p", "Antibiotik", "Antibiotik digunakan untuk merawat jangkitan yang disebabkan oleh...", "Bakteria", "Virus", "Semua jenis kuman", "Alahan", "Antibiotik tidak berkesan terhadap jangkitan virus seperti selsema dan denggi."],
+["p", "Antibiotik", "Selsema biasa disebabkan oleh...", "Virus", "Bakteria", "Kulat", "Parasit", "Selsema disebabkan oleh virus dan biasanya sembuh sendiri dengan rehat."],
+["p", "Antibiotik", "Bilakah antibiotik boleh dihentikan?", "Selepas tamat tempoh yang diarahkan doktor", "Apabila berasa sihat", "Apabila demam kebah", "Selepas 2 hari", "Ambil antibiotik tepat seperti yang diarahkan oleh doktor atau ahli farmasi."],
+["p", "Ubat", "Ubat lebihan sepatutnya...", "Dipulangkan ke farmasi", "Disimpan untuk lain kali", "Diberi kepada kawan", "Dibuang ke dalam sinki", "Farmasi boleh melupuskan ubat dengan selamat tanpa mencemarkan alam sekitar."],
+["p", "Fakta AMR", "AMR ialah singkatan bagi...", "Antimicrobial Resistance", "Antibiotic Medicine Rules", "Advanced Medical Research", "Acute Microbial Reaction", "AMR bermaksud kerintangan antimikrob."],
+["p", "Fakta AMR", "Superbug ialah...", "Kuman yang rintang terhadap banyak antibiotik", "Serangga gergasi", "Vaksin baharu", "Vitamin yang sangat kuat", "Superbug sukar dirawat kerana banyak antibiotik tidak lagi berkesan."],
+["p", "Kebersihan", "Berapa lama tangan perlu digosok dengan hand sanitizer?", "20 hingga 30 saat", "5 saat", "2 minit", "1 saat", "Gosok sehingga tangan kering sepenuhnya."],
+["p", "Kebersihan", "Berapa lama WHO mengesyorkan kita membasuh tangan dengan sabun dan air?", "40 hingga 60 saat", "5 hingga 10 saat", "3 minit", "1 saat", "Termasuk membasahkan, menyabun, menggosok, membilas dan mengeringkan tangan."],
+["p", "One Health", "One Health menghubungkan kesihatan...", "Manusia, haiwan dan alam sekitar", "Manusia sahaja", "Hospital dan klinik", "Doktor dan jururawat", "AMR melibatkan manusia, haiwan, makanan dan alam sekitar."],
+["p", "Antibiotik", "Siapa yang boleh memberi preskripsi antibiotik?", "Doktor atau pengamal perubatan berdaftar", "Jiran", "Kedai runcit", "Rakan sekerja", "Antibiotik ialah ubat terkawal yang memerlukan preskripsi."],
+["p", "Pencegahan", "Apakah cara terbaik untuk mengurangkan keperluan antibiotik?", "Cegah jangkitan: kebersihan tangan dan vaksin", "Makan antibiotik awal-awal", "Minum air sejuk", "Tidur lewat malam", "Kurang jangkitan bermakna kurang antibiotik digunakan."],
+["p", "Fakta AMR", "Minggu Kesedaran AMR Sedunia (WAAW) disambut pada...", "18 hingga 24 November", "1 hingga 7 Mac", "10 hingga 16 Ogos", "25 hingga 31 Disember", "WAAW disambut setiap tahun pada 18 hingga 24 November."],
+["p", "Sejarah", "Antibiotik terkenal yang ditemui pada tahun 1928 ialah...", "Penisilin", "Paracetamol", "Aspirin", "Insulin", "Penisilin ditemui oleh Alexander Fleming pada tahun 1928 dan mula digunakan secara meluas pada tahun 1940-an."],
+["p", "Sejarah", "Siapakah yang menemui penisilin?", "Alexander Fleming", "Louis Pasteur", "Isaac Newton", "Marie Curie", "Alexander Fleming menemui penisilin pada tahun 1928."],
+["p", "Ubat", "Jika terlupa satu dos antibiotik, apakah yang patut dilakukan?", "Rujuk ahli farmasi dan jangan gandakan dos", "Gandakan dos seterusnya", "Berhenti terus", "Tukar ke ubat lain", "Ahli farmasi boleh memberi panduan yang betul."],
+["p", "Antibiotik", "Demam denggi disebabkan oleh...", "Virus", "Bakteria", "Kulat", "Cacing", "Denggi disebabkan oleh virus yang dibawa nyamuk Aedes, jadi antibiotik tidak membantu."],
+["p", "Fakta AMR", "Bakteria menjadi rintang terutamanya kerana...", "Penggunaan antibiotik yang tidak betul", "Minum air yang banyak", "Bersenam", "Makan sayur", "Penyalahgunaan dan penggunaan berlebihan mempercepatkan kerintangan."],
+["p", "Kebersihan", "Antara 5 Saat Kebersihan Tangan WHO ialah...", "Sebelum menyentuh pesakit", "Selepas bangun tidur", "Sebelum menonton TV", "Selepas bersenam", "Kelima-lima saat ini berkaitan dengan penjagaan pesakit."],
+["p", "Situasi", "Jangkitan tidak sembuh walaupun antibiotik sudah habis. Apakah yang patut dilakukan?", "Jumpa doktor semula", "Beli antibiotik lain sendiri", "Gandakan dos", "Abaikan sahaja", "Doktor perlu menilai semula keadaan pesakit."],
+["p", "Antibiotik", "Kebanyakan sakit tekak disebabkan oleh...", "Virus", "Bakteria", "Makanan pedas", "Air sejuk", "Kebanyakan sakit tekak sembuh sendiri tanpa antibiotik."],
+["p", "Situasi", "Mak Cik Siti sudah 2 hari selsema dan meminta antibiotik. Apakah nasihat terbaik?", "Berehat dan minum air; antibiotik tidak membantu selsema", "Beri antibiotik paling kuat", "Pinjam ubat jiran", "Makan antibiotik lama di rumah", "Selsema disebabkan oleh virus."],
+["p", "Situasi", "Ali berasa sihat pada hari ketiga daripada 7 hari rawatan antibiotik. Apakah yang patut dilakukan?", "Teruskan hingga habis seperti yang diarahkan doktor", "Berhenti dan simpan baki", "Beri baki kepada adik", "Buang baki ke tong sampah", "Ikut tempoh rawatan yang ditetapkan."],
+["p", "Situasi", "Abang anda ada antibiotik lebihan dan simptom anda sama dengannya. Patutkah anda mengambilnya?", "Tidak, jumpa doktor dahulu", "Ya, jimat masa", "Ya, separuh dos", "Ya, jika belum tamat tempoh", "Antibiotik dipreskripsi khusus untuk pesakit dan jangkitan tertentu."],
+["p", "Kebersihan", "Bahan dalam hand sanitizer yang membunuh kuman ialah...", "Alkohol", "Gula", "Garam", "Air biasa", "Hand sanitizer yang berkesan mengandungi alkohol."],
+["p", "Kebersihan", "Hand sanitizer berkesan jika kandungan alkohol sekurang-kurangnya...", "60%", "10%", "30%", "5%", "Kandungan alkohol yang rendah kurang berkesan membunuh kuman."],
+["p", "One Health", "Bakteria rintang boleh merebak melalui...", "Tangan, makanan, air dan alam sekitar", "Telefon bimbit sahaja", "Udara sejuk sahaja", "Tidak boleh merebak", "Oleh itu, kebersihan dan keselamatan makanan amat penting."],
+["p", "Pencegahan", "Vaksin membantu melawan AMR kerana...", "Mencegah jangkitan, jadi kurang antibiotik digunakan", "Membunuh semua bakteria", "Menggantikan antibiotik", "Menguatkan antibiotik", "Pencegahan ialah senjata utama melawan AMR."],
+["p", "Fakta AMR", "MRSA ialah contoh...", "Bakteria yang rintang antibiotik", "Vaksin", "Virus selsema", "Vitamin", "MRSA ialah Staphylococcus aureus yang rintang terhadap methicillin."],
+["p", "Kebersihan", "Dalam 6 langkah menggosok tangan, langkah pertama ialah...", "Gosok tapak tangan dengan tapak tangan", "Gosok ibu jari", "Gosok kuku", "Bilas tangan", "Diikuti dengan belakang tangan, celah jari, belakang jari, ibu jari, serta hujung jari dan kuku."],
+["p", "Situasi", "Doktor tidak memberi antibiotik untuk batuk akibat virus. Mengapa?", "Antibiotik tidak berkesan terhadap virus", "Doktor kedekut", "Stok habis", "Antibiotik terlalu mahal", "Doktor yang tidak memberi antibiotik tanpa perlu sedang melindungi anda."],
+["p", "Ubat", "Cara menyimpan ubat yang betul?", "Di tempat sejuk, kering dan jauh dari kanak-kanak", "Dalam kereta yang panas", "Di dalam bilik mandi", "Di atas dapur", "Haba dan kelembapan boleh merosakkan ubat."],
+["p", "Ubat", "Antara kesan sampingan biasa antibiotik ialah...", "Cirit-birit", "Rambut tumbuh cepat", "Penglihatan lebih tajam", "Badan bertambah tinggi", "Antibiotik juga membunuh bakteria baik di dalam usus."],
+["p", "Situasi", "Timbul ruam dan sesak nafas selepas makan antibiotik. Apakah yang patut dilakukan?", "Dapatkan rawatan segera", "Teruskan makan", "Gandakan dos", "Tunggu seminggu", "Ini mungkin tanda alahan yang serius."],
+["p", "Fakta AMR", "Pertubuhan antarabangsa manakah yang menganjurkan Minggu Kesedaran AMR Sedunia (WAAW)?", "WHO", "FIFA", "NASA", "UNESCO", "WAAW dianjurkan bersama oleh WHO, FAO, UNEP dan WOAH."],
+["p", "Fakta AMR", "Antimikrob merangkumi...", "Antibiotik, antivirus, antikulat dan antiparasit", "Antibiotik sahaja", "Vitamin", "Vaksin sahaja", "Kerintangan boleh berlaku pada semua jenis kuman."],
+["p", "Situasi", "Bilakah jururawat di wad perlu membersihkan tangan?", "Sebelum dan selepas menyentuh pesakit", "Hanya apabila tangan nampak kotor", "Sekali sehari", "Hanya selepas makan", "Ini mengelakkan kuman berpindah antara pesakit."],
+["p", "One Health", "Penggunaan antibiotik berlebihan dalam ternakan boleh...", "Menyebarkan bakteria rintang", "Menjadikan haiwan kebal terhadap virus", "Menjadikan daging lebih sedap", "Tiada kesan langsung", "Bakteria rintang boleh sampai kepada manusia melalui makanan dan alam sekitar."],
+["p", "Pencegahan", "Pelitup muka membantu...", "Mengurangkan penyebaran jangkitan pernafasan", "Membunuh bakteria dalam badan", "Menggantikan antibiotik", "Menyembuhkan demam", "Apabila kurang jangkitan merebak, kurang antibiotik diperlukan."],
+["mf", "Mitos atau Fakta", "Antibiotik boleh menyembuhkan selsema.", false, "Mitos. Selsema disebabkan oleh virus."],
+["mf", "Mitos atau Fakta", "Bakteria, bukan badan manusia, yang menjadi rintang terhadap antibiotik.", true, "Fakta. Bakterialah yang berubah dan menjadi kebal."],
+["mf", "Mitos atau Fakta", "Antibiotik lebihan boleh disimpan untuk kegunaan lain kali.", false, "Mitos. Pulangkan ubat lebihan ke farmasi."],
+["mf", "Mitos atau Fakta", "Hand sanitizer perlu digosok sehingga tangan kering.", true, "Fakta. Gosok selama 20 hingga 30 saat."],
+["mf", "Mitos atau Fakta", "Semua demam memerlukan antibiotik.", false, "Mitos. Banyak demam disebabkan virus."],
+["mf", "Mitos atau Fakta", "Haiwan juga boleh membawa bakteria yang rintang antibiotik.", true, "Fakta. Inilah sebabnya AMR ialah isu One Health."],
+["mf", "Mitos atau Fakta", "Antibiotik yang lebih mahal sentiasa lebih berkesan.", false, "Mitos. Pilihan antibiotik bergantung pada jenis jangkitan."],
+["mf", "Mitos atau Fakta", "Vaksin membantu mengurangkan penggunaan antibiotik.", true, "Fakta. Vaksin mencegah jangkitan."],
+["mf", "Mitos atau Fakta", "Berkongsi antibiotik dengan ahli keluarga adalah selamat jika simptomnya sama.", false, "Mitos. Simptom yang sama tidak semestinya jangkitan yang sama."],
+["mf", "Mitos atau Fakta", "AMR boleh menyebabkan jangkitan biasa sukar dirawat.", true, "Fakta. Jangkitan mudah boleh menjadi berbahaya."],
+["mf", "Mitos atau Fakta", "Antibiotik boleh membunuh virus jika diambil awal.", false, "Mitos. Antibiotik tidak berkesan terhadap virus."],
+["mf", "Mitos atau Fakta", "Basuh tangan ialah antara cara paling berkesan mencegah jangkitan.", true, "Fakta. Tangan bersih memutuskan rantaian jangkitan."],
+["mf", "Mitos atau Fakta", "Hingus berwarna hijau bermaksud antibiotik diperlukan.", false, "Mitos. Warna hingus tidak menentukan jangkitan bakteria."],
+["mf", "Mitos atau Fakta", "Penisilin ditemui oleh Alexander Fleming.", true, "Fakta. Ditemui pada tahun 1928."],
+["mf", "Mitos atau Fakta", "Berhenti makan antibiotik sebaik sahaja berasa sihat ialah amalan yang baik.", false, "Mitos. Ikut tempoh yang diarahkan doktor."],
+["mf", "Mitos atau Fakta", "AMR hanya berlaku di hospital.", false, "Mitos. AMR berlaku di komuniti, ladang dan alam sekitar."],
+["mf", "Mitos atau Fakta", "Membuang ubat ke dalam tandas boleh mencemarkan alam sekitar.", true, "Fakta. Pulangkan ubat ke farmasi."],
+["mf", "Mitos atau Fakta", "Bakteria rintang boleh merebak dari seorang ke seorang.", true, "Fakta. Melalui tangan, sentuhan dan permukaan."],
+["mf", "Mitos atau Fakta", "Antibiotik tidak mempunyai sebarang kesan sampingan.", false, "Mitos. Contohnya cirit-birit dan alahan."],
+["mf", "Mitos atau Fakta", "Memakai sarung tangan menggantikan keperluan membersihkan tangan.", false, "Mitos. Tangan tetap perlu dibersihkan sebelum dan selepas memakai sarung tangan."],
+["mf", "Mitos atau Fakta", "Sesiapa sahaja, tanpa mengira umur, boleh dijangkiti superbug.", true, "Fakta. AMR boleh menjejaskan semua orang."],
+["mf", "Mitos atau Fakta", "Kebanyakan sakit tekak sembuh sendiri tanpa antibiotik.", true, "Fakta. Kebanyakannya disebabkan oleh virus."],
+["mf", "Mitos atau Fakta", "Kerap makan antibiotik menjadikan badan kita kebal terhadap antibiotik.", false, "Mitos. Bakteria yang menjadi kebal, bukan badan kita."],
+["mf", "Mitos atau Fakta", "WAAW disambut setiap tahun pada bulan November.", true, "Fakta. Pada 18 hingga 24 November."],
+["p", "Fakta AMR", "Apakah maksud ‘rintang’ dalam AMR?", "Kuman tidak lagi mati dengan ubat", "Kuman mati lebih cepat", "Ubat menjadi lebih murah", "Pesakit menjadi kebal", "Kuman yang rintang terus membiak walaupun diberi ubat."],
+["p", "Ubat", "Antibiotik sepatutnya diambil...", "Pada waktu yang sama setiap hari seperti yang diarahkan", "Apabila teringat sahaja", "Semua sekali gus", "Hanya pada waktu malam", "Ikut waktu dan jarak dos yang diarahkan supaya ubat berfungsi dengan baik."],
+["p", "Kebersihan", "Bahagian tangan manakah yang paling kerap tertinggal semasa membasuh tangan?", "Ibu jari, celah jari dan hujung jari", "Tapak tangan", "Belakang tangan", "Lengan", "Gosok semua bahagian mengikut 6 langkah."],
+["p", "Fakta AMR", "Apakah yang akan berlaku jika antibiotik tidak lagi berkesan?", "Pembedahan dan rawatan biasa menjadi lebih berisiko", "Semua penyakit hilang", "Ubat menjadi lebih murah", "Tiada kesan", "Jangkitan selepas pembedahan atau bersalin menjadi sukar dirawat."],
+["p", "One Health", "Selain hospital, AMR juga boleh berlaku di...", "Ladang, sungai dan komuniti", "Angkasa lepas sahaja", "Tiada tempat lain", "Kedai buku sahaja", "Bakteria rintang ditemui di banyak tempat."],
+["p", "Kebersihan", "Sebelum makan, kita patut...", "Basuh tangan dengan sabun", "Lap tangan pada baju", "Tiup tangan", "Tidak perlu apa-apa", "Tangan membawa kuman ke mulut."],
+["p", "Pencegahan", "Ketika batuk atau bersin, tutup mulut dengan...", "Tisu atau lipatan siku", "Tapak tangan", "Tidak perlu ditutup", "Topi", "Tapak tangan akan menyebarkan kuman ke permukaan lain."],
+["p", "Pencegahan", "Tisu yang telah digunakan patut...", "Dibuang ke dalam tong sampah bertutup, kemudian basuh tangan", "Disimpan dalam poket", "Dibuang di lantai", "Diguna semula", "Ini mengurangkan penyebaran kuman."],
+["p", "Situasi", "Kawan anda membeli antibiotik dalam talian tanpa preskripsi. Apakah nasihat anda?", "Jumpa doktor untuk rawatan yang betul", "Beli lebih banyak", "Kongsi dengan keluarga", "Makan dua kali ganda", "Antibiotik tanpa preskripsi mungkin salah jenis, salah dos atau palsu."],
+["p", "Situasi", "Anak demam selsema dan nenek menyuruh anda memberi antibiotik lebihan. Apakah yang patut dilakukan?", "Rujuk doktor, jangan guna antibiotik lebihan", "Beri separuh dos", "Ikut cakap nenek", "Campur dengan susu", "Selsema disebabkan oleh virus, dan antibiotik lebihan tidak sesuai."],
+["p", "Antibiotik", "Mengapakah doktor kadangkala mengambil sampel (kultur) sebelum memilih antibiotik?", "Untuk mengenal pasti bakteria dan antibiotik yang sesuai", "Untuk koleksi makmal", "Untuk melambatkan rawatan", "Untuk mengira darah sahaja", "Antibiotik yang tepat lebih berkesan dan mengurangkan kerintangan."],
+["p", "One Health", "Makanan yang tidak dimasak dengan sempurna boleh...", "Menyebarkan bakteria, termasuk yang rintang", "Menambah vitamin", "Membunuh kuman", "Tiada risiko langsung", "Masak makanan dengan sempurna, terutamanya daging dan telur."],
+["p", "Kebersihan", "Sabun membantu kerana...", "Menanggalkan kotoran dan kuman dari kulit", "Menjadikan tangan wangi sahaja", "Membunuh virus dalam badan", "Menggantikan vaksin", "Gosokan dengan sabun dan bilasan air menyingkirkan kuman."],
+["p", "Fakta AMR", "Siapakah yang boleh membantu melawan AMR?", "Semua orang", "Doktor sahaja", "Saintis sahaja", "Kerajaan sahaja", "Setiap orang ada peranan, dari rumah hinggalah ke hospital."],
+["p", "Fakta AMR", "Warna kempen WAAW yang dipromosikan oleh WHO ialah...", "Biru", "Merah jambu", "Hijau", "Kuning", "WHO mengajak semua “Go Blue” sempena WAAW."],
+["p", "Situasi", "Tiada sabun di tandas awam. Apakah alternatif terbaik?", "Guna hand sanitizer beralkohol", "Lap pada seluar", "Tidak perlu apa-apa", "Tiup tangan", "Hand sanitizer ialah pilihan apabila sabun dan air tiada."],
+["p", "One Health", "Antibiotik untuk haiwan ternakan sepatutnya digunakan...", "Hanya untuk merawat haiwan sakit atas nasihat doktor veterinar", "Untuk membesarkan haiwan dengan cepat", "Setiap hari dalam makanan", "Tanpa sebarang kawalan", "Penggunaan berhemat dalam ternakan melindungi manusia juga."],
+["p", "Situasi", "Jiran anda menyimpan ubat lama yang sudah tamat tempoh. Apakah nasihat anda?", "Pulangkan ke farmasi untuk dilupuskan", "Makan sebelum terlalu lama", "Buang ke dalam longkang", "Beri kepada orang lain", "Ubat tamat tempoh mungkin tidak berkesan atau tidak selamat."],
+["mf", "Mitos atau Fakta", "Antibiotik boleh menjejaskan bakteria baik di dalam usus.", true, "Fakta. Inilah sebabnya antibiotik boleh menyebabkan cirit-birit."],
+["mf", "Mitos atau Fakta", "Membasuh tangan dengan air sahaja sama berkesan dengan menggunakan sabun.", false, "Mitos. Sabun membantu menanggalkan kuman dengan lebih baik."],
+["mf", "Mitos atau Fakta", "Vaksin hanya untuk kanak-kanak.", false, "Mitos. Orang dewasa dan warga emas juga memerlukan vaksin."],
+["mf", "Mitos atau Fakta", "Doktor boleh menolak memberi antibiotik jika tidak diperlukan.", true, "Fakta. Ini untuk keselamatan pesakit dan mencegah AMR."],
+["mf", "Mitos atau Fakta", "Hand sanitizer sesuai digunakan apabila tangan nampak kotor.", false, "Mitos. Apabila tangan kotor, basuh dengan sabun dan air."],
+["mf", "Mitos atau Fakta", "AMR menyebabkan lebih sejuta kematian di seluruh dunia setiap tahun.", true, "Fakta. Kajian global menganggarkan lebih sejuta kematian setahun berpunca terus daripada AMR."],
+["mf", "Mitos atau Fakta", "Antibiotik ialah ubat tahan sakit.", false, "Mitos. Antibiotik melawan bakteria, bukan melegakan sakit."],
+["mf", "Mitos atau Fakta", "Membersihkan permukaan yang kerap disentuh membantu mencegah jangkitan.", true, "Fakta. Contohnya tombol pintu, telefon dan meja."],
+["p", "Antibiotik", "Antara berikut, yang manakah biasanya jangkitan bakteria?", "Jangkitan saluran kencing", "Selsema", "Denggi", "Cacar air", "Jangkitan saluran kencing biasanya disebabkan oleh bakteria dan perlu dirawat oleh doktor."],
+["p", "Antibiotik", "Cacar air disebabkan oleh...", "Virus", "Bakteria", "Kulat", "Alahan", "Antibiotik tidak merawat cacar air."],
+["p", "Ubat", "Di manakah tempat terbaik untuk mendapatkan nasihat tentang ubat?", "Ahli farmasi atau doktor", "Media sosial", "Jiran", "Iklan", "Ahli farmasi sedia menerangkan cara mengambil ubat dengan betul."],
+["p", "Ubat", "Apakah tujuan label pada botol ubat?", "Memberi arahan dos dan cara pengambilan", "Sebagai hiasan", "Menunjukkan nama kedai sahaja", "Tiada tujuan", "Baca label sebelum mengambil ubat."],
+["p", "Ubat", "Antibiotik sirap untuk kanak-kanak perlu...", "Disukat dengan penyukat yang betul", "Dituang agak-agak", "Dicampur dalam sebotol susu", "Diberi sesuka hati", "Dos yang tepat penting untuk keberkesanan dan keselamatan."],
+["p", "Fakta AMR", "Siapakah yang paling berisiko jika dijangkiti superbug?", "Warga emas, bayi dan pesakit yang lemah imun", "Atlet sahaja", "Tiada siapa", "Pelajar sahaja", "Golongan ini lebih sukar melawan jangkitan."],
+["p", "Situasi", "Anda melawat pesakit yang batuk teruk di wad. Apakah yang patut dilakukan?", "Bersihkan tangan dan pakai pelitup muka", "Bersalam dengan semua pesakit", "Duduk di atas katil pesakit", "Kongsi makanan dengan pesakit", "Ini melindungi anda dan pesakit lain."],
+["p", "Antibiotik", "Bilakah seseorang perlu mengambil antibiotik?", "Apabila doktor mendapati jangkitan bakteria dan memberi preskripsi", "Setiap kali demam", "Setiap kali batuk", "Untuk mencegah selsema", "Antibiotik hanya diambil dengan preskripsi doktor untuk jangkitan bakteria."],
+["mf", "Mitos atau Fakta", "Jangkitan saluran kencing biasanya disebabkan oleh bakteria.", true, "Fakta. Doktor akan menentukan rawatan yang sesuai."],
+["mf", "Mitos atau Fakta", "Antibiotik boleh mencegah selsema jika diambil awal.", false, "Mitos. Selsema disebabkan oleh virus."],
+["mf", "Mitos atau Fakta", "Kuman boleh hidup di atas permukaan seperti tombol pintu.", true, "Fakta. Oleh itu, kebersihan tangan dan permukaan amat penting."],
+["mf", "Mitos atau Fakta", "Ubat herba boleh menggantikan antibiotik untuk jangkitan bakteria yang serius.", false, "Mitos. Jangkitan bakteria yang serius perlu dirawat oleh doktor."]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let grp="A",dur=12,pos=1,qOk=0,qAll=0,end=0,tick=null,busy=false,playing=false,rec=[],startT=0,ac=null,qTimer=null,shield=false,again=false,rx=0,ry=0,fails=0;
+let grp="A",dur=10,pos=1,qOk=0,qAll=0,end=0,tick=null,busy=false,playing=false,rec=[],startT=0,ac=null,qTimer=null,shield=false,again=false,rx=0,ry=0,fails=0;
 let qdeck=[];try{qdeck=JSON.parse(localStorage.getItem("utsq3")||"[]")||[]}catch(e){qdeck=[]}
 function nextQ(){if(!qdeck.length)qdeck=shuffle(QB.map((_,i)=>i));const i=qdeck.pop();try{localStorage.setItem("utsq3",JSON.stringify(qdeck))}catch(e){}return QB[i];}
 
@@ -527,27 +523,19 @@ function draw(){
     <g stroke="#ffd8a3" stroke-width="${cw*.018}" opacity=".8"><line x1="${ax+nx*1.08}" y1="${ay+ny*1.08}" x2="${bx+nx*1.08}" y2="${by+ny*1.08}"/><line x1="${ax-nx*.92}" y1="${ay-ny*.92}" x2="${bx-nx*.92}" y2="${by-ny*.92}"/></g></g>`;
   }
   defs+=`<filter id="sblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(cw*.04).toFixed(1)}"/></filter><filter id="sblur2"><feGaussianBlur stdDeviation="${(cw*.012).toFixed(1)}"/></filter>`;
-  let gi=0;const PAL=[["#6cbf2a","#25560f","#c5f28a","#0b1f06"],["#d42a22","#5a0a0a","#ff9a8a","#1f0206"],["#9038c8","#3a1268","#d6a8ff","#10041f"],["#1f9e9c","#07403f","#8ff5ea","#021514"]],HN=["hijau","merah","ungu","teal"];
+  let gi=0;
   for(const [h,[t]] of Object.entries(SNAKES)){
-    const [x1,y1]=center(+h,W,H),[x2,y2]=center(t,W,H);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
-    const nm=HN[gi%PAL.length];const [c1,c2,cl,co]=PAL[gi%PAL.length];const id="sg"+(gi++);const amp=Math.min(cw*.32,L*.14),wav=Math.max(1,Math.round(L/(cw*1.6)))*.5+.5;
-    const N2=48,pts=[];for(let k=0;k<=N2;k++){const t=k/N2,o=amp*Math.sin(t*Math.PI*2*wav)*Math.min(1,t*4);pts.push([x1+dx*t+nx*o,y1+dy*t+ny*o,t]);}
-    const wid=t=>cw*(.15*(1-t)+.025)*(t<.06?.85+t*2.5:1);
-    const poly=(sc,ox,oy,tipk)=>{const lf=[],rt=[];for(let k=0;k<=N2;k++){const A=pts[Math.max(0,k-1)],B=pts[Math.min(N2,k+1)];let tx=B[0]-A[0],ty=B[1]-A[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=wid(pts[k][2]),ww=w*sc,cx=pts[k][0]+ox*w,cy=pts[k][1]+oy*w;lf.push([cx-ty*ww,cy+tx*ww]);rt.push([cx+ty*ww,cy-tx*ww]);}
-      const tp=[x2+ux*cw*.06*tipk+ox*cw*.02,y2+uy*cw*.06*tipk+oy*cw*.02];return "M"+lf.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+" L"+tp[0].toFixed(1)+","+tp[1].toFixed(1)+" L"+rt.reverse().map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+"Z";};
-    const body=poly(1,0,0,1);
-    const cen="M"+pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L");
-    let spots="";for(let k=5;k<N2-3;k+=4){const q=pts[k],w=wid(q[2]);spots+=`<ellipse cx="${(q[0]+w*.1).toFixed(1)}" cy="${(q[1]+w*.1).toFixed(1)}" rx="${(w*.5).toFixed(1)}" ry="${(w*.34).toFixed(1)}" fill="${co}" opacity=".35"/>`;const A=pts[k-1],B=pts[k+1];let tx=B[0]-A[0],ty=B[1]-A[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const sx=-ty,sy=tx,bx0=q[0]+sx*w*.9,by0=q[1]+sy*w*.9;spots+=`<path d="M${(bx0-tx*w*.35).toFixed(1)},${(by0-ty*w*.35).toFixed(1)} L${(bx0+sx*w*.55).toFixed(1)},${(by0+sy*w*.55).toFixed(1)} L${(bx0+tx*w*.35).toFixed(1)},${(by0+ty*w*.35).toFixed(1)}Z" fill="${co}"/>`;}
-    const hr=cw*.2,ang=Math.atan2(dy,dx),fx=ux,fy=uy,ex=nx*hr*.42,ey=ny*hr*.42,deg=ang*180/Math.PI;
-    const hx=x1-fx*hr*.15,hy=y1-fy*hr*.15,tgx=hx-fx*hr*1.05,tgy=hy-fy*hr*1.05;
-    defs+=`<radialGradient id="${id}h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${cl}"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`;
-    out+=`<g class="snk"><path d="${poly(1.05,.55,.75,1)}" fill="#000" opacity=".28" filter="url(#sblur)"/>
-    <path d="${body}" fill="${c2}" stroke="${co}" stroke-width="${(cw*.02).toFixed(1)}" stroke-linejoin="round"/>
-    <path d="${poly(.72,-.12,-.12,.6)}" fill="${c1}"/>${spots}
-    <path d="${poly(.3,-.38,-.38,.2)}" fill="${cl}" opacity=".55" filter="url(#sblur2)"/>
-    <path d="${poly(.1,-.45,-.45,0)}" fill="#fff" opacity=".7"/>
-    <path data-h="${h}" d="${cen}" fill="none" stroke="none"/>
-    <image href="img/kepala-${nm}.png" x="${(x1-cw*.4).toFixed(1)}" y="${(y1-cw*.8*1.45*.42).toFixed(1)}" width="${(cw*.8).toFixed(1)}" height="${(cw*.8*1.45).toFixed(1)}" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 ${(cw*.03).toFixed(1)}px ${(cw*.03).toFixed(1)}px #0007)"/></g>`;
+    const [x1,y1]=center(+h,W,H),[x2,y2]=center(t,W,H);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),bend=cw*.24,px=-dy/L*bend,py=dx/L*bend;
+    const d=`M${x1},${y1} C${x1+dx*.3+px},${y1+dy*.3+py} ${x1+dx*.55-px},${y1+dy*.55-py} ${x1+dx*.78+px*.6},${y1+dy*.78+py*.6} S${x2-dx*.05},${y2-dy*.05} ${x2},${y2}`;
+    const id="sg"+(gi++);
+    defs+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#8b2fd6"/></linearGradient>`;
+    const hr=cw*.17,ang=Math.atan2(dy,dx),fx=Math.cos(ang),fy=Math.sin(ang),ex=-fy*hr*.48,ey=fx*hr*.48,tx=x1-fx*hr,ty=y1-fy*hr;
+    out+=`<g filter="url(#sh)"><g fill="none" stroke-linecap="round"><path d="${d}" stroke="#4a0a3c" stroke-width="${cw*.19}"/><path data-h="${h}" d="${d}" stroke="url(#${id})" stroke-width="${cw*.13}"/>
+    <path d="${d}" stroke="#ffd1e6" stroke-width="${cw*.045}" stroke-dasharray="0 ${cw*.16}" opacity=".9"/></g>
+    <path d="M${tx},${ty} l${-fx*hr*.6-fy*hr*.25},${-fy*hr*.6+fx*hr*.25} M${tx},${ty} l${-fx*hr*.6+fy*hr*.25},${-fy*hr*.6-fx*hr*.25}" stroke="#e5132f" stroke-width="${cw*.025}" stroke-linecap="round"/>
+    <ellipse cx="${x1}" cy="${y1}" rx="${hr*1.1}" ry="${hr*.95}" transform="rotate(${ang*180/Math.PI} ${x1} ${y1})" fill="#ff2e88" stroke="#4a0a3c" stroke-width="${cw*.03}"/>
+    <circle cx="${x1+ex}" cy="${y1+ey}" r="${hr*.32}" fill="#fff"/><circle cx="${x1-ex}" cy="${y1-ey}" r="${hr*.32}" fill="#fff"/>
+    <circle cx="${x1+ex-fx*hr*.08}" cy="${y1+ey-fy*hr*.08}" r="${hr*.16}" fill="#0b2e33"/><circle cx="${x1-ex-fx*hr*.08}" cy="${y1-ey-fy*hr*.08}" r="${hr*.16}" fill="#0b2e33"/></g>`;
   }
   s.innerHTML=defs+out;placePawn(false);
 }
@@ -620,9 +608,9 @@ async function landEvents(skipM){
     closeModal();boost();await wait(900);const from=pos;await climb(from,t);popText("+"+(t-from),"#2fd27a");await wait(500);return tailEvent();}
   if(SNAKES[pos]){const [t,txt]=SNAKES[pos];
     if(shield){shield=false;$("pawn").classList.remove("shield");arp([880,1175],100);
-      await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Tetapi Perisai Vaksin melindungi anda! Kekal di petak ${pos}.</p><button class="go" data-a="1">Hebat!</button></div>`);closeModal();return;}
+      await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Perisai Vaksin melindungi kumpulan anda! Anda kekal di petak ${pos}.</p><button class="go" data-a="1">Hebat!</button></div>`);closeModal();return;}
     shake();flash("red");attack();const ci=Math.floor(Math.random()*CHAL.length);const [ch,chA]=CHAL[ci];
-    const b=await modal(`${banner("sna")}<div class="in"><h2 class="big-amalan">${esc(txt)}</h2><p>Amalan salah! Turun ke petak ${t}.</p><p style="color:var(--q)"><b>Cabaran:</b> ${esc(ch)}</p><p style="font-size:16px;color:var(--mut)">Fasilitator menentukan keputusan. Jika gagal, kumpulan undur 3 petak lagi.</p><p style="font-size:14px;color:var(--mut);margin:2px 0 12px">Cabaran no. ${ci+1}</p><div class="row2"><button class="go lock" data-a="ok" data-k="1" data-lbl="1 · Cabaran berjaya">1 · Cabaran berjaya</button><button class="go alt lock" data-a="fail" data-k="2" data-lbl="2 · Gagal">2 · Gagal</button></div><p style="font-size:13px;color:var(--mut);margin:8px 0 0">\u{1F512} Untuk fasilitator: tekan kekunci (atau butang) dua kali untuk mengesahkan keputusan.</p></div>`);
+    const b=await modal(`${banner("sna")}<div class="in"><h2 class="big-amalan">${esc(txt)}</h2><p>Amalan salah! Turun ke petak ${t}.</p><p style="color:var(--q)"><b>Cabaran:</b> ${esc(ch)}</p><p style="font-size:16px;color:var(--mut)">Fasilitator menentukan keputusan. Jika gagal, kumpulan undur 3 petak lagi.</p><p style="font-size:14px;color:var(--mut);margin:2px 0 12px">Cabaran nombor ${ci+1}</p><div class="row2"><button class="go lock" data-a="ok" data-k="1" data-lbl="1 · Cabaran berjaya">1 · Cabaran berjaya</button><button class="go alt lock" data-a="fail" data-k="2" data-lbl="2 · Gagal">2 · Gagal</button></div><p style="font-size:13px;color:var(--mut);margin:8px 0 0">\u{1F512} Untuk fasilitator: tekan butang (atau kekunci 1 / 2) dua kali untuk mengesahkan keputusan.</p></div>`);
     closeModal();const from=pos;await slither(from,t);popText("-"+(from-t),"#ff2e88");
     if(b.dataset.a==="fail"){fails++;say("Cabaran gagal. Undur 3 petak lagi.");await wait(400);await back(3);stats();}
     if(!playing||!QSQ.includes(pos))return;await wait(500);return question(2,false,false,"\u{1F340} Peluang Kedua! Jawab betul untuk maju 2 petak. Salah, tiada penalti.");}
@@ -670,7 +658,7 @@ async function roll(){
   await wait(250);$("dval").textContent=v;$("dval").classList.add("on");await wait(750);$("dval").classList.remove("on");dieBig(false);await wait(200);
   const room=N-pos;
   if(v<=room){say(`Dadu ${v}! Bergerak ${v} petak.`);await walk(v);}
-  else{say(`Dadu ${v}. Terlebih ${v-room}, berpatah balik!`);await walk(room);await wait(150);await back(v-room);}
+  else{say(`Dadu ${v}. Nombor terlebih, jadi bidak berundur ${v-room} petak.`);await walk(room);await wait(150);await back(v-room);}
   stats();await landEvents();
   busy=false;
   if(playing){$("roll").disabled=false;if(again){again=false;say("Baling lagi! Ahli yang sama membaling sekali lagi.");}else{tIdx=(tIdx+1)%tCnt;showTurn(true);say(`Petak ${pos}. Giliran Ahli ${tIdx+1}, baling dadu!`);}}
@@ -806,6 +794,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 02:10</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 02:40</div>
 </body>
 </html>
