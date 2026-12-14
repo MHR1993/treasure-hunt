@@ -202,8 +202,8 @@ h1{text-shadow:0 0 6px #fff,0 0 18px var(--blue),0 0 36px var(--waaw),0 0 60px r
 }
 /* tablet melintang: dua lajur, pemasa di kanan */
 @media (min-width:900px) and (orientation:landscape) and (min-height:600px){
- .wrap{max-width:1400px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,32%);grid-template-areas:"h h" "c t" "s t" "r r";align-items:stretch}
- header{grid-area:h}.ctrl{grid-area:c}.stage{grid-area:s}.timer{grid-area:t;justify-content:center}#recBox{grid-area:r}
+ .wrap{max-width:1400px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,32%);grid-template-areas:"h h" "c t" "s t" "m m" "r r";align-items:stretch}
+ header{grid-area:h}.ctrl{grid-area:c}.stage{grid-area:s}.timer{grid-area:t;justify-content:center}#recBox{grid-area:r}#mkBox{grid-area:m}
  .stage{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ring{width:min(260px,22vw,38vh)}
  .clock{font-size:clamp(44px,5vw,70px)}
@@ -316,6 +316,7 @@ h1{text-shadow:0 0 6px #fff,0 0 18px var(--blue),0 0 36px var(--waaw),0 0 60px r
 .mkstep{display:flex;align-items:center;gap:10px}.mkstep button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:var(--ink);font-size:22px;font-weight:900}.mkstep b{font-size:22px;min-width:28px;text-align:center}
 .mktot{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:14px;font-weight:900}.mktot b{font-size:40px;color:#ffd23f}.mktot small{font-size:18px;opacity:.8}
 .mksave{min-height:56px;font-size:20px}
+@media (max-width:480px){.tbtns .ghost{font-size:12.5px;padding:0 10px;white-space:nowrap}#appver{bottom:auto!important;top:2px;opacity:.3!important}}
 </style>
 <script>
 /* Versi dihoskan di luar Google (GitHub Pages). Markah dihantar terus ke Apps Script tanpa log masuk Google,
@@ -598,6 +599,6 @@ chips();renderRec();show(rec[grp]);
 })();
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 02:30</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 02:40</div>
 </body>
 </html>
