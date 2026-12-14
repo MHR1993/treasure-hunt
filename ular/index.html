@@ -250,7 +250,7 @@ h2.big-amalan{font-size:clamp(24px,3vw,40px)!important;line-height:1.2}
 .legend .rules li .ic{flex:none;width:clamp(28px,2.2vw,40px);height:clamp(28px,2.2vw,40px);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--c)}
 .legend .rules li .ic svg{width:70%;height:70%}
 .legend .rules li b{color:#fff;margin-right:4px}
-@media(max-height:820px){.legend .rules{gap:4px}.legend .rules li+li{padding-top:4px}.legend .rules li{font-size:13px}}
+@media(max-height:820px){.legend .rules{gap:3px}.legend .rules li+li{padding-top:3px}.legend .rules li{font-size:12.5px;line-height:1.2}.legend .rules li .ic{width:24px;height:24px}}
 #disco{position:fixed;inset:0;pointer-events:none;z-index:12;opacity:0;transition:opacity .5s;overflow:hidden;mix-blend-mode:screen}
 body.disco #disco{opacity:1}
 body.disco .modal{background:rgba(2,14,40,.45)}
@@ -332,14 +332,14 @@ window.gasHome=function(){};
     <div class="card">
       <div class="dicebox"><div class="scene"><div class="cube" id="cube"></div></div><button class="big" id="roll">Baling dadu</button></div>
       <p id="msg">Pilih kumpulan dan tekan Mula.</p>
-      <div class="turn" id="turn" title="Tekan untuk tukar bilangan ahli"><span>Giliran</span><b id="turnN">Ahli 1</b><small id="turnC">6 ahli · tekan untuk tukar</small></div>
+      <div class="turn" id="turn" title="Tekan untuk tukar bilangan ahli"><span>Giliran</span><b id="turnN">Ahli 1</b><small id="turnC">Kumpulan 6 orang · tekan untuk ubah</small></div>
     </div>
     <div class="card legend"><ul class="rules">
-      <li><span class="ic" style="--c:#2fd27a"><svg><use href="#lad"/></svg></span><span><b>Tangga</b> naik ke atas</span></li>
-      <li><span class="ic" style="--c:#ff2e88"><svg><use href="#sna"/></svg></span><span><b>Ular</b> turun ke bawah dan buat cabaran</span></li>
-      <li><span class="ic" style="--c:#ffc928"><svg><use href="#que"/></svg></span><span><b>Soalan</b> betul maju 2, salah undur 2</span></li>
-      <li><span class="ic" style="--c:#b98cff"><svg><use href="#star"/></svg></span><span><b>Kad Misteri</b> nasib baik atau nasib malang</span></li>
-      <li><span class="ic" style="--c:#1e7bff"><svg viewBox="0 0 100 100"><path d="M24 92V10M24 14h52l-12 16 12 16H24" fill="none" stroke="#1e7bff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Petak 84</b> dadu mesti cukup-cukup; jika terlebih, bidak berundur</span></li>
+      <li><span class="ic" style="--c:#2fd27a"><svg><use href="#lad"/></svg></span><span><b>Tangga:</b> naik ke atas</span></li>
+      <li><span class="ic" style="--c:#ff2e88"><svg><use href="#sna"/></svg></span><span><b>Ular:</b> turun ke bawah dan buat cabaran</span></li>
+      <li><span class="ic" style="--c:#ffc928"><svg><use href="#que"/></svg></span><span><b>Soalan:</b> betul maju 2, salah undur 2</span></li>
+      <li><span class="ic" style="--c:#b98cff"><svg><use href="#star"/></svg></span><span><b>Kad Misteri:</b> nasib baik atau nasib malang</span></li>
+      <li><span class="ic" style="--c:#1e7bff"><svg viewBox="0 0 100 100"><path d="M24 92V10M24 14h52l-12 16 12 16H24" fill="none" stroke="#1e7bff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Petak 84:</b> nombor dadu mesti cukup-cukup. Jika terlebih, bidak berundur.</span></li>
     </ul></div>
     <div class="acts3" style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="menuBtn">Menu &amp; rekod</button><button class="ghost" id="endBtn">Tamatkan pusingan</button><button class="ghost" id="fsBtn">Skrin penuh</button></div>
     <p class="keys">Papan kekunci: <kbd>Space</kbd> baling dadu · <kbd>1</kbd>–<kbd>4</kbd> pilih jawapan · <kbd>Enter</kbd> teruskan · <kbd>F</kbd> skrin penuh</p>
@@ -672,7 +672,7 @@ function loop(){const left=end-Date.now();$("tm").textContent=fmt(left);$("tm").
     else beep(1000,35,"square",.035);}
   if(left<=0){document.body.classList.remove("lastmin");$("cd").classList.remove("on");finish(false);}}
 let lastSec=0,tIdx=0,tCnt=6;try{tCnt=+localStorage.getItem("utTc")||6}catch(e){}
-function showTurn(anim){$("turnN").textContent="Ahli "+(tIdx+1);$("turnC").textContent=tCnt+" ahli \u00b7 tekan untuk tukar";if(anim){const t=$("turn");t.classList.remove("bump");void t.offsetWidth;t.classList.add("bump");}}
+function showTurn(anim){$("turnN").textContent="Ahli "+(tIdx+1);$("turnC").textContent="Kumpulan "+tCnt+" orang \u00b7 tekan untuk ubah";if(anim){const t=$("turn");t.classList.remove("bump");void t.offsetWidth;t.classList.add("bump");}}
 function popBig(t){const c=$("cd");c.textContent=t;c.classList.remove("on");void c.offsetWidth;c.classList.add("on");}
 $("turn").onclick=()=>{tCnt=tCnt<=3?6:tCnt-1;if(tIdx>=tCnt)tIdx=0;try{localStorage.setItem("utTc",tCnt)}catch(e){}showTurn(true);};
 function mA(p){return p>=84?10:p>=70?8:p>=56?6:p>=42?4:p>=28?2:1;}
@@ -794,6 +794,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 03:00</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 03:10</div>
 </body>
 </html>
