@@ -160,8 +160,8 @@ input.txt{width:100%;border:2px solid var(--line);border-radius:12px;padding:11p
   <form class="pincard" id="pinForm" autocomplete="off">
     <div class="logo">&#x1F512;</div>
     <h2>Sistem Permarkahan</h2>
-    <p>Untuk fasilitator sahaja. Masukkan PIN.</p>
-    <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" aria-label="PIN fasilitator">
+    <p>Untuk urus setia sahaja. Masukkan PIN.</p>
+    <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" aria-label="PIN urus setia">
     <button type="submit" id="pinBtn">Masuk</button>
     <div class="pinerr" id="pinErr"></div>
   </form>
@@ -488,7 +488,7 @@ function renderForm(){
       {v:0,m:0,t:'Ditegur 2 kali atau lebih'}]);
     h+=stepper('tolakan','Tolakan','Tolak 1 markah setiap kali pemberi petunjuk tersebut perkataan itu (atau sebahagiannya)',0,30)+'</div>';
   }else if(selSt==3){
-    h+='<div class="hint">Markah A hingga D diisi automatik selepas fasilitator memilih tahap penglibatan dalam permainan Ular &amp; Tangga. Jika kosong, salin daripada panel "Markah kumpulan (untuk fasilitator)" dalam permainan.</div><div class="panel">';
+    h+='<div class="hint">Markah A hingga D diisi automatik selepas urus setia memilih tahap penglibatan dalam permainan Ular &amp; Tangga. Jika kosong, salin daripada panel "Markah kumpulan (untuk urus setia)" dalam permainan.</div><div class="panel">';
     h+=opts('a','A. Kedudukan akhir',null,[
       {v:10,m:10,t:'Sampai petak 84'},{v:8,m:8,t:'Petak 70 hingga 83'},{v:6,m:6,t:'Petak 56 hingga 69'},
       {v:4,m:4,t:'Petak 42 hingga 55'},{v:2,m:2,t:'Petak 28 hingga 41'},{v:1,m:1,t:'Bawah petak 28'}]);
@@ -510,7 +510,7 @@ function renderForm(){
         {v:'Semua',m:2,t:'Perkataan pada setiap cawan disebut'},{v:'Sebahagian',m:1,t:'Sebahagian sahaja disebut'},{v:'Tiada',m:0,t:'Tiada yang disebut'}])+'</div>';
     });
   }else if(selSt==5){
-    h+='<div class="hint">Tema dan melodi diisi secara automatik apabila fasilitator menekan \u{1F4E4} Hantar di halaman cabutan Superbug Idol. Jika kosong, pilih atau taip sendiri.</div>';
+    h+='<div class="hint">Tema dan melodi diisi secara automatik apabila urus setia menekan \u{1F4E4} Hantar di halaman cabutan Superbug Idol. Jika kosong, pilih atau taip sendiri.</div>';
     h+='<div class="panel">'+txt('tema','Tema','Contoh: Habiskan Dos Antibiotik','dlTema')+txt('melodi','Melodi','Contoh: Rasa Sayang','dlMel');
     h+='<datalist id="dlTema">'+['Habiskan Dos Antibiotik','Selsema Bukan Untuk Antibiotik','Jangan Kongsi Ubat','Pulangkan Ubat Lebihan','Basuh Tangan, Kuman Hilang','Vaksin Perisai Diri','Superbug Makin Kuat','One Health: Kita Semua Terlibat'].map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist>';
     h+='<datalist id="dlMel">'+['Rasa Sayang','Burung Kakak Tua','Bangau Oh Bangau','Chan Mali Chan','Lompat Si Katak Lompat','Gelang Si Paku Gelang'].map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist>';

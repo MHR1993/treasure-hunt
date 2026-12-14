@@ -285,7 +285,7 @@ window.gasPeek=function(st,g,cb){var p={st:String(st),g:String(g),peek:"1"};gasP
     <div class="card">
       <div class="row"><p class="lbl"><i>3</i>Rekod pusingan</p><button class="ghost" id="reset">Padam semua markah (telefon + sistem)</button></div>
       <div id="rec"></div>
-      <button class="peek" id="peek" type="button">Tekan &amp; tahan untuk lihat markah (fasilitator)</button>
+      <button class="peek" id="peek" type="button">Tekan &amp; tahan untuk lihat markah (urus setia)</button>
       <button class="ghost wipe" id="wipe" type="button" hidden>Padam markah kumpulan ini</button>
       <a class="send" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Hantar ke sistem permarkahan</a>
       <p class="autostat" id="autostat" hidden></p>
@@ -446,7 +446,7 @@ function renderSend(){
 let saveState={s:"",msg:""},peek=false;
 (function(){const b=document.getElementById("peek");if(!b)return;
   const on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}peek=true;b.classList.add("on");b.textContent="Markah dipaparkan (lepaskan untuk sembunyi)";render();};
-  const off=()=>{if(!peek)return;peek=false;b.classList.remove("on");b.textContent="Tekan & tahan untuk lihat markah (fasilitator)";render();};
+  const off=()=>{if(!peek)return;peek=false;b.classList.remove("on");b.textContent="Tekan & tahan untuk lihat markah (urus setia)";render();};
   b.addEventListener("pointerdown",on);["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,off));
   b.addEventListener("contextmenu",e=>e.preventDefault());window.addEventListener("blur",off);
 })();
@@ -479,7 +479,7 @@ function render(){
   const tOk=rounds.reduce((a,r)=>a+r.ok,0),tNo=rounds.reduce((a,r)=>a+r.no,0),n=Math.max(6,rounds.length+(rounds.length>=6?0:0));
   let tiles="";for(let i=0;i<n;i++){const r=rounds[i];tiles+=`<div class="rd${r?" on":i===rounds.length?" next":""}"><b${r&&!peek?' class="ck"':''}>${r?(peek?r.ok:"\u2713"):"\u2013"}</b><small>P${i+1}</small></div>`}
   const bnote=base?`<p class="empty">Sistem sudah ada <b>${peek?base+" betul":"markah"}</b> untuk Kumpulan ${grp} dari peranti lain. Pusingan baharu akan ditambah kepada markah itu.</p>`:"";
-  $("rec").innerHTML=`<div class="rounds">${tiles}</div>`+bnote+(rounds.length?(peek?`<div class="tally"><span class="big-n">${tOk+base}</span><span>jumlah betul<br>${tNo} langkau &middot; ${rounds.length}/6 pusingan</span></div>`:`<p class="empty">${rounds.length}/6 pusingan selesai. Markah boleh dilihat oleh fasilitator dalam sistem permarkahan.</p>`):`<p class="empty">Setiap ahli bermain satu pusingan (6 pusingan). Markah dikira sendiri dan tidak dipaparkan.</p>`);
+  $("rec").innerHTML=`<div class="rounds">${tiles}</div>`+bnote+(rounds.length?(peek?`<div class="tally"><span class="big-n">${tOk+base}</span><span>jumlah betul<br>${tNo} langkau &middot; ${rounds.length}/6 pusingan</span></div>`:`<p class="empty">${rounds.length}/6 pusingan selesai. Markah boleh dilihat oleh urus setia dalam sistem permarkahan.</p>`):`<p class="empty">Setiap ahli bermain satu pusingan (6 pusingan). Markah dikira sendiri dan tidak dipaparkan.</p>`);
   $("peek").hidden=true;
 }
 
@@ -515,7 +515,7 @@ $("wipe").addEventListener("click",()=>{
     gasSave(2,g,{betul:""},(r,err)=>{saveState=r?{s:"ok",msg:"✓ Markah Kumpulan "+g+" telah dipadam dalam sistem permarkahan."}:{s:"err",msg:"⚠️ Gagal memadam: "+err};showSave();});}
   else{saveState={s:"",msg:""};render();}
 });
-function askPin(){const v=prompt("Masukkan PIN fasilitator untuk memadam markah:");if(v===null)return false;if(String(v).trim()!=="2026"){alert("PIN salah. Markah tidak dipadam.");return false}return true}
+function askPin(){const v=prompt("Masukkan PIN urus setia untuk memadam markah:");if(v===null)return false;if(String(v).trim()!=="2026"){alert("PIN salah. Markah tidak dipadam.");return false}return true}
 let resetT=0;const RESET_LBL="Padam semua markah (telefon + sistem)";function confirmReset(){return askPin()}
 $("grps").addEventListener("click",e=>{const b=e.target.closest(".gch");if(!b)return;if(b.dataset.g===grp)return;switchGroup(b.dataset.g);saveState={s:"",msg:""};render();$("grps").classList.remove("need");if(rounds.length&&!sent)autoSave();syncGroup(grp);if(GAS){const g1=grp;gasLock(g1,"check").then(busy=>{if(busy&&grp===g1){saveState={s:"lock",msg:lockMsg(busy,g1)};render();}});}});
 $("send").addEventListener("click",()=>{if($("send").getAttribute("aria-disabled")==="true")return;sent=true;setTimeout(render,50);});

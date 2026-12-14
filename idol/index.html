@@ -386,7 +386,7 @@ window.gasHome=function(){};
 
 <div class="mini" id="mini" aria-live="polite"><span class="mp" id="miniP"></span><span class="mc" id="miniC">7:00</span><button id="miniGo" type="button">Lihat</button></div>
 <details class="panel" id="mkBox">
-<summary id="mkSum">&#128221; Markah fasilitator · Kumpulan <b id="mkG">A</b></summary>
+<summary id="mkSum">&#128221; Markah urus setia · Kumpulan <b id="mkG">A</b></summary>
 <div id="mkForm"></div>
 <div class="mktot"><span>Jumlah</span><b id="mkTot">–</b><small>/20</small></div>
 <div class="row" style="justify-content:center;margin-top:10px"><button class="go mksave" id="mkSave" type="button">Simpan markah ke sistem</button></div>
@@ -505,7 +505,7 @@ gasHome($("gasHome"));
 gasParams(p=>{const g=String(p.g||"").toUpperCase();if(/^[A-E]$/.test(g)&&!busy){grp=g;chips();show(rec[grp]);}});
 $("rec").addEventListener("click",e=>{const a=e.target.closest(".send");if(!a)return;const g=a.dataset.g;if(rec[g]){rec[g].sent=true;save();setTimeout(renderRec,50);}});
 $("wsave").onclick=()=>{const u=$("wurl").value.trim();if(u&&!okUrl(u)){$("wstat").textContent="Pautan tidak sah. Ia mesti bermula dengan https:\/\/script.google.com/ dan berakhir dengan /exec.";return;}wurl=u;try{localStorage.setItem(UKEY,u)}catch(e){}renderRec();};
-function askPin(){const v=prompt("Masukkan PIN fasilitator untuk memadam markah:");if(v===null)return false;if(String(v).trim()!=="2026"){alert("PIN salah. Markah tidak dipadam.");return false}return true}
+function askPin(){const v=prompt("Masukkan PIN urus setia untuk memadam markah:");if(v===null)return false;if(String(v).trim()!=="2026"){alert("PIN salah. Markah tidak dipadam.");return false}return true}
 let clrT=0;$("clr").onclick=()=>{if(askPin()){const gs=Object.keys(rec);rec={};save();chips();renderRec();show(null);$("clr").textContent="Padam rekod";
  if(GAS&&gs.length){let left=gs.length,bad=0;$("recSum").textContent="Memadam tema dan melodi dalam sistem permarkahan…";try{mk={};localStorage.removeItem("sidolMk1");mkRender();}catch(e){}gs.forEach(g=>gasSave(5,g,{tema:"",melodi:"",mesej:"",salah:"",kreativiti:"",ahli:"",katakunci:"",daya:"",lebih:false},(r)=>{if(!r)bad++;if(--left===0)$("recSum").textContent=bad?"Rekod dipadam, tetapi "+bad+" kumpulan gagal dipadam dalam sistem permarkahan. Cuba lagi.":"Rekod dipadam, termasuk tema dan melodi dalam sistem permarkahan.";}));}
 }};
@@ -535,7 +535,7 @@ function loop(){const left=Math.max(0,Math.ceil((tEnd-Date.now())/1000));$("cloc
  b.onclick=()=>{try{isFs()?exit.call(d):req.call(el)}catch(e){}keep();};
  d.addEventListener("fullscreenchange",label);d.addEventListener("webkitfullscreenchange",label);label();
 
-/* ===== Markah fasilitator (masuk terus ke sistem permarkahan) ===== */
+/* ===== Markah urus setia (masuk terus ke sistem permarkahan) ===== */
 const MKKEY="sidolMk1";let mk={};try{mk=JSON.parse(localStorage.getItem(MKKEY)||"{}")||{}}catch(e){mk={}}
 const MKQ=[
  {k:"mesej",t:"A. Mesej tema disampaikan",s:"Mesej utama tema yang dicabut (lihat baris “Mesej” di atas)",o:[[3,6,"Jelas dan betul"],[2,4,"Ada, tetapi kurang jelas atau sebahagian"],[1,2,"Sedikit sahaja berkaitan"],[0,0,"Tidak disampaikan"]]},
