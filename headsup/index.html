@@ -410,7 +410,8 @@ function finish(){lastPlay=Date.now();
   clearInterval(tick);tick=null;beep(330,700,.2);buzz(400);
   drag=null;busy=false;resetCard();
   const ok=log.filter(x=>x.ok).length,no=log.length-ok;
-  rounds.push({ok,no});sent=false;
+  if(rounds.length<MAXR)rounds.push({ok,no});sent=false;
+  const done6=rounds.length>=MAXR;$("again").hidden=done6;document.querySelector("#done .handover").innerHTML=done6?"Kumpulan "+grp+" sudah habis 6 pusingan. Terima kasih!<br>Serahkan telefon kepada fasilitator.":"Pusingan selesai. Terima kasih!<br>Serahkan telefon kepada ahli seterusnya atau fasilitator.";
   $("dok").textContent=ok;$("dno").textContent=no;
   const ul=$("wlist");ul.innerHTML="";
   log.forEach(x=>{const li=document.createElement("li");li.className=x.ok?"y":"x";li.textContent=x.w;ul.appendChild(li);});
@@ -477,13 +478,14 @@ function render(){
   const tOk=rounds.reduce((a,r)=>a+r.ok,0),tNo=rounds.reduce((a,r)=>a+r.no,0),n=Math.max(6,rounds.length+(rounds.length>=6?0:0));
   let tiles="";for(let i=0;i<n;i++){const r=rounds[i];tiles+=`<div class="rd${r?" on":i===rounds.length?" next":""}"><b${r&&!peek?' class="ck"':''}>${r?(peek?r.ok:"\u2713"):"\u2013"}</b><small>P${i+1}</small></div>`}
   const bnote=base?`<p class="empty">Sistem sudah ada <b>${peek?base+" betul":"markah"}</b> untuk Kumpulan ${grp} dari peranti lain. Pusingan baharu akan ditambah kepada markah itu.</p>`:"";
-  $("rec").innerHTML=`<div class="rounds">${tiles}</div>`+bnote+(rounds.length?(peek?`<div class="tally"><span class="big-n">${tOk+base}</span><span>jumlah betul<br>${tNo} langkau &middot; ${rounds.length}/6 pusingan</span></div>`:`<p class="empty">${rounds.length}/6 pusingan selesai. Markah tidak dipaparkan kepada peserta.</p>`):`<p class="empty">Setiap ahli bermain satu pusingan (6 pusingan). Markah dikira sendiri dan tidak dipaparkan.</p>`);
-  $("peek").hidden=!rounds.length&&!base;
+  $("rec").innerHTML=`<div class="rounds">${tiles}</div>`+bnote+(rounds.length?(peek?`<div class="tally"><span class="big-n">${tOk+base}</span><span>jumlah betul<br>${tNo} langkau &middot; ${rounds.length}/6 pusingan</span></div>`:`<p class="empty">${rounds.length}/6 pusingan selesai. Markah boleh dilihat oleh fasilitator dalam sistem permarkahan.</p>`):`<p class="empty">Setiap ahli bermain satu pusingan (6 pusingan). Markah dikira sendiri dan tidak dipaparkan.</p>`);
+  $("peek").hidden=true;
 }
 
 function needGroup(){if(!GAS||grp)return false;const c=$("grps");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");c.scrollIntoView({behavior:"smooth",block:"center"});saveState={s:"err",msg:"Pilih huruf kumpulan dahulu sebelum mula."};showSave();return true}
-$("go").addEventListener("click",async()=>{if(needGroup()||starting||tick||rounds.length>=MAXR)return;if(GAS){const g0=grp;$("go").disabled=true;const busy=await gasLock(g0);$("go").disabled=false;if(busy){saveState={s:"lock",msg:lockMsg(busy,g0)};render();return;}if(grp!==g0)return;lastPlay=Date.now();}syncGroup(grp);await prep();countdown();});
-$("again").addEventListener("click",async()=>{if(starting||tick)return;await prep();countdown();});
+async function startNext(){if(needGroup()||starting||tick||rounds.length>=MAXR)return;if(GAS){const g0=grp;$("go").disabled=true;const busy=await gasLock(g0);$("go").disabled=false;if(busy){saveState={s:"lock",msg:lockMsg(busy,g0)};render();return;}if(grp!==g0)return;lastPlay=Date.now();}syncGroup(grp);await prep();countdown();}
+$("go").addEventListener("click",startNext);
+$("again").addEventListener("click",async()=>{if(starting||tick)return;show("menu");render();if(rounds.length>=MAXR)return;await startNext();if(!tick&&!starting)show("menu");});
 $("back").addEventListener("click",()=>{show("menu");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}});
 let sx=0,sy=0;
 $("play").addEventListener("pointerdown",e=>{if(e.target.closest("#stop,#undo"))return;drag=true;swiped=false;sx=e.clientX;sy=e.clientY;});
@@ -560,6 +562,6 @@ render();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 23:10</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 23:50</div>
 </body>
 </html>
