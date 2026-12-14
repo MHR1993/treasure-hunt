@@ -412,7 +412,7 @@ function finish(){lastPlay=Date.now();
   drag=null;busy=false;resetCard();
   const ok=log.filter(x=>x.ok).length,no=log.length-ok;
   if(rounds.length<MAXR)rounds.push({ok,no});sent=false;
-  const done6=rounds.length>=MAXR;$("again").hidden=done6;$("done").classList.toggle("fin",done6);document.querySelector("#done .handover").innerHTML=done6?"\u{1F389} Permainan tamat!<br>Sila dapatkan hint dan mesej rahsia daripada urusetia.":"Pusingan "+rounds.length+"/6 selesai!<br>Ahli seterusnya, tekan Pusingan seterusnya.";$("donettl").textContent=done6?"Tahniah!":"Masa tamat!";
+  const done6=rounds.length>=MAXR;$("again").hidden=done6;$("done").classList.toggle("fin",done6);document.querySelector("#done .handover").innerHTML=done6?"\u{1F389} Permainan tamat!<br>Sila dapatkan petunjuk dan mesej rahsia daripada urusetia.":"Pusingan "+rounds.length+"/6 selesai!<br>Ahli seterusnya, tekan Pusingan seterusnya.";$("donettl").textContent=done6?"Tahniah!":"Masa tamat!";
   $("dok").textContent=ok;$("dno").textContent=no;
   const ul=$("wlist");ul.innerHTML="";
   log.forEach(x=>{const li=document.createElement("li");li.className=x.ok?"y":"x";li.textContent=x.w;ul.appendChild(li);});
@@ -564,6 +564,6 @@ render();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 00:20</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 00:50</div>
 </body>
 </html>
