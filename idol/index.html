@@ -390,6 +390,7 @@ window.gasHome=function(){};
 <div class="mktot"><span>Jumlah</span><b id="mkTot">–</b><small>/20</small></div>
 <div class="row" style="justify-content:center;margin-top:10px"><button class="go mksave" id="mkSave" type="button">Simpan markah ke sistem</button></div>
 <p class="hint" id="mkStat" style="text-align:center;margin:8px 0 0"></p>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="ghost" id="mkDel" type="button">Padam markah kumpulan ini</button></div>
 </details>
 <details class="panel" id="recBox">
 <summary id="recSum">Rekod cabutan &amp; hantar ke sistem permarkahan</summary>
@@ -574,6 +575,10 @@ function mkLoad(g){if(!GAS||typeof gasPeek!=="function")return;gasPeek(5,g,v=>{i
  mkKeep();if(grp===g)mkRender();});}
 $("mkBox").addEventListener("toggle",()=>{if($("mkBox").open)mkLoad(grp);});
 $("grp").addEventListener("click",()=>setTimeout(()=>{mkRender();if($("mkBox").open)mkLoad(grp);},0));
+$("mkDel").onclick=()=>{const g=grp;if(!askPin())return;
+ mk[g]={salah:0,lebih:false,ss:"busy"};mkKeep();mkRender();$("mkStat").textContent="Memadam markah Kumpulan "+g+"\u2026";
+ if(!GAS){mk[g].ss="";mkKeep();mkRender();return;}
+ gasSave(5,g,{mesej:"",salah:"",kreativiti:"",ahli:"",katakunci:"",daya:"",lebih:false},(r)=>{mk[g].ss="";mkKeep();if(grp===g){mkRender();$("mkStat").textContent=r?"\u2713 Markah Kumpulan "+g+" telah dipadam (tema dan melodi kekal).":"\u26a0\ufe0f Gagal memadam. Cuba lagi.";}});};
 mkRender();
 })();
 
@@ -593,6 +598,6 @@ chips();renderRec();show(rec[grp]);
 })();
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 02:20</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 02:30</div>
 </body>
 </html>
