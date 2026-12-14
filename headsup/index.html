@@ -187,6 +187,7 @@ h1 span{letter-spacing:3px;background:none;-webkit-background-clip:initial;backg
 #done{background:radial-gradient(circle at 50% 0%,#0d4fb0 0%,#021433 60%)}
 #cnum{text-shadow:0 0 30px var(--cyan)}
 @media (max-width:520px){.sub .capsule{display:none}}
+#go.full,#go:disabled{opacity:.55;filter:grayscale(.4);cursor:not-allowed}
 </style>
 <script>
 /* Versi dihoskan di luar Google (GitHub Pages). Markah dihantar terus ke Apps Script tanpa log masuk Google,
@@ -461,8 +462,9 @@ function showSave(){
     if(saveState.s==="err"){const b=document.createElement("button");b.textContent="Cuba lagi";b.onclick=autoSave;el.appendChild(b);}
   });
 }
+const MAXR=6;
 function render(){
-  $("rnum").textContent=rounds.length+1;$("rgrp").textContent=grp?"Kumpulan "+grp+" \u00b7 "+dur+" saat":"Pilih kumpulan dahulu";keep();renderSend();
+  const full=rounds.length>=MAXR;$("go").disabled=full;$("go").classList.toggle("full",full);$("go").firstChild.textContent=full?"6 pusingan selesai ":"Mula pusingan ";$("rnum").textContent=full?"\u2713":rounds.length+1;$("rgrp").textContent=full?"Kumpulan "+grp+" sudah habis bermain. Pilih kumpulan lain.":grp?"Kumpulan "+grp+" \u00b7 "+dur+" saat":"Pilih kumpulan dahulu";keep();renderSend();
   if(GAS){$("send").hidden=true;$("syncBox").hidden=true;showSave();}
   $("wipe").hidden=!rounds.length&&!base&&!(GAS&&grp&&sent);
   const tOk=rounds.reduce((a,r)=>a+r.ok,0),tNo=rounds.reduce((a,r)=>a+r.no,0),n=Math.max(6,rounds.length+(rounds.length>=6?0:0));
@@ -473,7 +475,7 @@ function render(){
 }
 
 function needGroup(){if(!GAS||grp)return false;const c=$("grps");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");c.scrollIntoView({behavior:"smooth",block:"center"});saveState={s:"err",msg:"Pilih huruf kumpulan dahulu sebelum mula."};showSave();return true}
-$("go").addEventListener("click",async()=>{if(needGroup()||starting||tick)return;syncGroup(grp);await prep();countdown();});
+$("go").addEventListener("click",async()=>{if(needGroup()||starting||tick||rounds.length>=MAXR)return;syncGroup(grp);await prep();countdown();});
 $("again").addEventListener("click",async()=>{if(starting||tick)return;await prep();countdown();});
 $("back").addEventListener("click",()=>{show("menu");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}});
 let sx=0,sy=0;
@@ -542,6 +544,6 @@ render();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 16:45</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 17:55</div>
 </body>
 </html>
