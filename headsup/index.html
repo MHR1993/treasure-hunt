@@ -310,8 +310,8 @@ window.gasPeek=function(st,g,cb){var p={st:String(st),g:String(g),peek:"1"};gasP
 </section>
 
 <section id="done" class="scr">
-  <h2>Masa tamat!</h2>
-  <p class="handover">Pusingan selesai. Terima kasih!<br>Serahkan telefon kepada ahli seterusnya atau fasilitator.</p>
+  <h2 id="donettl">Masa tamat!</h2>
+  <p class="handover">Pusingan selesai!</p>
   <div class="tot" hidden><div class="g"><b id="dok">0</b>Betul</div><div class="r"><b id="dno">0</b>Langkau</div></div>
   <p class="autostat" id="dsave" hidden></p>
   <ul id="wlist" hidden></ul>
@@ -411,7 +411,7 @@ function finish(){lastPlay=Date.now();
   drag=null;busy=false;resetCard();
   const ok=log.filter(x=>x.ok).length,no=log.length-ok;
   if(rounds.length<MAXR)rounds.push({ok,no});sent=false;
-  const done6=rounds.length>=MAXR;$("again").hidden=done6;document.querySelector("#done .handover").innerHTML=done6?"Kumpulan "+grp+" sudah habis 6 pusingan. Terima kasih!<br>Serahkan telefon kepada fasilitator.":"Pusingan selesai. Terima kasih!<br>Serahkan telefon kepada ahli seterusnya atau fasilitator.";
+  const done6=rounds.length>=MAXR;$("again").hidden=done6;document.querySelector("#done .handover").innerHTML=done6?"\u{1F389} Permainan tamat!<br>Sila dapatkan hint dan mesej rahsia daripada urusetia.":"Pusingan "+rounds.length+"/6 selesai!<br>Ahli seterusnya, tekan Pusingan seterusnya.";$("donettl").textContent=done6?"Tahniah!":"Masa tamat!";
   $("dok").textContent=ok;$("dno").textContent=no;
   const ul=$("wlist");ul.innerHTML="";
   log.forEach(x=>{const li=document.createElement("li");li.className=x.ok?"y":"x";li.textContent=x.w;ul.appendChild(li);});
@@ -562,6 +562,6 @@ render();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 23:50</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 00:10</div>
 </body>
 </html>
