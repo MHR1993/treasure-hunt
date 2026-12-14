@@ -278,7 +278,7 @@ window.gasPeek=function(st,g,cb){var p={st:String(st),g:String(g),peek:"1"};gasP
   <div class="stack">
     <button class="big" id="go">Mula pusingan <span id="rnum">1</span><small id="rgrp">Pilih kumpulan dahulu</small></button>
     <div class="card">
-      <div class="row"><p class="lbl"><i>3</i>Rekod pusingan</p><button class="ghost" id="reset">Kosongkan semua rekod</button></div>
+      <div class="row"><p class="lbl"><i>3</i>Rekod pusingan</p><button class="ghost" id="reset">Padam semua markah (telefon + sistem)</button></div>
       <div id="rec"></div>
       <button class="peek" id="peek" type="button">Tekan &amp; tahan untuk lihat markah (fasilitator)</button>
       <button class="ghost wipe" id="wipe" type="button" hidden>Padam markah kumpulan ini</button>
@@ -486,7 +486,16 @@ $("play").addEventListener("pointercancel",()=>{drag=null;});
 $("undo").addEventListener("click",e=>{e.stopPropagation();undo();});
 $("zok").addEventListener("click",()=>{if(swiped){swiped=false;return;}mark(true);});
 $("zskip").addEventListener("click",()=>{if(swiped){swiped=false;return;}mark(false);});
-$("reset").addEventListener("click",()=>{if(Object.values(byG).some(x=>x.rounds&&x.rounds.length)&&!confirmReset())return;byG={};rounds=[];used.clear();grp="";sent=false;base=0;saveState={s:"",msg:""};render();});
+$("reset").addEventListener("click",()=>{
+  if(grp)byG[grp]={rounds,sent,base};
+  const gs=Object.keys(byG).filter(g=>{const x=byG[g];return x&&((x.rounds&&x.rounds.length)||x.sent||x.base);});
+  if(gs.length&&!confirmReset())return;
+  byG={};rounds=[];used.clear();grp="";sent=false;base=0;
+  /* padam juga markah dalam sistem supaya telefon dan sistem sentiasa sama */
+  if(GAS&&gs.length){let left=gs.length,bad=[];saveState={s:"busy",msg:"Memadam markah Kumpulan "+gs.join(", ")+" dalam sistem permarkahan…"};render();
+    gs.forEach(g=>gasSave(2,g,{betul:""},(r,err)=>{if(!r)bad.push(g);if(--left===0){saveState=bad.length?{s:"err",msg:"⚠️ Gagal memadam markah Kumpulan "+bad.join(", ")+". Padam dalam sistem permarkahan."}:{s:"ok",msg:"✓ Semua rekod dan markah Kumpulan "+gs.join(", ")+" telah dipadam (telefon dan sistem permarkahan)."};showSave();}}));}
+  else{saveState={s:"",msg:""};render();}
+});
 let wipeT=0;
 $("wipe").addEventListener("click",()=>{
   const w=$("wipe");
@@ -496,7 +505,7 @@ $("wipe").addEventListener("click",()=>{
     gasSave(2,g,{betul:""},(r,err)=>{saveState=r?{s:"ok",msg:"✓ Markah Kumpulan "+g+" telah dipadam dalam sistem permarkahan."}:{s:"err",msg:"⚠️ Gagal memadam: "+err};showSave();});}
   else{saveState={s:"",msg:""};render();}
 });
-let resetT=0;function confirmReset(){if(Date.now()-resetT<3000){resetT=0;$("reset").textContent="Kosongkan semua rekod";return true}resetT=Date.now();$("reset").textContent="Tekan sekali lagi";setTimeout(()=>{$("reset").textContent="Kosongkan semua rekod"},3000);return false}
+let resetT=0;const RESET_LBL="Padam semua markah (telefon + sistem)";function confirmReset(){if(Date.now()-resetT<3000){resetT=0;$("reset").textContent=RESET_LBL;return true}resetT=Date.now();$("reset").textContent="Tekan sekali lagi: padam markah SEMUA kumpulan dalam sistem";setTimeout(()=>{$("reset").textContent=RESET_LBL},3000);return false}
 $("grps").addEventListener("click",e=>{const b=e.target.closest(".gch");if(!b)return;if(b.dataset.g===grp)return;switchGroup(b.dataset.g);saveState={s:"",msg:""};render();$("grps").classList.remove("need");if(rounds.length&&!sent)autoSave();syncGroup(grp);});
 $("send").addEventListener("click",()=>{if($("send").getAttribute("aria-disabled")==="true")return;sent=true;setTimeout(render,50);});
 $("wsave").addEventListener("click",()=>{const u=$("wurl").value.trim();if(u&&!okUrl(u)){$("wstat").textContent="Pautan tidak sah. Ia mesti bermula dengan https:\/\/script.google.com/ dan berakhir dengan /exec.";return;}wurl=u;try{localStorage.setItem("husUrl",u)}catch(e){}render();});
@@ -544,6 +553,6 @@ render();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 17:55</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 22:20</div>
 </body>
 </html>
