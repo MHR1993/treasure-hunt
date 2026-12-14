@@ -229,6 +229,20 @@ h2.big-amalan{font-size:clamp(24px,3vw,40px)!important;line-height:1.2}
 .ban .ring{z-index:2}
 .big-amalan{display:inline-block;padding:10px 22px;border-radius:22px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.25)}
 .caps{display:flex;justify-content:center;gap:10px;margin:6px 0 2px}.caps i{width:34px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--a) 50%,#fff 50%);box-shadow:0 2px 0 rgba(0,0,0,.25);transform:rotate(-20deg)}.caps i:nth-child(2){transform:rotate(15deg)}
+#boost{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:10px;pointer-events:none;z-index:55;opacity:0;background:radial-gradient(circle,#0000 25%,#0bbf6a88 100%)}
+#boost .rays{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(#fff3 0 8deg,#0000 8deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 0,#0000 60%);mask:radial-gradient(circle,#000 0,#0000 60%)}
+#boost.on .rays{animation:spin 1.6s linear}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(90deg)}}
+#boost svg{width:clamp(110px,18vw,220px);height:clamp(110px,18vw,220px);filter:drop-shadow(0 0 24px #7dffb4);position:relative}
+#boost b{position:relative;font:900 clamp(30px,5.5vw,70px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 0 18px #2fd27a,0 4px 0 #0008;letter-spacing:.04em}
+#boost.on{animation:bst 1.6s ease-out}
+@keyframes bst{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.08)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.spark{position:absolute;width:14px;height:14px;pointer-events:none;z-index:5;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 25%,#ffe066 35%,#2fd27a00 70%);border-radius:50%;animation:spk .9s ease-out forwards}
+@keyframes spk{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
+.pawn.climbing{box-shadow:0 0 0 6px #2fd27a88,0 0 30px 10px #7dffb4;transform:translate(-50%,-60%) scale(1.25)}
+.box.good{box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px #2fd27a,0 0 50px #2fd27a99;animation:pop .3s cubic-bezier(.2,1.4,.4,1),gglow 1.2s ease-in-out infinite alternate .3s}
+@keyframes gglow{to{box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px #7dffb4,0 0 80px #2fd27acc}}
+.box.bad{box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px #ff2e88,0 0 50px #ff2e8899}
 </style>
 <style>[hidden]{display:none!important}
 .gashome{position:fixed;left:10px;bottom:10px;z-index:200;background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:12px;opacity:.5}
@@ -325,7 +339,7 @@ window.gasHome=function(){};
 </div></div>
 
 <div class="modal" id="ev"><div class="box" id="evbox"></div></div>
-<div id="cd"></div><div id="atk"><svg><use href="#bug"/></svg><b>SUPERBUG MENYERANG!</b></div>
+<div id="cd"></div><div id="boost"><div class="rays"></div><svg viewBox="0 0 100 100"><rect x="22" y="6" width="12" height="88" rx="5" fill="#ffd8a3" stroke="#6b3d16" stroke-width="4"/><rect x="66" y="6" width="12" height="88" rx="5" fill="#ffd8a3" stroke="#6b3d16" stroke-width="4"/><g fill="#d99450" stroke="#6b3d16" stroke-width="3"><rect x="30" y="18" width="40" height="8" rx="3"/><rect x="30" y="40" width="40" height="8" rx="3"/><rect x="30" y="62" width="40" height="8" rx="3"/><rect x="30" y="82" width="40" height="7" rx="3"/></g></svg><b>NAIK TANGGA!</b></div><div id="atk"><svg><use href="#bug"/></svg><b>SUPERBUG MENYERANG!</b></div>
 <div id="intro"><b id="introN">3</b></div>
 <div id="flash"></div>
 <canvas id="fx"></canvas>
@@ -335,9 +349,9 @@ window.gasHome=function(){};
 const $=id=>document.getElementById(id);
 const N=84,COLS=12,ROWS=7;
 const GROUPS=[["A","#e5484d","Merah"],["B","#3b82f6","Biru"],["C","#22a35a","Hijau"],["D","#e0a100","Kuning"],["E","#8b5cf6","Ungu"]];
-const LADDERS={2:[22,"Basuh tangan sebelum makan dan selepas ke tandas."],18:[31,"Habiskan dos antibiotik mengikut preskripsi doktor."],27:[46,"Pulangkan ubat lebihan ke farmasi."],39:[57,"Dapatkan vaksin untuk mencegah jangkitan."],43:[54,"Pakai pelitup muka ketika batuk atau selsema."],62:[82,"Tanya ahli farmasi jika tidak pasti cara makan ubat."]};
-const SNAKES={19:[5,"Buang ubat merata-rata."],32:[16,"Batuk tanpa menutup mulut."],35:[13,"Kongsi antibiotik dengan jiran."],45:[29,"Minta antibiotik untuk selsema."],47:[25,"Simpan antibiotik lebihan untuk lain kali."],56:[41,"Beli antibiotik tanpa preskripsi."],60:[38,"Makan antibiotik milik orang lain."],70:[52,"Gandakan dos antibiotik supaya cepat sembuh."],74:[50,"Berhenti makan antibiotik apabila berasa sihat."],78:[67,"Tidak basuh tangan selepas ke tandas."],79:[65,"Makan antibiotik untuk demam selsema dan batuk biasa."],81:[64,"Tidak habiskan ubat kerana lupa makan."]};
-const QSQ=[3,7,8,11,12,15,23,28,31,36,40,48,51,52,55,59,63,66,67,71,75,82],MSQ=[4,24,44,58],QTIME=20;
+const LADDERS={8:[55,"Habiskan dos antibiotik mengikut preskripsi doktor."],28:[45,"Basuh tangan sebelum makan dan selepas ke tandas."],40:[57,"Pulangkan ubat lebihan ke farmasi."],51:[71,"Dapatkan vaksin untuk mencegah jangkitan."],52:[68,"Pakai pelitup muka ketika batuk atau selsema."],63:[81,"Tanya ahli farmasi jika tidak pasti cara makan ubat."]};
+const SNAKES={20:[6,"Buang ubat merata-rata."],22:[4,"Batuk tanpa menutup mulut."],23:[2,"Kongsi antibiotik dengan jiran."],33:[16,"Minta antibiotik untuk selsema."],46:[26,"Simpan antibiotik lebihan untuk lain kali."],48:[25,"Makan antibiotik milik orang lain."],54:[30,"Gandakan dos antibiotik supaya cepat sembuh."],59:[15,"Berhenti makan antibiotik apabila berasa sihat."],61:[13,"Beli antibiotik tanpa preskripsi."],72:[49,"Tidak basuh tangan selepas ke tandas."],78:[67,"Makan antibiotik untuk demam selsema dan batuk biasa."],80:[66,"Tidak habiskan ubat kerana lupa makan."]};
+const QSQ=[2,3,9,15,16,19,27,39,43,47,58,62,66,69,75,79,83],MSQ=[10,34,53,70],QTIME=20;
 const CHAL=[["Seorang ahli tunjukkan 6 langkah membasuh tangan dalam 20 saat!", "1. Tapak tangan dengan tapak tangan · 2. Belakang tangan · 3. Celah jari · 4. Belakang jari · 5. Ibu jari · 6. Hujung jari dan kuku. Berjaya jika ahli itu melakukan keenam-enam langkah mengikut urutan."], ["Jerit \"Tolak Superbug!\" beramai-ramai 3 kali!", "Berjaya jika semua ahli menjerit serentak dengan jelas sebanyak 3 kali."], ["Seorang ahli terangkan dalam 10 saat mengapa antibiotik tidak boleh dikongsi!", "Terima mana-mana satu: jenis dan dos antibiotik berbeza mengikut penyakit dan individu · penyakit orang lain mungkin bukan jangkitan bakteria · boleh menyebabkan alahan atau kesan sampingan · dos tidak lengkap menyebabkan bakteria menjadi rintang (superbug) · hanya doktor boleh memberi preskripsi."], ["Semua ahli buat aksi superbug paling garang selama 5 saat!", "Berjaya jika semua ahli membuat aksi dan kekal kaku selama 5 saat."], ["Sebut 3 cara mencegah jangkitan dalam 10 saat!", "Basuh tangan · guna hand sanitizer · dapatkan vaksin · pakai pelitup muka · tutup mulut ketika batuk atau bersin · masak makanan dengan sempurna · minum air masak · bersihkan permukaan · jangan kongsi barang peribadi · berehat di rumah apabila sakit."], ["Sebut 3 penyakit yang disebabkan virus dalam 10 saat!", "Selsema · influenza · COVID-19 · denggi · cacar air · campak · beguk · hepatitis B · HIV · penyakit tangan, kaki dan mulut (HFMD) · chikungunya · Zika · rabies · polio · rubella · kayap. (Bukan virus: batuk kering, tifoid, kolera.)"], ["Lakonkan: pesakit selsema meminta antibiotik, doktor menerangkan mengapa antibiotik tidak perlu!", "Berjaya jika 'doktor' menyebut sekurang-kurangnya satu: selsema disebabkan oleh virus · antibiotik tidak berkesan untuk virus · berehat dan minum banyak air · ubat untuk melegakan simptom · datang semula jika tidak sembuh · salah guna antibiotik menyebabkan superbug."], ["Sebut satu waktu wajib membersihkan tangan semasa merawat pesakit dalam 10 saat!", "Terima mana-mana satu: 1. Sebelum menyentuh pesakit · 2. Sebelum prosedur bersih atau aseptik · 3. Selepas berisiko terdedah kepada cecair badan · 4. Selepas menyentuh pesakit · 5. Selepas menyentuh persekitaran pesakit."]];
 const CARDS=[
  {t:"Kad Bertuah",d:"Anda mengamalkan kebersihan tangan dengan baik. Maju 3 petak!",k:"fwd",n:3,c:"#2fd27a"},
@@ -487,7 +501,7 @@ function draw(){
     <g stroke="#ffd8a3" stroke-width="${cw*.018}" opacity=".8"><line x1="${ax+nx*1.08}" y1="${ay+ny*1.08}" x2="${bx+nx*1.08}" y2="${by+ny*1.08}"/><line x1="${ax-nx*.92}" y1="${ay-ny*.92}" x2="${bx-nx*.92}" y2="${by-ny*.92}"/></g></g>`;
   }
   defs+=`<filter id="sblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(cw*.04).toFixed(1)}"/></filter><filter id="sblur2"><feGaussianBlur stdDeviation="${(cw*.012).toFixed(1)}"/></filter>`;
-  let gi=0;const PAL=[["#ff3d8b","#b5179e","#ffd1e6","#5a0b46"],["#9be15d","#1f9e6e","#eaffd0","#0b4a32"],["#ff9f43","#e8432c","#ffe3c4","#6b1a08"],["#b07cff","#5b2bd6","#ecdfff","#2a0f6b"]];
+  let gi=0;const PAL=[["#4caf2a","#1d4d12","#b8f27a","#0b1f06"],["#c0182b","#4a0610","#ff8a8a","#1f0206"],["#6d28b8","#250b45","#c9a2ff","#10041f"],["#0f8f88","#053532","#7ff5e8","#021514"]];
   for(const [h,[t]] of Object.entries(SNAKES)){
     const [x1,y1]=center(+h,W,H),[x2,y2]=center(t,W,H);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
     const [c1,c2,cl,co]=PAL[gi%PAL.length];const id="sg"+(gi++);const amp=Math.min(cw*.32,L*.14),wav=Math.max(1,Math.round(L/(cw*1.6)))*.5+.5;
@@ -497,7 +511,7 @@ function draw(){
       const tp=[x2+ux*cw*.06*tipk+ox*cw*.02,y2+uy*cw*.06*tipk+oy*cw*.02];return "M"+lf.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+" L"+tp[0].toFixed(1)+","+tp[1].toFixed(1)+" L"+rt.reverse().map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+"Z";};
     const body=poly(1,0,0,1);
     const cen="M"+pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L");
-    let spots="";for(let k=5;k<N2-3;k+=4){const q=pts[k],w=wid(q[2]);spots+=`<ellipse cx="${(q[0]+w*.1).toFixed(1)}" cy="${(q[1]+w*.1).toFixed(1)}" rx="${(w*.5).toFixed(1)}" ry="${(w*.34).toFixed(1)}" fill="${co}" opacity=".28"/>`;}
+    let spots="";for(let k=5;k<N2-3;k+=4){const q=pts[k],w=wid(q[2]);spots+=`<ellipse cx="${(q[0]+w*.1).toFixed(1)}" cy="${(q[1]+w*.1).toFixed(1)}" rx="${(w*.5).toFixed(1)}" ry="${(w*.34).toFixed(1)}" fill="${co}" opacity=".35"/>`;const A=pts[k-1],B=pts[k+1];let tx=B[0]-A[0],ty=B[1]-A[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const sx=-ty,sy=tx,bx0=q[0]+sx*w*.9,by0=q[1]+sy*w*.9;spots+=`<path d="M${(bx0-tx*w*.35).toFixed(1)},${(by0-ty*w*.35).toFixed(1)} L${(bx0+sx*w*.55).toFixed(1)},${(by0+sy*w*.55).toFixed(1)} L${(bx0+tx*w*.35).toFixed(1)},${(by0+ty*w*.35).toFixed(1)}Z" fill="${co}"/>`;}
     const hr=cw*.2,ang=Math.atan2(dy,dx),fx=ux,fy=uy,ex=nx*hr*.42,ey=ny*hr*.42,deg=ang*180/Math.PI;
     const hx=x1-fx*hr*.15,hy=y1-fy*hr*.15,tgx=hx-fx*hr*1.05,tgy=hy-fy*hr*1.05;
     defs+=`<radialGradient id="${id}h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${cl}"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`;
@@ -508,12 +522,13 @@ function draw(){
     <path d="${poly(.1,-.45,-.45,0)}" fill="#fff" opacity=".7"/>
     <path data-h="${h}" d="${cen}" fill="none" stroke="none"/>
     <path class="tongue" d="M${hx-fx*hr*.8},${hy-fy*hr*.8} L${tgx},${tgy} m0,0 l${(-fx*hr*.3+nx*hr*.22).toFixed(1)},${(-fy*hr*.3+ny*hr*.22).toFixed(1)} M${tgx},${tgy} l${(-fx*hr*.3-nx*hr*.22).toFixed(1)},${(-fy*hr*.3-ny*hr*.22).toFixed(1)}" stroke="#e5132f" stroke-width="${(cw*.022).toFixed(1)}" stroke-linecap="round" fill="none"/>
-    <g transform="rotate(${deg.toFixed(1)} ${hx} ${hy})"><path d="M${hx+hr*.9},${hy} C${hx+hr*.6},${hy-hr*1.05} ${hx-hr*1.1},${hy-hr*1.0} ${hx-hr*1.05},${hy} C${hx-hr*1.1},${hy+hr*1.0} ${hx+hr*.6},${hy+hr*1.05} ${hx+hr*.9},${hy}Z" fill="url(#${id}h)" stroke="${co}" stroke-width="${(cw*.024).toFixed(1)}"/>
-    <ellipse cx="${hx-hr*.1}" cy="${hy-hr*.45}" rx="${hr*.45}" ry="${hr*.18}" fill="#fff" opacity=".45"/></g>
-    <circle cx="${hx+ex}" cy="${hy+ey}" r="${hr*.3}" fill="#fff" stroke="${co}" stroke-width="${(cw*.01).toFixed(1)}"/><circle cx="${hx-ex}" cy="${hy-ey}" r="${hr*.3}" fill="#fff" stroke="${co}" stroke-width="${(cw*.01).toFixed(1)}"/>
-    <circle cx="${hx+ex-fx*hr*.1}" cy="${hy+ey-fy*hr*.1}" r="${hr*.17}" fill="#111"/><circle cx="${hx-ex-fx*hr*.1}" cy="${hy-ey-fy*hr*.1}" r="${hr*.17}" fill="#111"/>
-    <circle cx="${hx+ex-fx*hr*.16+nx*hr*.05}" cy="${hy+ey-fy*hr*.16+ny*hr*.05}" r="${hr*.06}" fill="#fff"/><circle cx="${hx-ex-fx*hr*.16+nx*hr*.05}" cy="${hy-ey-fy*hr*.16+ny*hr*.05}" r="${hr*.06}" fill="#fff"/>
-    <path d="M${hx+ex*1.5+fx*hr*.12},${hy+ey*1.5+fy*hr*.12} L${hx+ex*.6-fx*hr*.38},${hy+ey*.6-fy*hr*.38} M${hx-ex*1.5+fx*hr*.12},${hy-ey*1.5+fy*hr*.12} L${hx-ex*.6-fx*hr*.38},${hy-ey*.6-fy*hr*.38}" stroke="${co}" stroke-width="${(cw*.022).toFixed(1)}" stroke-linecap="round"/></g>`;
+    <g transform="rotate(${deg.toFixed(1)} ${hx} ${hy})"><path d="M${hx+hr*.8},${hy-hr*.55} Q${hx+hr*.5},${hy-hr*1.15} ${hx-hr*.2},${hy-hr*.95} Q${hx-hr*1.25},${hy-hr*.5} ${hx-hr*1.32},${hy} Q${hx-hr*1.25},${hy+hr*.5} ${hx-hr*.2},${hy+hr*.95} Q${hx+hr*.5},${hy+hr*1.15} ${hx+hr*.8},${hy+hr*.55}Z" fill="url(#${id}h)" stroke="${co}" stroke-width="${(cw*.024).toFixed(1)}"/>
+    <path d="M${hx-hr*1.12},${hy-hr*.12} L${hx-hr*1.5},${hy-hr*.24} L${hx-hr*1.12},${hy-hr*.36}Z M${hx-hr*1.12},${hy+hr*.12} L${hx-hr*1.5},${hy+hr*.24} L${hx-hr*1.12},${hy+hr*.36}Z" fill="#fff" stroke="${co}" stroke-width="${(cw*.008).toFixed(1)}"/>
+    <circle cx="${hx-hr*1.05}" cy="${hy-hr*.1}" r="${hr*.05}" fill="${co}"/><circle cx="${hx-hr*1.05}" cy="${hy+hr*.1}" r="${hr*.05}" fill="${co}"/>
+    <ellipse cx="${hx-hr*.45}" cy="${hy-hr*.45}" rx="${hr*.3}" ry="${hr*.21}" fill="#ffd400" stroke="${co}" stroke-width="${(cw*.012).toFixed(1)}"/><ellipse cx="${hx-hr*.45}" cy="${hy+hr*.45}" rx="${hr*.3}" ry="${hr*.21}" fill="#ffd400" stroke="${co}" stroke-width="${(cw*.012).toFixed(1)}"/>
+    <ellipse cx="${hx-hr*.45}" cy="${hy-hr*.45}" rx="${hr*.2}" ry="${hr*.05}" fill="#111"/><ellipse cx="${hx-hr*.45}" cy="${hy+hr*.45}" rx="${hr*.2}" ry="${hr*.05}" fill="#111"/>
+    <path d="M${hx-hr*.85},${hy-hr*.22} L${hx-hr*.1},${hy-hr*.8} M${hx-hr*.85},${hy+hr*.22} L${hx-hr*.1},${hy+hr*.8}" stroke="${co}" stroke-width="${(cw*.03).toFixed(1)}" stroke-linecap="round"/>
+    <ellipse cx="${hx+hr*.15}" cy="${hy}" rx="${hr*.4}" ry="${hr*.14}" fill="#fff" opacity=".25"/></g></g>`;
   }
   s.innerHTML=defs+out;placePawn(false);
 }
@@ -523,7 +538,9 @@ function pawnXY(){const p=$("pawn");return[parseFloat(p.style.left)||0,parseFloa
 function slide(fn,ms){return new Promise(res=>{const p=$("pawn");p.classList.add("free");const t0=performance.now();
   const f=now=>{let t=Math.min(1,(now-t0)/ms);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;const [x,y]=fn(e);setPawnXY(x,y);if(t<1)requestAnimationFrame(f);else{p.classList.remove("free");res();}};requestAnimationFrame(f);});}
 async function climb(from,to){const s=$("ov"),W=s.clientWidth,H=s.clientHeight,[x1,y1]=center(from,W,H),[x2,y2]=center(to,W,H);
-  arp([523,659,784,1047],90);await slide(t=>[x1+(x2-x1)*t,y1+(y2-y1)*t],1000);pos=to;placePawn(false);stats();}
+  const p=$("pawn");p.classList.add("climbing");let lastS=-1,lastR=-1;const steps=Math.max(4,Math.round(Math.hypot(x2-x1,y2-y1)/(W/COLS*.5)));
+  await slide(t=>{const x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;const k=Math.floor(t*30);if(k!==lastS){lastS=k;sparkAt(x,y);}const r=Math.floor(t*steps);if(r!==lastR){lastR=r;beep(440+r*(660/steps),60,"triangle",.07);}return[x,y];},Math.min(2400,900+steps*90));
+  p.classList.remove("climbing");pos=to;placePawn(false);stats();const [bx,by]=boardPt();confetti(120,bx,by);}
 async function slither(h,to){const path=$("ov").querySelector(`path[data-h="${h}"]`);if(!path){pos=to;placePawn(false);return;}
   const L=path.getTotalLength();slide2();await slide(t=>{const pt=path.getPointAtLength(L*t);return[pt.x,pt.y];},1500);pos=to;placePawn(false);stats();}
 function slide2(){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(600,ac.currentTime);o.frequency.exponentialRampToValueAtTime(90,ac.currentTime+1.4);g.gain.value=.07;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.5);o.stop(ac.currentTime+1.5);}catch(e){}}
@@ -542,6 +559,8 @@ function showDie(v,spin){const [x,y]=SHOW[v];const k=spin?2+Math.floor(Math.rand
   rx=Math.round(rx/360)*360+360*k+x;ry=Math.round(ry/360)*360+360*k+y;$("cube").style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
 
 /* bunyi */
+function boost(){const a=$("boost");a.classList.remove("on");void a.offsetWidth;a.classList.add("on");arp([523,659,784,1047,1319,1568],70);}
+function sparkAt(x,y){const b=$("board");for(let i=0;i<3;i++){const d=document.createElement("div");d.className="spark";d.style.left=x+"px";d.style.top=y+"px";const an=Math.random()*Math.PI*2,r=20+Math.random()*40;d.style.setProperty("--dx",Math.cos(an)*r+"px");d.style.setProperty("--dy",Math.sin(an)*r+"px");b.appendChild(d);setTimeout(()=>d.remove(),950);}}
 function attack(){const a=$("atk");a.classList.remove("on");void a.offsetWidth;a.classList.add("on");try{if(ac){const o=ac.createOscillator(),g=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(220,ac.currentTime);o.frequency.exponentialRampToValueAtTime(55,ac.currentTime+.9);g.gain.setValueAtTime(.16,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1);}}catch(e){}}
 function beep(f,ms,type,vol){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.value=vol||.12;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+ms/1000);o.stop(ac.currentTime+ms/1000);}catch(e){}}
 function arp(fs,gap){fs.forEach((f,i)=>setTimeout(()=>beep(f,180,"triangle"),i*gap));}
@@ -568,7 +587,7 @@ function banner(kind,cat){
   if(kind==="mys")return `<div class="ban" style="background:conic-gradient(from 90deg,#7cf0ff,#b98cff,#ff8ac6,#ffd36b,#7cf0ff);color:#2a0b4a"><div class="badge"><svg><use href="#star"/></svg></div><b>Kad Misteri \u{2728}</b></div>`;
   return `<div class="ban" style="background:linear-gradient(160deg,#1e7bff,#04245e)"><div class="badge"><svg><use href="#bug"/></svg></div></div>`;
 }
-function modal(html){const m=$("ev");$("evbox").innerHTML=html;m.classList.add("on");return new Promise(res=>{m.onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;/* butang berkunci (keputusan fasilitator): mesti ditekan dua kali dalam 3 saat */if(b.classList.contains("lock")){const now=Date.now();if(b._armed&&now-b._armed<3000){res(b);return;}m.querySelectorAll(".lock").forEach(x=>{x._armed=0;x.classList.remove("armed");x.innerHTML=x.dataset.lbl;});b._armed=now;b.classList.add("armed");b.innerHTML="Tekan "+b.dataset.k+" sekali lagi untuk sahkan";beep(700,60,"sine",.08);clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){b._armed=0;b.classList.remove("armed");b.innerHTML=b.dataset.lbl;}},3000);return;}res(b);};});}
+function modal(html){const m=$("ev");$("evbox").innerHTML=html;$("evbox").classList.toggle("good",html.includes("#0f8a54"));$("evbox").classList.toggle("bad",html.includes("#6a1fc4"));m.classList.add("on");return new Promise(res=>{m.onclick=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;/* butang berkunci (keputusan fasilitator): mesti ditekan dua kali dalam 3 saat */if(b.classList.contains("lock")){const now=Date.now();if(b._armed&&now-b._armed<3000){res(b);return;}m.querySelectorAll(".lock").forEach(x=>{x._armed=0;x.classList.remove("armed");x.innerHTML=x.dataset.lbl;});b._armed=now;b.classList.add("armed");b.innerHTML="Tekan "+b.dataset.k+" sekali lagi untuk sahkan";beep(700,60,"sine",.08);clearTimeout(b._t);b._t=setTimeout(()=>{if(b.isConnected){b._armed=0;b.classList.remove("armed");b.innerHTML=b.dataset.lbl;}},3000);return;}res(b);};});}
 function closeModal(){$("ev").classList.remove("on");$("ev").onclick=null;clearInterval(qTimer);}
 
 async function walk(steps){for(let i=0;i<steps&&playing&&pos<N;i++){pos++;placePawn(true);beep(480+pos*8,55);await wait(210);}}
@@ -578,8 +597,8 @@ async function landEvents(skipM){
   if(!playing)return;
   if(pos===N)return finish(true);
   if(LADDERS[pos]){const [t,txt]=LADDERS[pos];arp([523,659,784,1047,1319],90);glow();flash("green");
-    await modal(`${banner("lad")}<div class="in"><p class="shout good">\u{1F4E3} Baca kuat-kuat bersama!</p><h2 class="big-amalan">${esc(txt)}</h2><p>Amalan baik! Naik ke petak ${t}.</p><button class="go" data-a="1">Naik tangga</button></div>`);
-    closeModal();const from=pos;const [bx,by]=boardPt();confetti(60,bx,by);await climb(from,t);popText("+"+(t-from),"#2fd27a");await wait(500);return tailEvent();}
+    await modal(`${banner("lad")}<div class="in"><h2 class="big-amalan">${esc(txt)}</h2><p>Amalan baik! Naik ke petak ${t}.</p><button class="go" data-a="1">Naik tangga</button></div>`);
+    closeModal();boost();await wait(900);const from=pos;await climb(from,t);popText("+"+(t-from),"#2fd27a");await wait(500);return tailEvent();}
   if(SNAKES[pos]){const [t,txt]=SNAKES[pos];
     if(shield){shield=false;$("pawn").classList.remove("shield");arp([880,1175],100);
       await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Tetapi Perisai Vaksin melindungi anda! Kekal di petak ${pos}.</p><button class="go" data-a="1">Hebat!</button></div>`);closeModal();return;}
@@ -760,6 +779,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 01:10</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 01:30</div>
 </body>
 </html>
