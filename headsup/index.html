@@ -221,7 +221,7 @@ window.gasHome=function(){};
 window.DEVID=(function(){try{var d=localStorage.getItem("husDev");if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("husDev",d);}return d;}catch(e){return "x"+Math.random()}})();
 /* kunci kumpulan: true = kumpulan sedang dimainkan di telefon lain; ralat/kod lama = tidak dikunci */
 window.gasLock=function(g,mode){return new Promise(function(res){if(!g){res(false);return}var done=false,t=setTimeout(function(){if(!done){done=true;res(false)}},8000);
- gasPost({st:"2",g:String(g),lock:mode||"1",dev:DEVID}).then(function(r){if(done)return;done=true;clearTimeout(t);res(!!(r&&r.ok&&r.locked));}).catch(function(){if(done)return;done=true;clearTimeout(t);res(false)});});};
+ gasPost({st:"2",g:String(g),lock:mode||"1",dev:DEVID}).then(function(r){if(done)return;done=true;clearTimeout(t);res(r&&r.ok&&r.locked?(r.by||"lain"):false);}).catch(function(){if(done)return;done=true;clearTimeout(t);res(false)});});};
 window.gasPeek=function(st,g,cb){var p={st:String(st),g:String(g),peek:"1"};gasPost(p).then(function(r){cb(r&&r.ok?r.vals:null)}).catch(function(){gasGet(p).then(function(j){cb(j&&j.ok?j.vals:null)}).catch(function(){cb(null)})});};
 </script>
 <link rel="stylesheet" href="../assets/waaw-fx.css">
@@ -405,7 +405,7 @@ function undo(){
   const f=$("flash");f.textContent="DIBATALKAN";f.style.color="var(--gold)";f.style.opacity="1";setTimeout(()=>{f.style.opacity="0"},500);
   deck.push(cur);cur=x.w;$("word").textContent=cur;fit();beep(500,80);
 }
-function finish(){
+function finish(){lastPlay=Date.now();
   if(!tick)return;
   clearInterval(tick);tick=null;beep(330,700,.2);buzz(400);
   drag=null;busy=false;resetCard();
@@ -466,10 +466,11 @@ function showSave(){
     if(saveState.s==="err"){const b=document.createElement("button");b.textContent="Cuba lagi";b.onclick=autoSave;el.appendChild(b);}
   });
 }
-const MAXR=6;
-if(window.GAS){setInterval(()=>{if(document.visibilityState==="visible"&&grp&&rounds.length<MAXR&&(starting||tick||!saveState.msg||saveState.msg.indexOf("\u{1F512}")!==0))gasLock(grp);},30000);}
+const MAXR=6;let relFor="";
+let lastPlay=0;
+if(window.GAS){setInterval(()=>{if(!grp)return;if(starting||tick){lastPlay=Date.now();gasLock(grp);return;}if(rounds.length>0&&rounds.length<MAXR&&Date.now()-lastPlay<180000)gasLock(grp);},30000);}
 function render(){
-  const full=rounds.length>=MAXR;$("go").disabled=full;$("go").classList.toggle("full",full);$("go").firstChild.textContent=full?"6 pusingan selesai ":"Mula pusingan ";$("rnum").textContent=full?"\u2713":rounds.length+1;$("rgrp").textContent=full?"Kumpulan "+grp+" sudah habis bermain. Pilih kumpulan lain.":grp?"Kumpulan "+grp+" \u00b7 "+dur+" saat":"Pilih kumpulan dahulu";keep();renderSend();
+  const full=rounds.length>=MAXR;if(full&&window.GAS&&grp&&relFor!==grp&&typeof gasLock==="function"){relFor=grp;gasLock(grp,"release");}$("go").disabled=full;$("go").classList.toggle("full",full);$("go").firstChild.textContent=full?"6 pusingan selesai ":"Mula pusingan ";$("rnum").textContent=full?"\u2713":rounds.length+1;$("rgrp").textContent=full?"Kumpulan "+grp+" sudah habis bermain. Pilih kumpulan lain.":grp?"Kumpulan "+grp+" \u00b7 "+dur+" saat":"Pilih kumpulan dahulu";keep();renderSend();
   if(GAS){$("send").hidden=true;$("syncBox").hidden=true;showSave();}
   $("wipe").hidden=!rounds.length&&!base&&!(GAS&&grp&&sent);
   const tOk=rounds.reduce((a,r)=>a+r.ok,0),tNo=rounds.reduce((a,r)=>a+r.no,0),n=Math.max(6,rounds.length+(rounds.length>=6?0:0));
@@ -480,7 +481,7 @@ function render(){
 }
 
 function needGroup(){if(!GAS||grp)return false;const c=$("grps");c.classList.remove("need");void c.offsetWidth;c.classList.add("need");c.scrollIntoView({behavior:"smooth",block:"center"});saveState={s:"err",msg:"Pilih huruf kumpulan dahulu sebelum mula."};showSave();return true}
-$("go").addEventListener("click",async()=>{if(needGroup()||starting||tick||rounds.length>=MAXR)return;if(GAS){const g0=grp;$("go").disabled=true;const busy=await gasLock(g0);$("go").disabled=false;if(busy){saveState={s:"lock",msg:"🔒 Kumpulan "+g0+" sedang dimainkan di telefon lain. Tunggu sehingga telefon itu selesai atau bertukar kumpulan."};render();return;}if(grp!==g0)return;}syncGroup(grp);await prep();countdown();});
+$("go").addEventListener("click",async()=>{if(needGroup()||starting||tick||rounds.length>=MAXR)return;if(GAS){const g0=grp;$("go").disabled=true;const busy=await gasLock(g0);$("go").disabled=false;if(busy){saveState={s:"lock",msg:"🔒 Kumpulan "+busy+" sedang bermain Heads Up. Kumpulan "+g0+" tidak boleh mula pusingan sehingga kumpulan itu selesai."};render();return;}if(grp!==g0)return;lastPlay=Date.now();}syncGroup(grp);await prep();countdown();});
 $("again").addEventListener("click",async()=>{if(starting||tick)return;await prep();countdown();});
 $("back").addEventListener("click",()=>{show("menu");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}});
 let sx=0,sy=0;
@@ -511,7 +512,7 @@ $("wipe").addEventListener("click",()=>{
   else{saveState={s:"",msg:""};render();}
 });
 let resetT=0;const RESET_LBL="Padam semua markah (telefon + sistem)";function confirmReset(){if(Date.now()-resetT<3000){resetT=0;$("reset").textContent=RESET_LBL;return true}resetT=Date.now();$("reset").textContent="Tekan sekali lagi: padam markah SEMUA kumpulan dalam sistem";setTimeout(()=>{$("reset").textContent=RESET_LBL},3000);return false}
-$("grps").addEventListener("click",e=>{const b=e.target.closest(".gch");if(!b)return;if(b.dataset.g===grp)return;if(GAS&&grp)gasLock(grp,"release");switchGroup(b.dataset.g);saveState={s:"",msg:""};render();$("grps").classList.remove("need");if(rounds.length&&!sent)autoSave();syncGroup(grp);if(GAS){const g1=grp;gasLock(g1).then(busy=>{if(busy&&grp===g1){saveState={s:"lock",msg:"🔒 Kumpulan "+g1+" sedang dimainkan di telefon lain. Jangan mula pusingan di telefon ini."};render();}});}});
+$("grps").addEventListener("click",e=>{const b=e.target.closest(".gch");if(!b)return;if(b.dataset.g===grp)return;if(GAS&&grp)gasLock(grp,"release");switchGroup(b.dataset.g);saveState={s:"",msg:""};render();$("grps").classList.remove("need");if(rounds.length&&!sent)autoSave();syncGroup(grp);if(GAS){const g1=grp;gasLock(g1,"check").then(busy=>{if(busy&&grp===g1){saveState={s:"lock",msg:"🔒 Kumpulan "+busy+" sedang bermain Heads Up. Tunggu sehingga kumpulan itu selesai sebelum Kumpulan "+g1+" bermula."};render();}});}});
 $("send").addEventListener("click",()=>{if($("send").getAttribute("aria-disabled")==="true")return;sent=true;setTimeout(render,50);});
 $("wsave").addEventListener("click",()=>{const u=$("wurl").value.trim();if(u&&!okUrl(u)){$("wstat").textContent="Pautan tidak sah. Ia mesti bermula dengan https:\/\/script.google.com/ dan berakhir dengan /exec.";return;}wurl=u;try{localStorage.setItem("husUrl",u)}catch(e){}render();});
 document.addEventListener("keydown",e=>{if(!$("play").classList.contains("on"))return;if(e.key==="ArrowRight")mark(true);if(e.key==="ArrowLeft")mark(false);});
@@ -558,6 +559,6 @@ render();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 22:50</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 23:00</div>
 </body>
 </html>
