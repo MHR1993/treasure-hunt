@@ -403,6 +403,7 @@ function tick(path,i,len){
   try{localStorage.setItem(tickKey(path),JSON.stringify(t))}catch(e){}
   var ks=path.split('.');var o=cur;for(var j=0;j<ks.length-1;j++)o=o[ks[j]];o[ks[ks.length-1]]=n;dirty=true;buzz();refreshField(path);
 }
+function clearMember(i){var path='members.'+i+'.kawasan';TICKS[tickKey(path)]=[false,false,false,false,false];try{localStorage.removeItem(tickKey(path))}catch(e){}cur.members[i].kawasan='';dirty=true;buzz();refreshField(path);}
 function cleanAll(i){var path='members.'+i+'.kawasan';TICKS[tickKey(path)]=[false,false,false,false,false];try{localStorage.setItem(tickKey(path),JSON.stringify(TICKS[tickKey(path)]))}catch(e){}cur.members[i].kawasan=0;dirty=true;buzz();refreshField(path);}
 var AREAS=['Tapak tangan','Belakang tangan','Celah jari','Ibu jari','Hujung jari dan kuku'];
 var STEPS=['1. Tapak tangan dengan tapak tangan','2. Belakang tangan','3. Celah jari','4. Belakang jari','5. Ibu jari','6. Hujung jari dan kuku','7. Pergelangan tangan'];
@@ -468,7 +469,8 @@ function renderForm(){
     cur.members.forEach(function(m,i){
       h+='<div class="box"><h4>Ahli '+(i+1)+'<span class="pill" id="pm'+i+'">'+(isNum(m.kawasan)?'Bersih '+((5-m.kawasan)*4)+'/20':'belum disemak')+'</span></h4>'+
        checklist('members.'+i+'.kawasan','Kawasan yang MASIH bercahaya','Bercahaya = kuman tertinggal, 0 markah. Setiap kawasan bersih = 4 markah.',AREAS,true)+
-       '<button type="button" class="chk cleanall" style="margin-top:8px;width:100%" onclick="cleanAll('+i+')"><span class="bx">\u2728</span>Tiada yang bercahaya (tangan bersih sepenuhnya)</button></div>';
+       '<button type="button" class="chk cleanall" style="margin-top:8px;width:100%" onclick="cleanAll('+i+')"><span class="bx">\u2728</span>Tiada yang bercahaya (tangan bersih sepenuhnya)</button>'+
+       '<button type="button" class="chk" style="margin-top:6px;width:100%;opacity:.85" onclick="clearMember('+i+')"><span class="bx">\u21BA</span>Kosongkan (ahli tidak hadir / tersalah tekan)</button>'+'</div>';
     });
     h+='<div class="hint" style="margin-top:12px"><b>Tangan bersih (20):</b> 5 kawasan disemak bagi setiap ahli. Setiap kawasan yang tidak bercahaya (bersih) = 4 markah; kawasan yang masih bercahaya = 0 (maksimum 20 seorang). Markah kumpulan ialah purata ahli yang disemak, dibundarkan.</div>';
   }else if(selSt==2){
