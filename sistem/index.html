@@ -307,10 +307,10 @@ function calc(st,d){
   }
   if(st==5){
     if(!isNum(d.mesej))return{parts:[],total:''};
-    var A5=Math.max(0,Math.min(3,Number(d.mesej))*2-2*Number(d.salah||0));
+    var A5=Math.max(0,Math.min(3,Number(d.mesej))*2-Number(d.salah||0));
     var C5=isNum(d.ahli)?band(Number(d.ahli),[[0,4],[1,3],[2,2],[3,1]]):0;
     var P=(d.lebih?1:0)+(d.lirik?2:0);
-    return{parts:[['A. Mesej AMR',A5,6],['B. Kreativiti',Number(d.kreativiti||0),5],['C. Penglibatan',C5,4],['D. Kata kunci',Number(d.katakunci||0),3],['E. Daya tarikan',Number(d.daya||0),2],['Penalti',P?-P:0]],
+    return{parts:[['A. Mesej tema',A5,6],['B. Kreativiti',Number(d.kreativiti||0),5],['C. Penglibatan',C5,4],['D. Kata kunci',Number(d.katakunci||0),3],['E. Daya tarikan',Number(d.daya||0),2],['Penalti',P?-P:0]],
       total:Math.max(0,A5+Number(d.kreativiti||0)+C5+Number(d.katakunci||0)+Number(d.daya||0)-P)};
   }
 }
@@ -514,8 +514,8 @@ function renderForm(){
     h+='<div class="panel">'+txt('tema','Tema','Contoh: Habiskan Dos Antibiotik','dlTema')+txt('melodi','Melodi','Contoh: Rasa Sayang','dlMel');
     h+='<datalist id="dlTema">'+['Habiskan Dos Antibiotik','Selsema Bukan Untuk Antibiotik','Jangan Kongsi Ubat','Pulangkan Ubat Lebihan','Basuh Tangan, Kuman Hilang','Vaksin Perisai Diri','Superbug Makin Kuat','One Health: Kita Semua Terlibat'].map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist>';
     h+='<datalist id="dlMel">'+['Rasa Sayang','Burung Kakak Tua','Bangau Oh Bangau','Chan Mali Chan','Lompat Si Katak Lompat','Gelang Si Paku Gelang'].map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist>';
-    h+=stepper('mesej','A. Mesej AMR yang tepat','3 mesej atau lebih = 6 markah · 2 mesej = 4 · 1 mesej = 2',0,10);
-    h+=stepper('salah','Fakta salah','Tolak 2 markah setiap satu (contoh: "antibiotik untuk selsema")',0,10);
+    h+=opts('mesej','A. Mesej tema disampaikan','Mesej utama tema yang dicabut (rujuk jadual tema dalam panduan)',[{v:3,m:6,t:'Jelas dan betul'},{v:2,m:4,t:'Ada, tetapi kurang jelas atau sebahagian sahaja'},{v:1,m:2,t:'Sedikit sahaja berkaitan dengan tema'},{v:0,m:0,t:'Tidak disampaikan'}]);
+    h+=stepper('salah','Kesilapan fakta yang besar','Tolak 1 markah setiap satu, hanya untuk kesilapan besar (contoh: "antibiotik untuk selsema")',0,10);
     h+=opts('kreativiti','B. Kreativiti lirik dan gaya',null,[
       {v:5,m:5,t:'Lirik asli dan berima, gaya kreatif, ada unsur tambahan (korus, harmoni, tepukan, aksi)'},
       {v:4,m:4,t:'Lirik berima dengan beberapa unsur kreatif'},
