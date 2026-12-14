@@ -212,6 +212,9 @@ body.lastmin .frame{box-shadow:0 0 0 4px #ff2e88,0 0 40px #ff2e88aa;animation:lm
 h2.big-amalan{font-size:clamp(24px,3vw,40px)!important;line-height:1.2}
 @media (prefers-reduced-motion:reduce){#cd.on,#atk.on,.turn.bump,body.lastmin .frame{animation:none}}
 #start.armed{background:linear-gradient(160deg,#ffb020,#e06a00);font-size:18px;line-height:1.3;animation:lkp .5s ease-in-out infinite alternate}
+.scene{transition:transform .38s cubic-bezier(.3,1.3,.5,1);position:relative}.scene.zoom{z-index:70}
+#dback{display:none}.bwrap,.panel .card{transition:filter .3s}body.dz .panel{position:relative;z-index:70}body.dz .bwrap,body.dz .panel .card:not(:has(.scene)),body.dz #roll,body.dz #msg,body.dz .panel>div:not(.card){filter:brightness(.35) blur(1px)}
+#dval{position:fixed;left:50%;top:calc(50% + min(19vw,19vh) + 10px);transform:translate(-50%,0) scale(.6);z-index:71;font:400 clamp(28px,4vw,54px)/1 Bungee,sans-serif;color:#ffc928;text-shadow:0 4px 0 #0007;opacity:0;pointer-events:none;transition:all .25s}#dval.on{opacity:1;transform:translate(-50%,0) scale(1)}
 </style>
 <style>[hidden]{display:none!important}
 .gashome{position:fixed;left:10px;bottom:10px;z-index:200;background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:12px;opacity:.5}
@@ -254,7 +257,7 @@ window.gasHome=function(){};
 <link rel="stylesheet" href="../assets/waaw-fx.css">
 <script src="../assets/waaw-fx.js" defer></script>
 </head>
-<body>
+<body><div id="dback"></div><div id="dval"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="bug" viewBox="0 0 100 100"><g stroke="#ff2e88" stroke-width="6" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="94"/><line x1="6" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="94" y2="50"/><line x1="19" y1="19" x2="29" y2="29"/><line x1="71" y1="71" x2="81" y2="81"/><line x1="81" y1="19" x2="71" y2="29"/><line x1="29" y1="71" x2="19" y2="81"/></g><circle cx="50" cy="50" r="30" fill="#ff2e88"/><circle cx="40" cy="46" r="7" fill="#fff"/><circle cx="60" cy="46" r="7" fill="#fff"/><circle cx="41" cy="47" r="3.5" fill="#0b2e33"/><circle cx="59" cy="47" r="3.5" fill="#0b2e33"/><path d="M38 64q12-8 24 0" fill="none" stroke="#0b2e33" stroke-width="4" stroke-linecap="round"/></symbol>
   <symbol id="blob" viewBox="0 0 100 100"><path d="M50 8c18 0 22 14 34 20s10 26 0 36-14 28-34 28S22 82 14 70 4 44 14 32 32 8 50 8z" fill="#7cf0ff"/><circle cx="38" cy="40" r="6" fill="#0b2e33" opacity=".5"/><circle cx="62" cy="58" r="8" fill="#0b2e33" opacity=".4"/></symbol>
@@ -280,7 +283,7 @@ window.gasHome=function(){};
       <div class="turn" id="turn" title="Tekan untuk tukar bilangan ahli"><span>Giliran</span><b id="turnN">Ahli 1</b><small id="turnC">6 ahli · tekan untuk tukar</small></div>
     </div>
     <div class="card"><ul class="rules">
-      <li><svg><use href="#lad"/></svg>Tangga: amalan baik, naik ke atas</li>
+      <li><svg><use href="#lad"/></svg>Tangga: jawab betul untuk naik</li>
       <li><svg><use href="#sna"/></svg>Ular superbug: turun dan lakukan cabaran</li>
       <li><svg><use href="#que"/></svg>Soalan (20 saat): betul maju 2, salah undur 2</li>
       <li><svg><use href="#star"/></svg>Kad Misteri: nasib baik atau buruk</li>
@@ -318,9 +321,9 @@ window.gasHome=function(){};
 const $=id=>document.getElementById(id);
 const N=60,COLS=10,ROWS=6;
 const GROUPS=[["A","#e5484d","Merah"],["B","#3b82f6","Biru"],["C","#22a35a","Hijau"],["D","#e0a100","Kuning"],["E","#8b5cf6","Ungu"]];
-const LADDERS={3:[18,"Basuh tangan sebelum makan dan selepas ke tandas."],12:[28,"Habiskan dos antibiotik mengikut preskripsi doktor."],23:[39,"Pulangkan ubat lebihan ke farmasi."],25:[36,"Dapatkan vaksin untuk mencegah jangkitan."],32:[48,"Pakai pelitup muka ketika batuk atau selsema."]};
-const SNAKES={16:[6,"Buang ubat merata-rata."],20:[2,"Batuk tanpa menutup mulut."],27:[7,"Kongsi antibiotik dengan jiran."],30:[10,"Minta antibiotik untuk selsema."],41:[21,"Simpan antibiotik lebihan untuk lain kali."],51:[31,"Beli antibiotik tanpa preskripsi."],54:[34,"Makan antibiotik milik orang lain."],56:[46,"Gandakan dos antibiotik supaya cepat sembuh."],57:[44,"Berhenti makan antibiotik apabila berasa sihat."],58:[42,"Tidak basuh tangan selepas ke tandas."]};
-const QSQ=[2,6,9,17,18,21,28,29,36,40,44,45,48,52,59],MSQ=[5,13,24],QTIME=20;
+const LADDERS={16:[25,"Basuh tangan sebelum makan dan selepas ke tandas."],27:[35,"Habiskan dos antibiotik mengikut preskripsi doktor."],32:[48,"Pulangkan ubat lebihan ke farmasi."],36:[44,"Dapatkan vaksin untuk mencegah jangkitan."],43:[58,"Pakai pelitup muka ketika batuk atau selsema."]};
+const SNAKES={14:[6,"Buang ubat merata-rata."],17:[3,"Batuk tanpa menutup mulut."],19:[2,"Kongsi antibiotik dengan jiran."],28:[8,"Minta antibiotik untuk selsema."],30:[11,"Simpan antibiotik lebihan untuk lain kali."],38:[22,"Beli antibiotik tanpa preskripsi."],40:[21,"Makan antibiotik milik orang lain."],51:[31,"Gandakan dos antibiotik supaya cepat sembuh."],54:[46,"Berhenti makan antibiotik apabila berasa sihat."],59:[41,"Tidak basuh tangan selepas ke tandas."]};
+const QSQ=[2,6,9,10,20,23,31,35,39,44,47,48,55,58],MSQ=[5,13,24],QTIME=20;
 const CHAL=[["Seorang ahli tunjukkan 6 langkah membasuh tangan dalam 20 saat!", "1. Tapak tangan dengan tapak tangan · 2. Belakang tangan · 3. Celah jari · 4. Belakang jari · 5. Ibu jari · 6. Hujung jari dan kuku. Berjaya jika ahli itu melakukan keenam-enam langkah mengikut urutan."], ["Jerit \"Tolak Superbug!\" beramai-ramai 3 kali!", "Berjaya jika semua ahli menjerit serentak dengan jelas sebanyak 3 kali."], ["Seorang ahli terangkan dalam 10 saat mengapa antibiotik tidak boleh dikongsi!", "Terima mana-mana satu: jenis dan dos antibiotik berbeza mengikut penyakit dan individu · penyakit orang lain mungkin bukan jangkitan bakteria · boleh menyebabkan alahan atau kesan sampingan · dos tidak lengkap menyebabkan bakteria menjadi rintang (superbug) · hanya doktor boleh memberi preskripsi."], ["Semua ahli buat aksi superbug paling garang selama 5 saat!", "Berjaya jika semua ahli membuat aksi dan kekal kaku selama 5 saat."], ["Sebut 3 cara mencegah jangkitan dalam 10 saat!", "Basuh tangan · guna hand sanitizer · dapatkan vaksin · pakai pelitup muka · tutup mulut ketika batuk atau bersin · masak makanan dengan sempurna · minum air masak · bersihkan permukaan · jangan kongsi barang peribadi · berehat di rumah apabila sakit."], ["Sebut 3 penyakit yang disebabkan virus dalam 10 saat!", "Selsema · influenza · COVID-19 · denggi · cacar air · campak · beguk · hepatitis B · HIV · penyakit tangan, kaki dan mulut (HFMD) · chikungunya · Zika · rabies · polio · rubella · kayap. (Bukan virus: batuk kering, tifoid, kolera.)"], ["Lakonkan: pesakit selsema meminta antibiotik, doktor menerangkan mengapa antibiotik tidak perlu!", "Berjaya jika 'doktor' menyebut sekurang-kurangnya satu: selsema disebabkan oleh virus · antibiotik tidak berkesan untuk virus · berehat dan minum banyak air · ubat untuk melegakan simptom · datang semula jika tidak sembuh · salah guna antibiotik menyebabkan superbug."], ["Sebut satu waktu wajib membersihkan tangan semasa merawat pesakit dalam 10 saat!", "Terima mana-mana satu: 1. Sebelum menyentuh pesakit · 2. Sebelum prosedur bersih atau aseptik · 3. Selepas berisiko terdedah kepada cecair badan · 4. Selepas menyentuh pesakit · 5. Selepas menyentuh persekitaran pesakit."]];
 const CARDS=[
  {t:"Kad Bertuah",d:"Anda mengamalkan kebersihan tangan dengan baik. Maju 3 petak!",k:"fwd",n:3,c:"#2fd27a"},
@@ -545,9 +548,13 @@ async function back(steps){for(let i=0;i<steps&&playing&&pos>1;i++){pos--;placeP
 async function landEvents(skipM){
   if(!playing)return;
   if(pos===N)return finish(true);
-  if(LADDERS[pos]){const [t,txt]=LADDERS[pos];arp([523,659,784,1047,1319],90);glow();flash("green");
-    await modal(`${banner("lad")}<div class="in"><p class="shout good">\u{1F4E3} Baca kuat-kuat bersama!</p><h2 class="big-amalan">${esc(txt)}</h2><p>Amalan baik! Naik ke petak ${t}.</p><button class="go" data-a="1">Naik tangga</button></div>`);
-    closeModal();const from=pos;const [bx,by]=boardPt();confetti(60,bx,by);await climb(from,t);popText("+"+(t-from),"#2fd27a");await wait(500);return tailEvent();}
+  if(LADDERS[pos]){const [t,txt]=LADDERS[pos];arp([523,659,784],90);glow();flash("green");
+    await modal(`${banner("lad")}<div class="in"><p class="shout good">\u{1F4E3} Baca kuat-kuat bersama!</p><h2 class="big-amalan">${esc(txt)}</h2><p>Amalan baik! Jawab soalan dengan betul untuk naik ke petak ${t}.</p><button class="go" data-a="1">Jawab soalan</button></div>`);
+    closeModal();const ok=await question(0,false,false,"\u{1FA9C} Soalan Tangga: jawab betul untuk naik ke petak "+t+"!",t);
+    if(!playing)return;
+    if(ok){arp([523,659,784,1047,1319],90);const from=pos;const [bx,by]=boardPt();confetti(60,bx,by);await climb(from,t);popText("+"+(t-from),"#2fd27a");}
+    else say("Tidak naik tangga. Kekal di petak "+pos+".");
+    return;}
   if(SNAKES[pos]){const [t,txt]=SNAKES[pos];
     if(shield){shield=false;$("pawn").classList.remove("shield");arp([880,1175],100);
       await modal(`${banner("sna")}<div class="in"><h2>${esc(txt)}</h2><p>Tetapi Perisai Vaksin melindungi anda! Kekal di petak ${pos}.</p><button class="go" data-a="1">Hebat!</button></div>`);closeModal();return;}
@@ -569,7 +576,7 @@ async function mystery(){
   else if(c.k==="shield"){shield=true;$("pawn").classList.add("shield");}
   else if(c.k==="bonus"){await question(4,false,true);}
 }
-async function question(gain,penal,chain,tag){
+async function question(gain,penal,chain,tag,lad){
   const Q=nextQ();const mf=Q[0]==="mf";let opts,right,exp;
   if(mf){opts=["Mitos","Fakta"];right=Q[3]?"Fakta":"Mitos";exp=Q[4];}
   else{right=Q[3];opts=shuffle([Q[3],Q[4],Q[5],Q[6]]);exp=Q[7];}
@@ -581,19 +588,23 @@ async function question(gain,penal,chain,tag){
   const ok=!!b&&opts[+b.dataset.a]===right;qAll++;if(ok)qOk++;stats();
   $("evbox").querySelectorAll(".opt").forEach((el,i)=>{if(opts[i]===right)el.classList.add("right");else if(el===b)el.classList.add("wrong");el.disabled=true;});
   if(ok){arp([784,988,1319],80);const r=$("evbox").getBoundingClientRect();confetti(70,r.left+r.width/2,r.top+60);}else beep(180,400,"square",.08);
-  const res=ok?`Betul! Maju ${gain} petak.`:(b?"Salah.":"Masa tamat.")+(penal?` Undur 2 petak.`:" Tiada penalti.");
+  const res=lad?(ok?`Betul! Naik tangga ke petak ${lad}.`:(b?"Salah.":"Masa tamat.")+` Tidak naik tangga, kekal di petak ${pos}.`):ok?`Betul! Maju ${gain} petak.`:(b?"Salah.":"Masa tamat.")+(penal?` Undur 2 petak.`:" Tiada penalti.");
   $("evbox").querySelector(".in").insertAdjacentHTML("beforeend",`<p><b>${res}</b></p><div class="tahu"><b>Tahukah anda?</b> ${esc(exp)}</div><button class="go" data-a="go">Teruskan</button>`);
   await new Promise(r=>{$("ev").onclick=e=>{if(e.target.closest('[data-a="go"]'))r();};});
-  closeModal();
+  closeModal();if(lad)return ok;
   if(ok){popText("+"+gain,"#2fd27a");await walk(Math.min(gain,N-pos));}else if(penal){popText("-2","#ff2e88");await back(2);}
   stats();if(pos===N)return finish(true);
   if(chain&&ok)await landEvents(true);
 }
+function dieBig(on){const sc=document.querySelector(".scene"),bk=$("dback");
+  if(!on){sc.style.transform="";document.body.classList.remove("dz");setTimeout(()=>{sc.classList.remove("zoom")},400);return Promise.resolve();}
+  sc.style.transform="";const r=sc.getBoundingClientRect();const k=Math.min(innerWidth,innerHeight)*0.34/r.width;
+  sc.classList.add("zoom");document.body.classList.add("dz");sc.style.transform=`translate(${innerWidth/2-(r.left+r.width/2)}px,${innerHeight/2-(r.top+r.height/2)}px) scale(${k})`;return wait(380);}
 async function roll(){
   if(busy||!playing)return;busy=true;$("roll").disabled=true;
-  const v=1+Math.floor(Math.random()*6);showDie(v,true);
+  const v=1+Math.floor(Math.random()*6);await dieBig(true);showDie(v,true);
   for(let i=0;i<8;i++){beep(260+i*45,40,"square",.05);await wait(110);}
-  await wait(150);
+  await wait(250);$("dval").textContent=v;$("dval").classList.add("on");await wait(750);$("dval").classList.remove("on");dieBig(false);await wait(200);
   const room=N-pos;
   if(v<=room){say(`Dadu ${v}! Bergerak ${v} petak.`);await walk(v);}
   else{say(`Dadu ${v}. Terlebih ${v-room}, berpatah balik!`);await walk(room);await wait(150);await back(v-room);}
@@ -723,6 +734,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 23:40</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 00:00</div>
 </body>
 </html>
