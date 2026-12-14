@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taklimat Misi Memburu Superbug</title>
-<meta name="claude:search" content="Slaid taklimat gaya taklimat misi untuk Treasure Hunt WAAW 2026, Misi Memburu Superbug. Peserta melihat pengenalan, objektif misi, masa, protokol dan penilaian, kemudian kiraan detik 3-2-1 untuk memulakan misi. Gaya bilik kawalan gelap dengan radar berputar, grid, garis imbasan, bingkai HUD cyan dan tajuk yang ditaip.">
+<meta name="claude:search" content="Slaid taklimat gaya taklimat misi untuk Treasure Hunt WAAW 2026, Misi Memburu Superbug. Peserta melihat pengenalan, senarai kumpulan, objektif misi, masa, protokol dan penilaian, kemudian kiraan detik 3-2-1 untuk memulakan misi. Gaya bilik kawalan gelap dengan radar berputar, grid, garis imbasan, bingkai HUD cyan dan tajuk yang ditaip.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -108,6 +108,25 @@ h2{font-size:clamp(28px,3.6vw,54px);text-shadow:0 0 18px #00f0ff55}
 </div>
 </section>
 
+
+<style>
+.teams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2vw}
+.team{position:relative;background:var(--panel);border:2px solid var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.team h3{margin:0;padding:10px 12px;background:var(--c);color:#020a14;font-family:Orbitron,Arial,sans-serif;font-size:clamp(14px,1.25vw,20px);letter-spacing:.06em;display:flex;justify-content:space-between;align-items:baseline}
+.team h3 small{font-family:Rajdhani,Arial,sans-serif;font-size:clamp(13px,1vw,17px)}
+.team ol{margin:0;padding:10px 12px 6px;list-style:none;counter-reset:n}
+.team li{counter-increment:n;display:flex;gap:8px;padding:4px 0;border-bottom:1px solid #ffffff1a;font-size:clamp(15px,1.25vw,21px);line-height:1.2;color:var(--white)}
+.team li::before{content:counter(n,decimal-leading-zero);font-family:Orbitron,Arial,sans-serif;font-size:.7em;color:var(--c);padding-top:.25em}
+.team li.w{color:#ffffff99;font-style:italic}
+.team .lead{padding:6px 12px 12px;font-size:clamp(14px,1.15vw,19px);color:var(--amb)}
+.team .lead b{font-family:Orbitron,Arial,sans-serif;font-size:.75em;letter-spacing:.1em;margin-right:6px}
+@media(max-width:1000px){.teams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="s">
+<span class="lbl">FAIL 02 // PASUKAN</span>
+<h2 data-type>Kumpulan anda</h2>
+<div class="teams" id="teams"></div>
+</section>
 <style>
 .flow{display:flex;align-items:center;gap:1vw;flex-wrap:wrap}
 .kad{width:clamp(72px,7.6vw,118px);aspect-ratio:3/4;display:grid;place-items:center;align-content:center;gap:4px;background:var(--panel);border:2px solid var(--amb);font-family:Orbitron,Arial,sans-serif;font-size:clamp(12px,1vw,16px);color:var(--amb);text-align:center;animation:lock 4s ease-in-out infinite;animation-delay:var(--d)}
@@ -122,7 +141,7 @@ h2{font-size:clamp(28px,3.6vw,54px);text-shadow:0 0 18px #00f0ff55}
 @media(max-width:850px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="s">
-<span class="lbl">FAIL 02 // OBJEKTIF MISI</span>
+<span class="lbl">FAIL 03 // OBJEKTIF MISI</span>
 <h2 data-type>Kumpul 5 kad, bongkar mesej rahsia</h2>
 <div class="flow" id="kads"></div>
 <div class="steps">
@@ -147,7 +166,7 @@ h2{font-size:clamp(28px,3.6vw,54px);text-shadow:0 0 18px #00f0ff55}
 @media(max-width:850px){.nums{grid-template-columns:1fr}}
 </style>
 <section class="s">
-<span class="lbl">FAIL 03 // MASA</span>
+<span class="lbl">FAIL 04 // MASA</span>
 <h2 data-type>20 minit setiap stesen</h2>
 <div class="tl"><div style="--f:5;--c:var(--amb);--d:.3s"><span>Bergerak ke stesen</span><b>05:00</b></div><div style="--f:15;--c:var(--cy);--d:.7s"><span>Cabaran di stesen</span><b>15:00</b></div></div>
 <div class="nums"><div class="hud"><b data-n="5">5</b>STESEN</div><div class="hud"><b data-n="100">100</b>MINIT KESELURUHAN</div><div class="hud"><b data-n="15">15</b>MINIT SETIAP CABARAN</div></div>
@@ -162,7 +181,7 @@ h2{font-size:clamp(28px,3.6vw,54px);text-shadow:0 0 18px #00f0ff55}
 @media(max-width:900px){.rules{grid-template-columns:1fr}}
 </style>
 <section class="s">
-<span class="lbl">FAIL 04 // PROTOKOL</span>
+<span class="lbl">FAIL 05 // PROTOKOL</span>
 <h2 data-type>Main adil, main selamat</h2>
 <div class="rules">
 <div class="hud"><em style="--c:var(--cy)">01</em><span>Bergerak <strong>bersama</strong> sebagai satu kumpulan. Jangan tinggalkan ahli.</span></div>
@@ -183,7 +202,7 @@ h2{font-size:clamp(28px,3.6vw,54px);text-shadow:0 0 18px #00f0ff55}
 @media(max-width:850px){.score{grid-template-columns:1fr}}
 </style>
 <section class="s">
-<span class="lbl">FAIL 05 // PENILAIAN</span>
+<span class="lbl">FAIL 06 // PENILAIAN</span>
 <h2 data-type>Siapa juara Superbug?</h2>
 <div class="score">
 <div class="hud" style="--c:var(--cy)"><h3>MARKAH STESEN</h3>Urus setia menilai setiap cabaran. Markah <span class="am">tidak diumumkan</span> sehingga keputusan rasmi di majlis.</div>
@@ -204,7 +223,7 @@ h2{font-size:clamp(28px,3.6vw,54px);text-shadow:0 0 18px #00f0ff55}
 @keyframes fl{0%{opacity:.5}100%{opacity:0}}
 </style>
 <section class="s end">
-<span class="lbl">FAIL 06 // PELANCARAN</span>
+<span class="lbl">FAIL 07 // PELANCARAN</span>
 <h2>Tolak Superbug, Selamatkan Antibiotik!</h2>
 <div id="cnt">#GoBlue</div>
 <button class="start" id="startBtn" type="button">▶ MULAKAN KIRAAN MISI</button>
@@ -227,13 +246,25 @@ $("kads").innerHTML=[1,2,3,4,5].map(i=>`<div class="kad" style="--d:${i*.35}s">$
 document.querySelectorAll("[data-type]").forEach(h=>{h.dataset.full=h.textContent;});
 function type(sl){sl.querySelectorAll("[data-type]").forEach(h=>{const t=h.dataset.full;let i=0;h.textContent="";clearInterval(h._t);h._t=setInterval(()=>{i++;h.textContent=t.slice(0,i)+(i<t.length?"█":"");if(i>=t.length)clearInterval(h._t);},28);});}
 
+
+/* senarai kumpulan: isi nama di sini (6 nama dan seorang ketua bagi setiap kumpulan) */
+const TEAMS=[
+ ["A","MERAH","#ff4d5e",[],""],
+ ["B","BIRU","#3d8bff",[],""],
+ ["C","HIJAU","#2bff88",[],""],
+ ["D","KUNING","#ffd000",[],""],
+ ["E","UNGU","#b46bff",[],""]
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("teams").innerHTML=TEAMS.map(([g,w,c,names,lead])=>`<div class="team" style="--c:${c}"><h3>KUMPULAN ${g}<small>${w}</small></h3><ol>${[0,1,2,3,4,5].map(i=>names[i]?`<li data-dec="${esc(names[i])}">${esc(names[i])}</li>`:`<li class="w">Menunggu senarai</li>`).join("")}</ol><div class="lead"><b>KETUA</b>${lead?`<span data-dec="${esc(lead)}">${esc(lead)}</span>`:"—"}</div></div>`).join("");
+function decrypt(sl){const ch="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%@";sl.querySelectorAll("[data-dec]").forEach((el,k)=>{const t=el.dataset.dec;let f=0;clearInterval(el._d);setTimeout(()=>{el._d=setInterval(()=>{f++;const n=Math.floor(f/2);el.textContent=t.split("").map((x,i)=>i<n||x===" "?x:ch[Math.random()*ch.length|0]).join("");if(n>=t.length)clearInterval(el._d);},30);},k*60);});}
 /* navigasi */
 let cur=0;
 $("dots").innerHTML=S.map(()=>"<b></b>").join("");
 const dots=[...$("dots").children];
 const go=i=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:"smooth",inline:"start"});};
 function mark(i){cur=i;dots.forEach((d,j)=>d.classList.toggle("on",j===i));$("prev").disabled=i===0;$("next").textContent=i===S.length-1?"KE MULA ↺":"SETERUSNYA ▶";}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){if(!e.target.classList.contains("in")){e.target.classList.add("in");count(e.target);type(e.target);}mark(S.indexOf(e.target));}else if(!e.isIntersecting)e.target.classList.remove("in");}),{root:deck,threshold:[0,.6]});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){if(!e.target.classList.contains("in")){e.target.classList.add("in");count(e.target);type(e.target);decrypt(e.target);}mark(S.indexOf(e.target));}else if(!e.isIntersecting)e.target.classList.remove("in");}),{root:deck,threshold:[0,.6]});
 S.forEach(s=>io.observe(s));
 $("prev").onclick=()=>go(cur-1);
 $("next").onclick=()=>go(cur===S.length-1?0:cur+1);
