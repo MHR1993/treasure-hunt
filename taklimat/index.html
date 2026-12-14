@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taklimat Treasure Hunt Superbug</title>
-<meta name="claude:search" content="Slaid taklimat interaktif untuk Treasure Hunt Superbug sempena Minggu Kesedaran AMR Sedunia. Peserta melihat misi, lima stesen, giliran kumpulan, peraturan dan markah, kemudian memasukkan nama ahli setiap kumpulan dan memilih ketua secara rawak. Gaya gelap kebiruan dengan kuman dan kapsul terapung, peralihan slaid bergerak dan kiraan detik penutup.">
+<meta name="claude:search" content="Slaid taklimat interaktif untuk Treasure Hunt Superbug sempena Minggu Kesedaran AMR Sedunia. Peserta melihat misi, masa, peraturan dan markah, kemudian memasukkan nama ahli setiap kumpulan dan memilih ketua secara rawak. Gaya gelap kebiruan dengan kuman dan kapsul terapung, peralihan slaid bergerak dan kiraan detik penutup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bungee&display=swap" rel="stylesheet">
 <style>
@@ -96,41 +96,9 @@ h2{font-size:clamp(30px,4.2vw,58px);text-shadow:0 4px 0 #0006}
 <div class="steps"><div><b>1</b>Selesaikan cabaran di setiap stesen.</div><div><b>2</b>Dapatkan <b style="display:inline;font-size:inherit;color:var(--cyan);font-family:inherit">kad perkataan</b> dan <b style="display:inline;font-size:inherit;color:var(--cyan);font-family:inherit">petunjuk</b> ke stesen seterusnya.</div><div><b>3</b>Di stesen terakhir, susun 5 kad menjadi satu ayat dan baca dengan lantang!</div></div>
 </section>
 
-<style>
-.st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4vw}
-.st div{border-radius:22px;padding:18px 14px;background:linear-gradient(170deg,var(--c),#0a1f55);text-align:center;box-shadow:0 12px 0 #0004;transition:transform .3s}
-.st div:hover{transform:translateY(-8px) rotate(-1deg)}
-.st em{display:grid;place-items:center;width:clamp(54px,5vw,80px);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;background:#fff;font-style:normal;font-family:Bungee;color:#04163d;font-size:clamp(20px,2vw,32px)}
-.st b{display:block;font-size:clamp(16px,1.5vw,24px);line-height:1.15;margin-bottom:6px}
-.st span{font-size:clamp(13px,1.05vw,17px);color:#e6eeff}
-@media(max-width:900px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="s">
-<span class="k">5 STESEN · 5 CABARAN</span>
-<h2>Stesen permainan</h2>
-<div class="st">
-<div style="--c:#1aa6c9"><em>S1</em><b>Kuman Bercahaya</b><span>Gosok tangan 6 langkah, kemudian semak di bawah lampu UV. Tangan bersih = markah!</span></div>
-<div style="--c:#ff3ea5"><em>S2</em><b>Heads Up Superbug</b><span>Telefon di dahi, kawan beri bayangan. Teka perkataan AMR secepat mungkin.</span></div>
-<div style="--c:#22a35a"><em>S3</em><b>Ular &amp; Tangga Superbug</b><span>Baling dadu, jawab soalan, elak ular superbug, capai petak 84.</span></div>
-<div style="--c:#e08a00"><em>S4</em><b>Piramid Pertahanan</b><span>Tarik tali bersama untuk bina piramid cawan. Hanya ketua boleh bercakap!</span></div>
-<div style="--c:#7a3fc4"><em>S5</em><b>Superbug Idol</b><span>Cipta lirik AMR dengan melodi lagu rakyat, kemudian nyanyi bersama.</span></div>
-</div>
-</section>
 
-<style>
-.rot{width:100%;border-collapse:separate;border-spacing:6px;font-size:clamp(15px,1.4vw,22px);text-align:center}
-.rot th{color:var(--mut);font-weight:800}
-.rot td{padding:10px 6px;border-radius:12px;background:#ffffff10;font-weight:800}
-.rot td.g{background:var(--c);color:#fff;font-family:Bungee;font-weight:400}
-.rot td.first{background:var(--yel);color:#04163d;box-shadow:0 0 18px #ffd23f88}
-.note{color:var(--mut);font-size:clamp(14px,1.2vw,19px);margin:0}
-</style>
-<section class="s">
-<span class="k">GILIRAN STESEN</span>
-<h2>Ke mana kumpulan anda pergi?</h2>
-<table class="rot" id="rot"></table>
-<p class="note">Kotak kuning ialah stesen pertama anda. Urusetia akan membawa kumpulan ke stesen pertama. Selepas itu, ikut <b>petunjuk</b> yang diberi di setiap stesen.</p>
-</section>
+
+
 
 <style>
 .tl{display:flex;gap:6px;height:clamp(60px,9vh,90px)}
@@ -212,7 +180,7 @@ h2{font-size:clamp(30px,4.2vw,58px);text-shadow:0 4px 0 #0006}
 <div class="team">
 <div><div class="tabs" id="tabs"></div><div class="form" id="form"></div>
 <div class="acts"><button class="p" id="lead" type="button">🎲 Pilih ketua secara rawak</button><button class="q" id="clearT" type="button">Kosongkan kumpulan ini</button></div>
-<p class="note" style="margin-top:8px">Ketua diperlukan di Stesen 4 (Piramid Pertahanan). Nama disimpan dalam pelayar ini sahaja.</p></div>
+<p class="note" style="margin-top:8px">Ketua akan diperlukan dalam salah satu cabaran. Nama disimpan dalam pelayar ini sahaja.</p></div>
 <div class="wall" id="wall"></div>
 </div>
 </section>
@@ -245,10 +213,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 /* latar belakang terapung */
 const cols=["#ff3ea5","#38e8ff","#ffd23f","#2fe3b0","#8a4dff"];
 $("bgfx").innerHTML=Array.from({length:14},(_,i)=>{const b=i%3===0;return `<i class="${b?"bug":"cap"}" style="left:${(i*37)%100}%;--c1:${cols[i%5]};animation-duration:${14+(i*7)%12}s;animation-delay:-${(i*5)%14}s;transform:scale(${.6+(i%4)*.2})"></i>`}).join("");
-
-/* giliran stesen: kumpulan → stesen bagi pusingan 1–5 */
-const start={A:1,B:2,C:3,D:4,E:5};
-$("rot").innerHTML="<tr><th></th>"+[1,2,3,4,5].map(p=>`<th>Pusingan ${p}</th>`).join("")+"</tr>"+G.map(([g,w,c])=>"<tr><td class='g' style='--c:"+c+"'>"+g+"</td>"+[0,1,2,3,4].map(r=>{const st=(start[g]-1+r)%5+1;return `<td class="${r?"":"first"}">S${st}</td>`}).join("")+"</tr>").join("");
 
 /* navigasi */
 let cur=0;
