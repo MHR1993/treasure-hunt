@@ -657,7 +657,8 @@ function renderRec(){
   const c=$("clr");if(c)c.onclick=()=>{if(confirmClr()){const gs=rec.map(r=>r.g);rec=[];save();renderRec();
     if(GAS&&gs.length){let left=gs.length,bad=0;note("Memadam markah dalam sistem permarkahan…","");gs.forEach(g=>gasSave(3,g,{a:"",b:"",c:"",d:""},(r)=>{if(!r)bad++;if(--left===0)note(bad?"⚠️ "+bad+" kumpulan gagal dipadam dalam sistem permarkahan. Cuba lagi.":"✓ Rekod dan markah dalam sistem permarkahan telah dipadam.",bad?"err":"ok");}));}}};
 }
-let clrT=0;function confirmClr(){const c=$("clr");if(Date.now()-clrT<3000)return true;clrT=Date.now();c.textContent=GAS?"Tekan sekali lagi (rekod dan sistem permarkahan akan dikosongkan)":"Tekan sekali lagi untuk padam";setTimeout(()=>{if($("clr"))$("clr").textContent="Padam rekod";},3000);return false;}
+function askPin(){const v=prompt("Masukkan PIN fasilitator untuk memadam markah:");if(v===null)return false;if(String(v).trim()!=="2026"){alert("PIN salah. Markah tidak dipadam.");return false}return true}
+let clrT=0;function confirmClr(){return askPin();const c=$("clr");if(Date.now()-clrT<3000)return true;clrT=Date.now();c.textContent=GAS?"Tekan sekali lagi (rekod dan sistem permarkahan akan dikosongkan)":"Tekan sekali lagi untuk padam";setTimeout(()=>{if($("clr"))$("clr").textContent="Padam rekod";},3000);return false;}
 function autoSave(r){
   if(!GAS||!r)return;
   const hasD=(r.pen===0||r.pen===1||r.pen===2);
@@ -734,6 +735,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 00:00</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 00:20</div>
 </body>
 </html>

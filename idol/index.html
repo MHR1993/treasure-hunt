@@ -484,9 +484,10 @@ gasHome($("gasHome"));
 gasParams(p=>{const g=String(p.g||"").toUpperCase();if(/^[A-E]$/.test(g)&&!busy){grp=g;chips();show(rec[grp]);}});
 $("rec").addEventListener("click",e=>{const a=e.target.closest(".send");if(!a)return;const g=a.dataset.g;if(rec[g]){rec[g].sent=true;save();setTimeout(renderRec,50);}});
 $("wsave").onclick=()=>{const u=$("wurl").value.trim();if(u&&!okUrl(u)){$("wstat").textContent="Pautan tidak sah. Ia mesti bermula dengan https:\/\/script.google.com/ dan berakhir dengan /exec.";return;}wurl=u;try{localStorage.setItem(UKEY,u)}catch(e){}renderRec();};
-let clrT=0;$("clr").onclick=()=>{if(Date.now()-clrT<3000){const gs=Object.keys(rec);rec={};save();chips();renderRec();show(null);$("clr").textContent="Padam rekod";
+function askPin(){const v=prompt("Masukkan PIN fasilitator untuk memadam markah:");if(v===null)return false;if(String(v).trim()!=="2026"){alert("PIN salah. Markah tidak dipadam.");return false}return true}
+let clrT=0;$("clr").onclick=()=>{if(askPin()){const gs=Object.keys(rec);rec={};save();chips();renderRec();show(null);$("clr").textContent="Padam rekod";
  if(GAS&&gs.length){let left=gs.length,bad=0;$("recSum").textContent="Memadam tema dan melodi dalam sistem permarkahan…";gs.forEach(g=>gasSave(5,g,{tema:"",melodi:""},(r)=>{if(!r)bad++;if(--left===0)$("recSum").textContent=bad?"Rekod dipadam, tetapi "+bad+" kumpulan gagal dipadam dalam sistem permarkahan. Cuba lagi.":"Rekod dipadam, termasuk tema dan melodi dalam sistem permarkahan.";}));}
-}else{clrT=Date.now();$("clr").textContent=GAS?"Tekan sekali lagi (rekod dan sistem permarkahan akan dikosongkan)":"Tekan sekali lagi untuk padam";setTimeout(()=>{$("clr").textContent="Padam rekod"},3000);}};
+}};
 // timer
 let tEnd=0,tTot=420,tick=null,warned={};
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -530,6 +531,6 @@ chips();renderRec();show(rec[grp]);
 })();
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-13 05:20</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 00:20</div>
 </body>
 </html>
