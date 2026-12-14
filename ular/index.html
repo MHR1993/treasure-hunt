@@ -211,6 +211,7 @@ body.lastmin .frame{box-shadow:0 0 0 4px #ff2e88,0 0 40px #ff2e88aa;animation:lm
 .shout.good{color:#2fd27a}.shout.bad{color:#ff2e88}
 h2.big-amalan{font-size:clamp(24px,3vw,40px)!important;line-height:1.2}
 @media (prefers-reduced-motion:reduce){#cd.on,#atk.on,.turn.bump,body.lastmin .frame{animation:none}}
+#start.armed{background:linear-gradient(160deg,#ffb020,#e06a00);font-size:18px;line-height:1.3;animation:lkp .5s ease-in-out infinite alternate}
 </style>
 <style>[hidden]{display:none!important}
 .gashome{position:fixed;left:10px;bottom:10px;z-index:200;background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:12px;opacity:.5}
@@ -317,8 +318,8 @@ window.gasHome=function(){};
 const $=id=>document.getElementById(id);
 const N=60,COLS=10,ROWS=6;
 const GROUPS=[["A","#e5484d","Merah"],["B","#3b82f6","Biru"],["C","#22a35a","Hijau"],["D","#e0a100","Kuning"],["E","#8b5cf6","Ungu"]];
-const LADDERS={3:[23,"Basuh tangan sebelum makan dan selepas ke tandas."],14:[34,"Habiskan dos antibiotik mengikut preskripsi doktor."],25:[45,"Pulangkan ubat lebihan ke farmasi."],32:[52,"Dapatkan vaksin untuk mencegah jangkitan."],39:[59,"Pakai pelitup muka ketika batuk atau selsema."]};
-const SNAKES={12:[9,"Buang ubat merata-rata."],22:[2,"Batuk tanpa menutup mulut."],33:[13,"Kongsi antibiotik dengan jiran."],37:[4,"Minta antibiotik untuk selsema."],41:[21,"Simpan antibiotik lebihan untuk lain kali."],51:[30,"Beli antibiotik tanpa preskripsi."],53:[48,"Makan antibiotik milik orang lain."],55:[26,"Berhenti makan antibiotik apabila berasa sihat."],58:[38,"Tidak basuh tangan selepas ke tandas."]};
+const LADDERS={3:[18,"Basuh tangan sebelum makan dan selepas ke tandas."],12:[28,"Habiskan dos antibiotik mengikut preskripsi doktor."],23:[39,"Pulangkan ubat lebihan ke farmasi."],25:[36,"Dapatkan vaksin untuk mencegah jangkitan."],32:[48,"Pakai pelitup muka ketika batuk atau selsema."]};
+const SNAKES={16:[6,"Buang ubat merata-rata."],20:[2,"Batuk tanpa menutup mulut."],27:[7,"Kongsi antibiotik dengan jiran."],30:[10,"Minta antibiotik untuk selsema."],41:[21,"Simpan antibiotik lebihan untuk lain kali."],51:[31,"Beli antibiotik tanpa preskripsi."],54:[34,"Makan antibiotik milik orang lain."],56:[46,"Gandakan dos antibiotik supaya cepat sembuh."],57:[44,"Berhenti makan antibiotik apabila berasa sihat."],58:[42,"Tidak basuh tangan selepas ke tandas."]};
 const QSQ=[2,6,9,17,18,21,28,29,36,40,44,45,48,52,59],MSQ=[5,13,24],QTIME=20;
 const CHAL=[["Seorang ahli tunjukkan 6 langkah membasuh tangan dalam 20 saat!", "1. Tapak tangan dengan tapak tangan · 2. Belakang tangan · 3. Celah jari · 4. Belakang jari · 5. Ibu jari · 6. Hujung jari dan kuku. Berjaya jika ahli itu melakukan keenam-enam langkah mengikut urutan."], ["Jerit \"Tolak Superbug!\" beramai-ramai 3 kali!", "Berjaya jika semua ahli menjerit serentak dengan jelas sebanyak 3 kali."], ["Seorang ahli terangkan dalam 10 saat mengapa antibiotik tidak boleh dikongsi!", "Terima mana-mana satu: jenis dan dos antibiotik berbeza mengikut penyakit dan individu · penyakit orang lain mungkin bukan jangkitan bakteria · boleh menyebabkan alahan atau kesan sampingan · dos tidak lengkap menyebabkan bakteria menjadi rintang (superbug) · hanya doktor boleh memberi preskripsi."], ["Semua ahli buat aksi superbug paling garang selama 5 saat!", "Berjaya jika semua ahli membuat aksi dan kekal kaku selama 5 saat."], ["Sebut 3 cara mencegah jangkitan dalam 10 saat!", "Basuh tangan · guna hand sanitizer · dapatkan vaksin · pakai pelitup muka · tutup mulut ketika batuk atau bersin · masak makanan dengan sempurna · minum air masak · bersihkan permukaan · jangan kongsi barang peribadi · berehat di rumah apabila sakit."], ["Sebut 3 penyakit yang disebabkan virus dalam 10 saat!", "Selsema · influenza · COVID-19 · denggi · cacar air · campak · beguk · hepatitis B · HIV · penyakit tangan, kaki dan mulut (HFMD) · chikungunya · Zika · rabies · polio · rubella · kayap. (Bukan virus: batuk kering, tifoid, kolera.)"], ["Lakonkan: pesakit selsema meminta antibiotik, doktor menerangkan mengapa antibiotik tidak perlu!", "Berjaya jika 'doktor' menyebut sekurang-kurangnya satu: selsema disebabkan oleh virus · antibiotik tidak berkesan untuk virus · berehat dan minum banyak air · ubat untuk melegakan simptom · datang semula jika tidak sembuh · salah guna antibiotik menyebabkan superbug."], ["Sebut satu waktu wajib membersihkan tangan semasa merawat pesakit dalam 10 saat!", "Terima mana-mana satu: 1. Sebelum menyentuh pesakit · 2. Sebelum prosedur bersih atau aseptik · 3. Selepas berisiko terdedah kepada cecair badan · 4. Selepas menyentuh pesakit · 5. Selepas menyentuh persekitaran pesakit."]];
 const CARDS=[
@@ -683,7 +684,11 @@ chips($("dur"),[10,12,15].map(d=>[d,d+" minit"]),()=>dur,v=>{dur=+v});
 async function intro(){const el=$("intro"),n=$("introN");el.classList.add("on");
   for(const t of ["3","2","1","MULA!"]){n.textContent=t;n.style.animation="none";void n.offsetWidth;n.style.animation="";beep(t==="MULA!"?988:523,t==="MULA!"?400:150,"triangle");await wait(t==="MULA!"?700:800);}
   el.classList.remove("on");}
+let startArm=0;
 $("start").onclick=async()=>{
+  const old=rec.find(r=>r.g===grp);
+  if(old&&!(startArm&&Date.now()-startArm<4000)){startArm=Date.now();const b=$("start");b.textContent=`Kumpulan ${grp} sudah ada markah (${marks(old).t}/20). Tekan sekali lagi untuk main semula – markah lama akan DIGANTI`;b.classList.add("armed");clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent="Mula permainan";b.classList.remove("armed");startArm=0;},4000);return;}
+  startArm=0;$("start").textContent="Mula permainan";$("start").classList.remove("armed");
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();}catch(e){}
   const g=GROUPS.find(x=>x[0]===grp);const p=$("pawn");p.textContent=grp;p.style.background=`radial-gradient(circle at 35% 30%,#fff6 0 18%,transparent 19%),${g[1]}`;
   pos=1;qOk=0;qAll=0;fails=0;shield=false;again=false;tIdx=0;showTurn(false);lastSec=0;document.body.classList.remove('lastmin');p.classList.remove("shield");stats();placePawn(false);
@@ -718,6 +723,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 23:20</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-14 23:40</div>
 </body>
 </html>
