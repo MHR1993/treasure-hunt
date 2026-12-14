@@ -160,6 +160,7 @@ details.sync input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:
 #wlist li.y{background:rgba(47,210,122,.18);color:var(--ok)}
 #wlist li.x{background:rgba(255,138,61,.15);color:var(--no);text-decoration:line-through}
 .acts{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;width:100%;max-width:560px;align-items:stretch}
+#done.fin{justify-content:center}#done.fin .acts{grid-template-columns:minmax(0,340px);justify-content:center}
 .acts .ghost{min-height:74px;font-size:16px;color:var(--ink);border-radius:22px}
 @keyframes pulse{50%{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.mascot,.big::after,#cnum,#timer.low{animation:none}}
@@ -411,7 +412,7 @@ function finish(){lastPlay=Date.now();
   drag=null;busy=false;resetCard();
   const ok=log.filter(x=>x.ok).length,no=log.length-ok;
   if(rounds.length<MAXR)rounds.push({ok,no});sent=false;
-  const done6=rounds.length>=MAXR;$("again").hidden=done6;document.querySelector("#done .handover").innerHTML=done6?"\u{1F389} Permainan tamat!<br>Sila dapatkan hint dan mesej rahsia daripada urusetia.":"Pusingan "+rounds.length+"/6 selesai!<br>Ahli seterusnya, tekan Pusingan seterusnya.";$("donettl").textContent=done6?"Tahniah!":"Masa tamat!";
+  const done6=rounds.length>=MAXR;$("again").hidden=done6;$("done").classList.toggle("fin",done6);document.querySelector("#done .handover").innerHTML=done6?"\u{1F389} Permainan tamat!<br>Sila dapatkan hint dan mesej rahsia daripada urusetia.":"Pusingan "+rounds.length+"/6 selesai!<br>Ahli seterusnya, tekan Pusingan seterusnya.";$("donettl").textContent=done6?"Tahniah!":"Masa tamat!";
   $("dok").textContent=ok;$("dno").textContent=no;
   const ul=$("wlist");ul.innerHTML="";
   log.forEach(x=>{const li=document.createElement("li");li.className=x.ok?"y":"x";li.textContent=x.w;ul.appendChild(li);});
