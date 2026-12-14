@@ -309,7 +309,7 @@ function calc(st,d){
     if(!isNum(d.mesej))return{parts:[],total:''};
     var A5=Math.max(0,Math.min(3,Number(d.mesej))*2-Number(d.salah||0));
     var C5=isNum(d.ahli)?band(Number(d.ahli),[[0,4],[1,3],[2,2],[3,1]]):0;
-    var P=(d.lebih?1:0)+(d.lirik?2:0);
+    var P=(d.lebih?1:0);
     return{parts:[['A. Mesej tema',A5,6],['B. Kreativiti',Number(d.kreativiti||0),5],['C. Penglibatan',C5,4],['D. Kata kunci',Number(d.katakunci||0),3],['E. Daya tarikan',Number(d.daya||0),2],['Penalti',P?-P:0]],
       total:Math.max(0,A5+Number(d.kreativiti||0)+C5+Number(d.katakunci||0)+Number(d.daya||0)-P)};
   }
@@ -526,7 +526,7 @@ function renderForm(){
     h+=opts('ahli','C. Penglibatan: ahli yang TIDAK menyanyi','Kira daripada ahli yang hadir',[{v:0,m:4,t:'Semua ahli yang hadir menyanyi'},{v:1,m:3,t:'1 ahli tidak menyanyi'},{v:2,m:2,t:'2 ahli tidak menyanyi'},{v:3,m:1,t:'3 ahli atau lebih tidak menyanyi'}]);
     h+=opts('katakunci','D. Kata kunci digunakan dengan betul',null,[{v:3,m:3,t:'Ketiga-tiga kata kunci'},{v:2,m:2,t:'2 kata kunci'},{v:1,m:1,t:'1 kata kunci'},{v:0,m:0,t:'Tiada'}]);
     h+=opts('daya','E. Daya tarikan',null,[{v:2,m:2,t:'Yakin, bertenaga dan menghiburkan'},{v:1,m:1,t:'Sederhana'},{v:0,m:0,t:'Kurang yakin'}]);
-    h+=tog('lebih','Melebihi 2 minit','Penalti −1','warn')+tog('lirik','Menggunakan lirik lagu asal tanpa diubah','Penalti −2','warn')+'</div>';
+    h+=tog('lebih','Melebihi 2 minit','Penalti −1','warn')+'</div>';
   }
   h+='<div id="scorebox"></div>';
   h+='<button type="button" class="clearbtn" onclick="clearGroup()">Padam semua markah Kumpulan '+selG+' di stesen ini</button>';
