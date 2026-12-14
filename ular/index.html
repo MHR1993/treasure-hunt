@@ -243,6 +243,31 @@ h2.big-amalan{font-size:clamp(24px,3vw,40px)!important;line-height:1.2}
 .box.good{box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px #2fd27a,0 0 50px #2fd27a99;animation:pop .3s cubic-bezier(.2,1.4,.4,1),gglow 1.2s ease-in-out infinite alternate .3s}
 @keyframes gglow{to{box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px #7dffb4,0 0 80px #2fd27acc}}
 .box.bad{box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 3px #ff2e88,0 0 50px #ff2e8899}
+
+.legend .rules{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:#fff}
+.legend .rules li{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 4px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35);line-height:1.1;text-shadow:0 1px 0 rgba(0,0,0,.25);position:relative;overflow:hidden}
+.legend .rules li::after{content:"";position:absolute;inset:0 auto 0 -40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 5s ease-in-out infinite}
+.legend .rules li:nth-child(2)::after{animation-delay:1s}.legend .rules li:nth-child(3)::after{animation-delay:2s}.legend .rules li:nth-child(4)::after{animation-delay:3s}.legend .rules li:nth-child(5)::after{animation-delay:4s}
+.legend .rules li .ic{flex:none;width:clamp(34px,2.6vw,50px);height:clamp(34px,2.6vw,50px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e8eefc);display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.legend .rules li .ic svg,.legend .rules li .ic img{width:68%;height:68%;object-fit:contain}
+.legend .rules li b{display:block;font:700 clamp(13px,1vw,19px)/1.1 "Baloo 2",system-ui,sans-serif}
+.legend .rules li small{display:block;font-size:clamp(11px,.8vw,15px);opacity:.92}
+.legend .rules li.full{grid-column:1/-1}
+@media(max-height:820px){.legend .rules{gap:5px}.legend .rules li{padding:4px 8px;gap:7px;border-radius:12px}.legend .rules li .ic{width:28px;height:28px}.legend .rules li b{font-size:13px}.legend .rules li small{font-size:11px}.legend .rules li.full small{display:none}}
+#disco{position:fixed;inset:0;pointer-events:none;z-index:12;opacity:0;transition:opacity .5s;overflow:hidden;mix-blend-mode:screen}
+body.disco #disco{opacity:1}
+body.disco .modal{background:rgba(2,14,40,.45)}
+#disco .beam{position:absolute;left:50%;top:-10%;width:220vmax;height:220vmax;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,#ff2e8899 0 6deg,#0000 6deg 30deg,#2fd27a99 30deg 36deg,#0000 36deg 60deg,#1e7bff99 60deg 66deg,#0000 66deg 90deg,#ffc92899 90deg 96deg,#0000 96deg 120deg);background-size:100% 100%;border-radius:50%;animation:beam 3s linear infinite}
+#disco .beam.b2{top:110%;animation-direction:reverse;animation-duration:4s;filter:hue-rotate(90deg)}
+@keyframes beam{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#disco .flash{position:absolute;inset:0;animation:dflash .5s steps(1) infinite;opacity:.25}
+@keyframes dflash{0%{background:#ff2e88}25%{background:#1e7bff}50%{background:#2fd27a}75%{background:#ffc928}}
+#disco .ball{position:absolute;left:50%;top:-4px;width:clamp(70px,8vw,130px);transform:translateX(-50%);transform-origin:50% -60px;animation:swing 1s ease-in-out infinite alternate;mix-blend-mode:normal}
+@keyframes swing{from{transform:translateX(-50%) rotate(-12deg)}to{transform:translateX(-50%) rotate(12deg)}}
+#disco i{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px currentColor;animation:twk .6s ease-in-out infinite alternate}
+@keyframes twk{to{opacity:.1;transform:scale(.4)}}
+body.disco .pawn{animation:dance .5s ease-in-out infinite alternate}
+@keyframes dance{from{transform:translate(-50%,-60%) rotate(-12deg) scale(1.1)}to{transform:translate(-50%,-75%) rotate(12deg) scale(1.25)}}
 </style>
 <style>[hidden]{display:none!important}
 .gashome{position:fixed;left:10px;bottom:10px;z-index:200;background:rgba(0,0,0,.45);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:12px;opacity:.5}
@@ -311,12 +336,12 @@ window.gasHome=function(){};
       <p id="msg">Pilih kumpulan dan tekan Mula.</p>
       <div class="turn" id="turn" title="Tekan untuk tukar bilangan ahli"><span>Giliran</span><b id="turnN">Ahli 1</b><small id="turnC">6 ahli · tekan untuk tukar</small></div>
     </div>
-    <div class="card"><ul class="rules">
-      <li><svg><use href="#lad"/></svg>Tangga: amalan baik, naik ke atas</li>
-      <li><svg><use href="#sna"/></svg>Ular superbug: turun dan lakukan cabaran</li>
-      <li><svg><use href="#que"/></svg>Soalan (20 saat): betul maju 2, salah undur 2</li>
-      <li><svg><use href="#star"/></svg>Kad Misteri: nasib baik atau buruk</li>
-      <li><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#ff2e88"/><path d="M30 52l14 14 26-30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>Mesti mendarat tepat di petak 84</li>
+    <div class="card legend"><ul class="rules">
+      <li style="--a:#3be38f;--b:#0f8a54"><span class="ic"><svg><use href="#lad"/></svg></span><span><b>Tangga</b><small>Amalan baik, naik ke atas</small></span></li>
+      <li style="--a:#ff4f9d;--b:#6a1fc4"><span class="ic"><svg><use href="#bug"/></svg></span><span><b>Ular superbug</b><small>Turun &amp; buat cabaran</small></span></li>
+      <li style="--a:#ffc928;--b:#e07a00"><span class="ic"><svg><use href="#que"/></svg></span><span><b>Soalan 20 saat</b><small>Betul +2 · Salah −2</small></span></li>
+      <li style="--a:#9a7cff;--b:#e0559f"><span class="ic"><svg><use href="#star"/></svg></span><span><b>Kad Misteri</b><small>Nasib baik atau buruk</small></span></li>
+      <li class="full" style="--a:#1e7bff;--b:#0b3aa8"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 8l34 12v26c0 22-15 38-34 46C31 84 16 68 16 46V20z" fill="#ff2e88"/><path d="M34 50l12 12 22-26" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Mesti mendarat tepat di petak 84</b><small>Dadu terlebih? Bidak berpatah balik</small></span></li>
     </ul></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="menuBtn">Menu &amp; rekod</button><button class="ghost" id="endBtn">Tamatkan pusingan</button><button class="ghost" id="fsBtn">Skrin penuh</button></div>
     <p class="keys">Papan kekunci: <kbd>Space</kbd> baling dadu · <kbd>1</kbd>–<kbd>4</kbd> pilih jawapan · <kbd>Enter</kbd> teruskan · <kbd>F</kbd> skrin penuh</p>
@@ -340,7 +365,7 @@ window.gasHome=function(){};
 </div></div>
 
 <div class="modal" id="ev"><div class="box" id="evbox"></div></div>
-<div id="cd"></div><div id="boost"><div class="rays"></div><svg viewBox="0 0 100 100"><rect x="22" y="6" width="12" height="88" rx="5" fill="#ffd8a3" stroke="#6b3d16" stroke-width="4"/><rect x="66" y="6" width="12" height="88" rx="5" fill="#ffd8a3" stroke="#6b3d16" stroke-width="4"/><g fill="#d99450" stroke="#6b3d16" stroke-width="3"><rect x="30" y="18" width="40" height="8" rx="3"/><rect x="30" y="40" width="40" height="8" rx="3"/><rect x="30" y="62" width="40" height="8" rx="3"/><rect x="30" y="82" width="40" height="7" rx="3"/></g></svg><b>NAIK TANGGA!</b></div><div id="atk"><svg><use href="#bug"/></svg><b>SUPERBUG MENYERANG!</b></div>
+<div id="cd"></div><div id="disco"><div class="flash"></div><div class="beam"></div><div class="beam b2"></div><svg class="ball" viewBox="0 0 100 130"><line x1="50" y1="0" x2="50" y2="30" stroke="#ccc" stroke-width="3"/><defs><radialGradient id="dbg" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#aeb8d0"/><stop offset="1" stop-color="#55607a"/></radialGradient><pattern id="dbp" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="none" stroke="#3a4560" stroke-width="1"/></pattern></defs><circle cx="50" cy="78" r="46" fill="url(#dbg)"/><circle cx="50" cy="78" r="46" fill="url(#dbp)" opacity=".6"/><circle cx="34" cy="62" r="6" fill="#fff"/></svg></div><div id="boost"><div class="rays"></div><svg viewBox="0 0 100 100"><rect x="22" y="6" width="12" height="88" rx="5" fill="#ffd8a3" stroke="#6b3d16" stroke-width="4"/><rect x="66" y="6" width="12" height="88" rx="5" fill="#ffd8a3" stroke="#6b3d16" stroke-width="4"/><g fill="#d99450" stroke="#6b3d16" stroke-width="3"><rect x="30" y="18" width="40" height="8" rx="3"/><rect x="30" y="40" width="40" height="8" rx="3"/><rect x="30" y="62" width="40" height="8" rx="3"/><rect x="30" y="82" width="40" height="7" rx="3"/></g></svg><b>NAIK TANGGA!</b></div><div id="atk"><svg><use href="#bug"/></svg><b>SUPERBUG MENYERANG!</b></div>
 <div id="intro"><b id="introN">3</b></div>
 <div id="flash"></div>
 <canvas id="fx"></canvas>
@@ -352,7 +377,7 @@ const N=84,COLS=12,ROWS=7;
 const GROUPS=[["A","#e5484d","Merah"],["B","#3b82f6","Biru"],["C","#22a35a","Hijau"],["D","#e0a100","Kuning"],["E","#8b5cf6","Ungu"]];
 const LADDERS={8:[55,"Habiskan dos antibiotik mengikut preskripsi doktor."],28:[45,"Basuh tangan sebelum makan dan selepas ke tandas."],40:[57,"Pulangkan ubat lebihan ke farmasi."],51:[71,"Dapatkan vaksin untuk mencegah jangkitan."],52:[68,"Pakai pelitup muka ketika batuk atau selsema."],63:[81,"Tanya ahli farmasi jika tidak pasti cara makan ubat."]};
 const SNAKES={20:[6,"Buang ubat merata-rata."],22:[4,"Batuk tanpa menutup mulut."],23:[2,"Kongsi antibiotik dengan jiran."],33:[16,"Minta antibiotik untuk selsema."],46:[26,"Simpan antibiotik lebihan untuk lain kali."],48:[25,"Makan antibiotik milik orang lain."],54:[30,"Gandakan dos antibiotik supaya cepat sembuh."],59:[15,"Berhenti makan antibiotik apabila berasa sihat."],61:[13,"Beli antibiotik tanpa preskripsi."],72:[49,"Tidak basuh tangan selepas ke tandas."],78:[67,"Makan antibiotik untuk demam selsema dan batuk biasa."],80:[66,"Tidak habiskan ubat kerana lupa makan."]};
-const QSQ=[2,3,9,15,16,19,27,39,43,47,58,62,66,69,75,79,83],MSQ=[10,34,53,70],QTIME=20;
+const QSQ=[2,3,9,15,16,19,27,39,43,47,58,62,66,69,75,79,83],MSQ=[10,34,42,53,70],QTIME=20;
 const CHAL=[["Seorang ahli tunjukkan 6 langkah membasuh tangan dalam 20 saat!", "1. Tapak tangan dengan tapak tangan · 2. Belakang tangan · 3. Celah jari · 4. Belakang jari · 5. Ibu jari · 6. Hujung jari dan kuku. Berjaya jika ahli itu melakukan keenam-enam langkah mengikut urutan."], ["Jerit \"Tolak Superbug!\" beramai-ramai 3 kali!", "Berjaya jika semua ahli menjerit serentak dengan jelas sebanyak 3 kali."], ["Seorang ahli terangkan dalam 10 saat mengapa antibiotik tidak boleh dikongsi!", "Terima mana-mana satu: jenis dan dos antibiotik berbeza mengikut penyakit dan individu · penyakit orang lain mungkin bukan jangkitan bakteria · boleh menyebabkan alahan atau kesan sampingan · dos tidak lengkap menyebabkan bakteria menjadi rintang (superbug) · hanya doktor boleh memberi preskripsi."], ["Semua ahli buat aksi superbug paling garang selama 5 saat!", "Berjaya jika semua ahli membuat aksi dan kekal kaku selama 5 saat."], ["Sebut 3 cara mencegah jangkitan dalam 10 saat!", "Basuh tangan · guna hand sanitizer · dapatkan vaksin · pakai pelitup muka · tutup mulut ketika batuk atau bersin · masak makanan dengan sempurna · minum air masak · bersihkan permukaan · jangan kongsi barang peribadi · berehat di rumah apabila sakit."], ["Sebut 3 penyakit yang disebabkan virus dalam 10 saat!", "Selsema · influenza · COVID-19 · denggi · cacar air · campak · beguk · hepatitis B · HIV · penyakit tangan, kaki dan mulut (HFMD) · chikungunya · Zika · rabies · polio · rubella · kayap. (Bukan virus: batuk kering, tifoid, kolera.)"], ["Lakonkan: pesakit selsema meminta antibiotik, doktor menerangkan mengapa antibiotik tidak perlu!", "Berjaya jika 'doktor' menyebut sekurang-kurangnya satu: selsema disebabkan oleh virus · antibiotik tidak berkesan untuk virus · berehat dan minum banyak air · ubat untuk melegakan simptom · datang semula jika tidak sembuh · salah guna antibiotik menyebabkan superbug."], ["Sebut satu waktu wajib membersihkan tangan semasa merawat pesakit dalam 10 saat!", "Terima mana-mana satu: 1. Sebelum menyentuh pesakit · 2. Sebelum prosedur bersih atau aseptik · 3. Selepas berisiko terdedah kepada cecair badan · 4. Selepas menyentuh pesakit · 5. Selepas menyentuh persekitaran pesakit."]];
 const CARDS=[
  {t:"Kad Bertuah",d:"Anda mengamalkan kebersihan tangan dengan baik. Maju 3 petak!",k:"fwd",n:3,c:"#2fd27a"},
@@ -502,31 +527,27 @@ function draw(){
     <g stroke="#ffd8a3" stroke-width="${cw*.018}" opacity=".8"><line x1="${ax+nx*1.08}" y1="${ay+ny*1.08}" x2="${bx+nx*1.08}" y2="${by+ny*1.08}"/><line x1="${ax-nx*.92}" y1="${ay-ny*.92}" x2="${bx-nx*.92}" y2="${by-ny*.92}"/></g></g>`;
   }
   defs+=`<filter id="sblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${(cw*.04).toFixed(1)}"/></filter><filter id="sblur2"><feGaussianBlur stdDeviation="${(cw*.012).toFixed(1)}"/></filter>`;
-  let gi=0;const PAL=[["#7cc42a","#2f6e1a","#c5e88a","#1f3d0d","#d9ef5a","hijau"],["#d9342b","#7a1414","#f39a8a","#4a0a0a","#ff7a66","merah"],["#9b3fd0","#4a1670","#cfa2ee","#2a0b45","#e27cff","ungu"],["#23a0a0","#0d4a4f","#8fe0d8","#06292c","#5fe8e8","teal"]];
+  let gi=0;const PAL=[["#6cbf2a","#25560f","#c5f28a","#0b1f06"],["#d42a22","#5a0a0a","#ff9a8a","#1f0206"],["#9038c8","#3a1268","#d6a8ff","#10041f"],["#1f9e9c","#07403f","#8ff5ea","#021514"]],HN=["hijau","merah","ungu","teal"];
   for(const [h,[t]] of Object.entries(SNAKES)){
     const [x1,y1]=center(+h,W,H),[x2,y2]=center(t,W,H);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
-    const [c1,c2,cl,co,sp,nm]=PAL[gi%PAL.length];const id="sg"+(gi++);const amp=Math.min(cw*.34,L*.14),wav=Math.max(1,Math.round(L/(cw*1.5)))*.5+.5;
-    const N2=60,pts=[];for(let k=0;k<=N2;k++){const t=k/N2,o=amp*Math.sin(t*Math.PI*2*wav)*Math.min(1,t*3);pts.push([x1+dx*t+nx*o,y1+dy*t+ny*o,t]);}
-    const wid=t=>cw*(.165*(1-Math.pow(t,1.6)*.85)+.014);
-    const tan=k=>{const A=pts[Math.max(0,k-1)],B=pts[Math.min(N2,k+1)];let tx=B[0]-A[0],ty=B[1]-A[1];const l=Math.hypot(tx,ty)||1;return[tx/l,ty/l];};
-    const poly=(sc,off)=>{const lf=[],rt=[];for(let k=0;k<=N2;k++){const [tx,ty]=tan(k),w=wid(pts[k][2]),c0=w*off,cx=pts[k][0]-ty*c0,cy=pts[k][1]+tx*c0,ww=w*sc;lf.push([cx-ty*ww,cy+tx*ww]);rt.push([cx+ty*ww,cy-tx*ww]);}
-      const tp=[x2+ux*cw*.05,y2+uy*cw*.05];return "M"+lf.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+" L"+tp[0].toFixed(1)+","+tp[1].toFixed(1)+" L"+rt.reverse().map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+"Z";};
-    const body=poly(1,0);const cen="M"+pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L");
-    /* jalur gelap melintang */
-    let bands="";const bl=cw*.16;let acc=0,on=false,last=null;
-    for(let k=1;k<=N2;k++){const [x,y]=pts[k],[px,py]=pts[k-1];acc+=Math.hypot(x-px,y-py);if(acc>=(on?bl*.9:bl*1.1)){acc=0;on=!on;if(on)last=k;else if(last!=null){const ks=[];for(let m=last;m<=k;m++){const [tx,ty]=tan(m),w=wid(pts[m][2])*1.2;ks.push([pts[m][0]-ty*w,pts[m][1]+tx*w,pts[m][0]+ty*w,pts[m][1]-tx*w]);}
-      bands+=`<path d="M${ks.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")} L${ks.reverse().map(q=>q[2].toFixed(1)+","+q[3].toFixed(1)).join(" L")}Z" fill="${c2}" opacity=".85"/>`;}}}
-    /* perut cerah bergaris */
-    let belly=`<path d="${poly(.38,-.5)}" fill="${cl}" opacity=".8"/>`;for(let k=2;k<N2-4;k+=2){const [tx,ty]=tan(k),w=wid(pts[k][2]),cx=pts[k][0]+ty*w*.5,cy=pts[k][1]-tx*w*.5;belly+=`<line x1="${(cx-ty*w*.36).toFixed(1)}" y1="${(cy+tx*w*.36).toFixed(1)}" x2="${(cx+ty*w*.36).toFixed(1)}" y2="${(cy-tx*w*.36).toFixed(1)}" stroke="${c2}" stroke-width="${(cw*.008).toFixed(1)}" opacity=".5"/>`;}
-    /* bintik */
-    let spots="";for(let k=4;k<N2-6;k+=3){const [tx,ty]=tan(k),w=wid(pts[k][2]),o=((k*37)%7/7-.15)*w*.9;const cx=pts[k][0]-ty*o,cy=pts[k][1]+tx*o;spots+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(w*.17).toFixed(1)}" fill="${sp}" stroke="${co}" stroke-width="${(cw*.006).toFixed(1)}" opacity=".9"/>`;}
-    defs+=`<clipPath id="${id}c"><path d="${body}"/></clipPath>`;
-    const hw=cw*.8,hh=hw*1.45;
-    out+=`<g class="snk"><path d="${poly(1.05,-.6)}" fill="#000" opacity=".3" filter="url(#sblur)" transform="translate(${(cw*.05).toFixed(1)},${(cw*.07).toFixed(1)})"/>
-    <path d="${body}" fill="${c1}"/><g clip-path="url(#${id}c)">${bands}${belly}${spots}<path d="${poly(.16,.55)}" fill="#fff" opacity=".35" filter="url(#sblur2)"/></g>
-    <path d="${body}" fill="none" stroke="${co}" stroke-width="${(cw*.022).toFixed(1)}" stroke-linejoin="round"/>
+    const nm=HN[gi%PAL.length];const [c1,c2,cl,co]=PAL[gi%PAL.length];const id="sg"+(gi++);const amp=Math.min(cw*.32,L*.14),wav=Math.max(1,Math.round(L/(cw*1.6)))*.5+.5;
+    const N2=48,pts=[];for(let k=0;k<=N2;k++){const t=k/N2,o=amp*Math.sin(t*Math.PI*2*wav)*Math.min(1,t*4);pts.push([x1+dx*t+nx*o,y1+dy*t+ny*o,t]);}
+    const wid=t=>cw*(.15*(1-t)+.025)*(t<.06?.85+t*2.5:1);
+    const poly=(sc,ox,oy,tipk)=>{const lf=[],rt=[];for(let k=0;k<=N2;k++){const A=pts[Math.max(0,k-1)],B=pts[Math.min(N2,k+1)];let tx=B[0]-A[0],ty=B[1]-A[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const w=wid(pts[k][2]),ww=w*sc,cx=pts[k][0]+ox*w,cy=pts[k][1]+oy*w;lf.push([cx-ty*ww,cy+tx*ww]);rt.push([cx+ty*ww,cy-tx*ww]);}
+      const tp=[x2+ux*cw*.06*tipk+ox*cw*.02,y2+uy*cw*.06*tipk+oy*cw*.02];return "M"+lf.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+" L"+tp[0].toFixed(1)+","+tp[1].toFixed(1)+" L"+rt.reverse().map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L")+"Z";};
+    const body=poly(1,0,0,1);
+    const cen="M"+pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" L");
+    let spots="";for(let k=5;k<N2-3;k+=4){const q=pts[k],w=wid(q[2]);spots+=`<ellipse cx="${(q[0]+w*.1).toFixed(1)}" cy="${(q[1]+w*.1).toFixed(1)}" rx="${(w*.5).toFixed(1)}" ry="${(w*.34).toFixed(1)}" fill="${co}" opacity=".35"/>`;const A=pts[k-1],B=pts[k+1];let tx=B[0]-A[0],ty=B[1]-A[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const sx=-ty,sy=tx,bx0=q[0]+sx*w*.9,by0=q[1]+sy*w*.9;spots+=`<path d="M${(bx0-tx*w*.35).toFixed(1)},${(by0-ty*w*.35).toFixed(1)} L${(bx0+sx*w*.55).toFixed(1)},${(by0+sy*w*.55).toFixed(1)} L${(bx0+tx*w*.35).toFixed(1)},${(by0+ty*w*.35).toFixed(1)}Z" fill="${co}"/>`;}
+    const hr=cw*.2,ang=Math.atan2(dy,dx),fx=ux,fy=uy,ex=nx*hr*.42,ey=ny*hr*.42,deg=ang*180/Math.PI;
+    const hx=x1-fx*hr*.15,hy=y1-fy*hr*.15,tgx=hx-fx*hr*1.05,tgy=hy-fy*hr*1.05;
+    defs+=`<radialGradient id="${id}h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${cl}"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`;
+    out+=`<g class="snk"><path d="${poly(1.05,.55,.75,1)}" fill="#000" opacity=".28" filter="url(#sblur)"/>
+    <path d="${body}" fill="${c2}" stroke="${co}" stroke-width="${(cw*.02).toFixed(1)}" stroke-linejoin="round"/>
+    <path d="${poly(.72,-.12,-.12,.6)}" fill="${c1}"/>${spots}
+    <path d="${poly(.3,-.38,-.38,.2)}" fill="${cl}" opacity=".55" filter="url(#sblur2)"/>
+    <path d="${poly(.1,-.45,-.45,0)}" fill="#fff" opacity=".7"/>
     <path data-h="${h}" d="${cen}" fill="none" stroke="none"/>
-    <image href="img/kepala-${nm}.png" x="${(x1-hw/2).toFixed(1)}" y="${(y1-hh*.42).toFixed(1)}" width="${hw.toFixed(1)}" height="${hh.toFixed(1)}" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 ${(cw*.03).toFixed(1)}px ${(cw*.03).toFixed(1)}px #0007)"/></g>`;
+    <image href="img/kepala-${nm}.png" x="${(x1-cw*.4).toFixed(1)}" y="${(y1-cw*.8*1.45*.42).toFixed(1)}" width="${(cw*.8).toFixed(1)}" height="${(cw*.8*1.45).toFixed(1)}" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 ${(cw*.03).toFixed(1)}px ${(cw*.03).toFixed(1)}px #0007)"/></g>`;
   }
   s.innerHTML=defs+out;placePawn(false);
 }
@@ -671,11 +692,19 @@ function mB(ok,all){if(!all)return 3;const x=ok*100/all;return x>=90?6:x>=75?5:x
 function mC(f){return !f?2:f===1?1:0;}
 function marks(r){if(r.m){const d=(r.pen===0||r.pen===1||r.pen===2)?r.pen:(r.m.d===""||r.m.d==null?null:+r.m.d);const a=+r.m.a||0,b=+r.m.b||0,c=+r.m.c||0;return{a,b,c,d,t:a+b+c+(d??0)};}const a=mA(r.pos),b=mB(r.qOk,r.qAll),c=mC(r.fails||0),d=(r.pen===0||r.pen===1||r.pen===2)?r.pen:null;return{a,b,c,d,t:a+b+c+(d??0)};}
 function rank(){return rec.slice().sort((x,y)=>(marks(y).t-marks(x).t)||(y.won-x.won)||(x.won?x.ms-y.ms:0)||((+y.pos||0)-(+x.pos||0)));}
+let discoT=null;function disco(sec){const d=$("disco");d.querySelectorAll("i").forEach(x=>x.remove());const cols=["#ff2e88","#2fd27a","#1e7bff","#ffc928","#b98cff"];
+  for(let k=0;k<40;k++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.top=Math.random()*100+"%";e.style.color=cols[k%5];e.style.animationDelay=(Math.random()*.6)+"s";d.appendChild(e);}
+  document.body.classList.add("disco");clearTimeout(discoT);discoT=setTimeout(()=>document.body.classList.remove("disco"),sec*1000);
+  if(!ac)return;try{const t0=ac.currentTime,bpm=.25,notes=[523,659,784,659,587,740,880,740,523,659,784,1047,988,784,659,587];
+    for(let b=0;b<Math.floor(sec/bpm);b++){const t=t0+b*bpm;
+      const k=ac.createOscillator(),kg=ac.createGain();k.frequency.setValueAtTime(150,t);k.frequency.exponentialRampToValueAtTime(40,t+.12);kg.gain.setValueAtTime(b%2?0.0001:.35,t);kg.gain.exponentialRampToValueAtTime(.001,t+.15);k.connect(kg).connect(ac.destination);k.start(t);k.stop(t+.16);
+      const o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=notes[b%notes.length];g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+bpm*.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+bpm);}
+  }catch(e){}}
 function finish(won){
   if(!playing)return;playing=false;clearInterval(tick);busy=false;$("roll").disabled=true;closeModal();
   const used=Date.now()-startT;
   rec=rec.filter(r=>r.g!==grp);rec.push({g:grp,pos,qOk,qAll,fails,won,ms:won?used:0,t:won?fmt(used):"-"});save();
-  if(won){arp([523,659,784,1047,1319],120);confetti(220);setTimeout(()=>confetti(160),600);}else beep(260,800,"triangle",.15);
+  if(won){arp([523,659,784,1047,1319],120);confetti(220);setTimeout(()=>confetti(160),600);setTimeout(()=>confetti(200),2500);disco(10);}else{beep(260,800,"triangle",.15);setTimeout(()=>disco(6),700);}
   const me=rec.find(r=>r.g===grp);autoSave(me);
   modal(`${banner("")}<div class="in"><h2 style="font-family:Bungee,sans-serif;font-weight:400">${won?"Superbug ditewaskan!":"Masa tamat!"}</h2>
   <p>Kumpulan ${esc(grp)} · Petak ${pos}/${N} · Soalan betul ${qOk}/${qAll} · Cabaran gagal ${fails}${won?" · Siap dalam "+fmt(used):""}</p>
@@ -777,6 +806,6 @@ const ro=new ResizeObserver(draw);ro.observe($("ov"));draw();renderRec();
 }
 </script>
 <script>window.__END=1</script>
-<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 01:50</div>
+<div id="appver" style="position:fixed;left:6px;bottom:34px;z-index:60;font:700 10px system-ui;color:#fff;opacity:.45;pointer-events:none">versi 2026-12-15 02:10</div>
 </body>
 </html>
