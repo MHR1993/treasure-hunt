@@ -227,7 +227,7 @@ input.txt{width:100%;border:2px solid var(--line);border-radius:12px;padding:11p
 </script>
 <script>
 var STATIONS=[
- {n:1,name:'Kuman Bercahaya',col:'var(--s1)',icon:'\u{1F590}️',desc:'Gosok serentak, semak tangan bercahaya di bawah UV'},
+ {n:1,name:'Kuman Bercahaya',col:'var(--s1)',icon:'\u{1F590}️',desc:'Serbuk kuman + hand rub, semak di bawah UV'},
  {n:2,name:'Heads Up Superbug',col:'var(--s2)',icon:'\u{1F4F1}',desc:'Teka perkataan AMR'},
  {n:3,name:'Ular & Tangga Superbug',col:'var(--s3)',icon:'\u{1F3B2}',desc:'Main papan ular & tangga, jawab soalan AMR'},
  {n:4,name:'Piramid Pertahanan',col:'var(--s4)',icon:'\u{1F6E1}️',desc:'Bina piramid cawan, ambil cubaan terbaik'},
@@ -281,8 +281,8 @@ function calc(st,d){
     var k=d.members.filter(function(m){return isNum(m.kawasan)});
     var l=d.members.filter(function(m){return isNum(m.langkah)});
     if(!k.length)return{parts:[],total:''};
-    var A=rnd(k.reduce(function(s,m){return s+Number(m.kawasan)},0)/k.length*4);
-    return{parts:[['Liputan UV (purata '+k.length+' ahli)',A,20]],total:A};
+    var A=rnd(k.reduce(function(s,m){return s+(5-Math.min(5,Number(m.kawasan)))},0)/k.length*4);
+    return{parts:[['Tangan bersih (purata '+k.length+' ahli)',A,20]],total:A};
   }
   if(st==2){
     if(!isNum(d.betul))return{parts:[],total:''};
@@ -327,7 +327,7 @@ function refreshField(path){
 }
 function renderLive(){
   renderScore();if(!cur)return;var c=calc(selSt,cur);
-  if(selSt==1)cur.members.forEach(function(m,i){var p=document.getElementById('pm'+i);if(p)p.textContent=isNum(m.kawasan)?'UV '+(m.kawasan*4)+'/20':'belum diisi'});
+  if(selSt==1)cur.members.forEach(function(m,i){var p=document.getElementById('pm'+i);if(p)p.textContent=isNum(m.kawasan)?'Bersih '+((5-m.kawasan)*4)+'/20':'belum disemak'});
   if(selSt==4)cur.attempts.forEach(function(a,i){var p=document.getElementById('pa'+i);var sc=c.attempts&&c.attempts[i];if(p)p.textContent=sc?sc.t+'/20':'belum diisi'});
 }
 function lab(label,sub){return '<div class="lab">'+label+(sub?'<small>'+sub+'</small>':'')+'</div>'}
@@ -403,6 +403,7 @@ function tick(path,i,len){
   try{localStorage.setItem(tickKey(path),JSON.stringify(t))}catch(e){}
   var ks=path.split('.');var o=cur;for(var j=0;j<ks.length-1;j++)o=o[ks[j]];o[ks[ks.length-1]]=n;dirty=true;buzz();refreshField(path);
 }
+function cleanAll(i){var path='members.'+i+'.kawasan';TICKS[tickKey(path)]=[false,false,false,false,false];try{localStorage.setItem(tickKey(path),JSON.stringify(TICKS[tickKey(path)]))}catch(e){}cur.members[i].kawasan=0;dirty=true;buzz();refreshField(path);}
 var AREAS=['Tapak tangan','Belakang tangan','Celah jari','Ibu jari','Hujung jari dan kuku'];
 var STEPS=['1. Tapak tangan dengan tapak tangan','2. Belakang tangan','3. Celah jari','4. Belakang jari','5. Ibu jari','6. Hujung jari dan kuku','7. Pergelangan tangan'];
 
@@ -463,12 +464,13 @@ function load(){
 function renderForm(){
   if(!cur)return;FIELDS={};var h='';var c=calc(selSt,cur);
   if(selSt==1){
-    h+='<div class="hint">Semua ahli menggosok serentak. Selepas semakan UV, tandakan kawasan yang bercahaya bagi setiap ahli. Markah hanya berdasarkan liputan UV.</div>';
+    h+='<div class="hint">Urusetia menabur serbuk kuman (bercahaya di bawah UV) pada tangan setiap ahli. Semua ahli kemudian menggosok hand sanitizer serentak. Semasa semakan UV, tandakan kawasan yang <b>masih bercahaya</b> (kuman tertinggal). Kawasan bercahaya tidak diberi markah. Jika tangan bersih sepenuhnya, tekan <b>Tiada yang bercahaya</b>.</div>';
     cur.members.forEach(function(m,i){
-      h+='<div class="box"><h4>Ahli '+(i+1)+'<span class="pill" id="pm'+i+'">'+(isNum(m.kawasan)?'UV '+(m.kawasan*4)+'/20':'belum diisi')+'</span></h4>'+
-       checklist('members.'+i+'.kawasan','Kawasan yang bercahaya','4 markah setiap kawasan (markah kumpulan = purata ahli)',AREAS,true)+'</div>';
+      h+='<div class="box"><h4>Ahli '+(i+1)+'<span class="pill" id="pm'+i+'">'+(isNum(m.kawasan)?'Bersih '+((5-m.kawasan)*4)+'/20':'belum disemak')+'</span></h4>'+
+       checklist('members.'+i+'.kawasan','Kawasan yang MASIH bercahaya','Bercahaya = kuman tertinggal, 0 markah. Setiap kawasan bersih = 4 markah.',AREAS,true)+
+       '<button type="button" class="chk cleanall" style="margin-top:8px;width:100%" onclick="cleanAll('+i+')"><span class="bx">\u2728</span>Tiada yang bercahaya (tangan bersih sepenuhnya)</button></div>';
     });
-    h+='<div class="hint" style="margin-top:12px"><b>Liputan UV (20):</b> 5 kawasan disemak bagi setiap ahli, 4 markah bagi setiap kawasan yang bercahaya sepenuhnya (maksimum 20 seorang). Markah kumpulan ialah purata ahli yang diisi, dibundarkan.</div>';
+    h+='<div class="hint" style="margin-top:12px"><b>Tangan bersih (20):</b> 5 kawasan disemak bagi setiap ahli. Setiap kawasan yang tidak bercahaya (bersih) = 4 markah; kawasan yang masih bercahaya = 0 (maksimum 20 seorang). Markah kumpulan ialah purata ahli yang disemak, dibundarkan.</div>';
   }else if(selSt==2){
     var p2=c.parts||[];
     h+='<div class="hint">Jumlah betul diisi automatik selepas setiap pusingan Heads Up. Jika kosong, salin daripada rekod halaman Heads Up (6 pusingan). Jangan kira perkataan yang tersebut oleh pemberi petunjuk.</div><div class="panel">';
