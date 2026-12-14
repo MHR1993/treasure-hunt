@@ -118,8 +118,6 @@ h2{font-size:clamp(28px,3.6vw,54px);text-shadow:0 0 18px #00f0ff55}
 .team li{counter-increment:n;display:flex;gap:8px;padding:4px 0;border-bottom:1px solid #ffffff1a;font-size:clamp(15px,1.25vw,21px);line-height:1.2;color:var(--white)}
 .team li::before{content:counter(n,decimal-leading-zero);font-family:Orbitron,Arial,sans-serif;font-size:.7em;color:var(--c);padding-top:.25em}
 .team li.w{color:#ffffff99;font-style:italic}
-.team .lead{padding:6px 12px 12px;font-size:clamp(14px,1.15vw,19px);color:var(--amb)}
-.team .lead b{font-family:Orbitron,Arial,sans-serif;font-size:.75em;letter-spacing:.1em;margin-right:6px}
 @media(max-width:1000px){.teams{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="s">
@@ -189,7 +187,7 @@ h2{font-size:clamp(28px,3.6vw,54px);text-shadow:0 0 18px #00f0ff55}
 <div class="hud"><em style="--c:var(--cy)">03</em><span>Ikut <strong>masa</strong> dan arahan urus setia. Keputusan urus setia adalah muktamad.</span></div>
 <div class="hud"><em style="--c:var(--amb)">04</em><span>Simpan <strong>kad perkataan</strong> dan <strong>petunjuk</strong> dengan baik. Jangan hilangkan!</span></div>
 <div class="hud"><em style="--c:var(--red)">05</em><span><strong>Jangan berlari</strong> dan rendahkan suara berhampiran wad.</span></div>
-<div class="hud"><em style="--c:var(--grn)">06</em><span><strong>Bersemangat</strong>, kreatif dan bersenang-senang!</span></div>
+<div class="hud"><em style="--c:var(--grn)">06</em><span><strong>Bersemangat</strong>, kreatif dan <i>enjoy</i>!</span></div>
 </div>
 </section>
 
@@ -203,10 +201,10 @@ h2{font-size:clamp(28px,3.6vw,54px);text-shadow:0 0 18px #00f0ff55}
 </style>
 <section class="s">
 <span class="lbl">FAIL 06 // PENILAIAN</span>
-<h2 data-type>Siapa juara Superbug?</h2>
+<h2 data-type>Siapa juara Misi Memburu Superbug?</h2>
 <div class="score">
 <div class="hud" style="--c:var(--cy)"><h3>MARKAH STESEN</h3>Urus setia menilai setiap cabaran. Markah <span class="am">tidak diumumkan</span> sehingga keputusan rasmi di majlis.</div>
-<div class="hud" style="--c:var(--amb)"><h3>PEMENANG</h3>Kumpulan dengan <span class="am">jumlah markah tertinggi</span> daripada kelima-lima stesen menjadi <span class="em">Juara Superbug</span>.</div>
+<div class="hud" style="--c:var(--amb)"><h3>PEMENANG</h3>Kumpulan dengan <span class="am">jumlah markah tertinggi</span> daripada kelima-lima stesen menjadi <span class="em">Juara Misi Memburu Superbug</span>.</div>
 <svg class="medal" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 6h14l8 26H38zM70 6H56l-8 26h14z" fill="none" stroke="#00f0ff" stroke-width="3"/><circle cx="50" cy="62" r="28" fill="none" stroke="#ffb800" stroke-width="4"/><circle cx="50" cy="62" r="20" fill="none" stroke="#ffb800" stroke-width="2" stroke-dasharray="4 4"/><path d="M50 48l4 9 10 1-7.5 6.5 2.5 9.5-9-5.5-9 5.5 2.5-9.5L36 58l10-1z" fill="#ffb800"/></svg>
 </div>
 </section>
@@ -247,16 +245,16 @@ document.querySelectorAll("[data-type]").forEach(h=>{h.dataset.full=h.textConten
 function type(sl){sl.querySelectorAll("[data-type]").forEach(h=>{const t=h.dataset.full;let i=0;h.textContent="";clearInterval(h._t);h._t=setInterval(()=>{i++;h.textContent=t.slice(0,i)+(i<t.length?"█":"");if(i>=t.length)clearInterval(h._t);},28);});}
 
 
-/* senarai kumpulan: isi nama di sini (6 nama dan seorang ketua bagi setiap kumpulan) */
+/* senarai kumpulan: isi nama di sini (6 nama bagi setiap kumpulan) */
 const TEAMS=[
- ["A","MERAH","#ff4d5e",[],""],
- ["B","BIRU","#3d8bff",[],""],
- ["C","HIJAU","#2bff88",[],""],
- ["D","KUNING","#ffd000",[],""],
- ["E","UNGU","#b46bff",[],""]
+ ["A","MERAH","#ff4d5e",[]],
+ ["B","BIRU","#3d8bff",[]],
+ ["C","HIJAU","#2bff88",[]],
+ ["D","KUNING","#ffd000",[]],
+ ["E","UNGU","#b46bff",[]]
 ];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$("teams").innerHTML=TEAMS.map(([g,w,c,names,lead])=>`<div class="team" style="--c:${c}"><h3>KUMPULAN ${g}<small>${w}</small></h3><ol>${[0,1,2,3,4,5].map(i=>names[i]?`<li data-dec="${esc(names[i])}">${esc(names[i])}</li>`:`<li class="w">Menunggu senarai</li>`).join("")}</ol><div class="lead"><b>KETUA</b>${lead?`<span data-dec="${esc(lead)}">${esc(lead)}</span>`:"—"}</div></div>`).join("");
+$("teams").innerHTML=TEAMS.map(([g,w,c,names])=>`<div class="team" style="--c:${c}"><h3>KUMPULAN ${g}<small>${w}</small></h3><ol>${[0,1,2,3,4,5].map(i=>names[i]?`<li data-dec="${esc(names[i])}">${esc(names[i])}</li>`:`<li class="w">Menunggu senarai</li>`).join("")}</ol></div>`).join("");
 function decrypt(sl){const ch="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%@";sl.querySelectorAll("[data-dec]").forEach((el,k)=>{const t=el.dataset.dec;let f=0;clearInterval(el._d);setTimeout(()=>{el._d=setInterval(()=>{f++;const n=Math.floor(f/2);el.textContent=t.split("").map((x,i)=>i<n||x===" "?x:ch[Math.random()*ch.length|0]).join("");if(n>=t.length)clearInterval(el._d);},30);},k*60);});}
 /* navigasi */
 let cur=0;
