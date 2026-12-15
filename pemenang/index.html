@@ -45,10 +45,10 @@ h1,h2{font-family:Orbitron,"Arial Black",Arial,sans-serif;font-weight:900;line-h
 .hint{font-family:Orbitron,Arial,sans-serif;font-size:clamp(13px,1.1vw,18px);letter-spacing:.2em;color:var(--cy)}
 
 /* kad pemenang */
-.win{display:none;width:min(1100px,92vw);border:3px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#06182a),#06182a);box-shadow:0 0 60px color-mix(in srgb,var(--c) 55%,transparent);position:relative}
+.win{display:none;width:min(1000px,92vw);border:3px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#06182a),#06182a);box-shadow:0 0 60px color-mix(in srgb,var(--c) 55%,transparent);position:relative}
 .win.show{display:block;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.win h3{margin:0;padding:14px 20px;background:var(--c);color:#020a14;font:900 clamp(28px,4vw,64px) Orbitron,Arial,sans-serif;letter-spacing:.04em}
+.win h3{margin:0;padding:clamp(18px,3vh,34px) 20px;background:var(--c);color:#020a14;font:900 clamp(34px,5.4vw,88px) Orbitron,Arial,sans-serif;letter-spacing:.04em}
 .win ul{list-style:none;margin:0;padding:18px 24px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 22px}
 .win li{font-size:clamp(18px,1.7vw,28px);padding:4px 0;border-bottom:1px solid #ffffff22}
 .medal{font-size:clamp(50px,6vw,96px);line-height:1}
@@ -92,7 +92,7 @@ canvas{position:fixed;inset:0;z-index:4;pointer-events:none}
   <div class="medal">🎖️</div>
   <div class="scanner"></div>
   <p class="hint">MENGENAL PASTI PASUKAN…</p>
-  <div class="win"><h3></h3><ul></ul></div>
+  <div class="win"><h3></h3></div>
 </section>
 
 <section class="s" data-k="4">
@@ -100,7 +100,7 @@ canvas{position:fixed;inset:0;z-index:4;pointer-events:none}
   <div class="medal">🏅</div>
   <div class="scanner"></div>
   <p class="hint">MENGENAL PASTI PASUKAN…</p>
-  <div class="win"><h3></h3><ul></ul></div>
+  <div class="win"><h3></h3></div>
 </section>
 
 <section class="s" data-k="3">
@@ -108,7 +108,7 @@ canvas{position:fixed;inset:0;z-index:4;pointer-events:none}
   <div class="medal">🥉</div>
   <div class="scanner"></div>
   <p class="hint">MENGENAL PASTI PASUKAN…</p>
-  <div class="win"><h3></h3><ul></ul></div>
+  <div class="win"><h3></h3></div>
 </section>
 
 <section class="s" data-k="2">
@@ -116,7 +116,7 @@ canvas{position:fixed;inset:0;z-index:4;pointer-events:none}
   <div class="medal">🥈</div>
   <div class="scanner"></div>
   <p class="hint">MENGENAL PASTI PASUKAN…</p>
-  <div class="win"><h3></h3><ul></ul></div>
+  <div class="win"><h3></h3></div>
 </section>
 
 <section class="s" data-k="1">
@@ -124,7 +124,7 @@ canvas{position:fixed;inset:0;z-index:4;pointer-events:none}
   <div class="medal">🏆</div>
   <div class="scanner"></div>
   <p class="hint">MENGENAL PASTI PASUKAN…</p>
-  <div class="win"><h3></h3><ul></ul></div>
+  <div class="win"><h3></h3></div>
 </section>
 
 <section class="s" data-k="end">
@@ -254,7 +254,6 @@ function show(s,g,k){
   s.querySelector(".hint").style.display="none";
   win.style.setProperty("--c",t.c);
   win.querySelector("h3").textContent=`KUMPULAN ${g} · ${t.n}`;
-  win.querySelector("ul").innerHTML=t.m.map(x=>`<li>${x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</li>`).join("");
   win.classList.add("show");fanfare();
   cf(k==="1"?9000:2500,k==="1"?null:t.c);
 }
