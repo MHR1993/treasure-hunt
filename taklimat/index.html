@@ -247,11 +247,11 @@ function type(sl){sl.querySelectorAll("[data-type]").forEach(h=>{const t=h.datas
 
 /* senarai kumpulan: isi nama di sini (6 nama bagi setiap kumpulan) */
 const TEAMS=[
- ["A","MERAH","#ff4d5e",[]],
- ["B","BIRU","#3d8bff",[]],
- ["C","HIJAU","#2bff88",[]],
- ["D","KUNING","#ffd000",[]],
- ["E","UNGU","#b46bff",[]]
+ ["A","MERAH","#ff4d5e",["Dr. Nurrah Nadzirah", "Damia", "Izzaty Nasuha", "Shuhazrim", "Mohd Fakhrudin", "Mohd Alimran"]],
+ ["B","BIRU","#3d8bff",["Asmatun Akma", "Salida", "Nor Asma Safika", "Mukminah", "Mohd Nazri", "Che Faeq Khariemin"]],
+ ["C","HIJAU","#2bff88",["Nur Farhana Syuhada", "Liuzuana", "Kasmawati Ayu", "Nur Farah Atikah", "Muhamad Safarim", "Aziz"]],
+ ["D","KUNING","#ffd000",["Habsah", "Noor Ashikin", "Halijah", "Nurul Ameerah", "Noor Hidayah", "Mohd Shahrul Izwan"]],
+ ["E","UNGU","#b46bff",["Fazrien Adrieyna", "Wan Zuraini", "Eznee Liyana", "Che Ku Nur Aishah Fatimah Fiqriyah", "Che Nurul Amrina", "Mohd Syaiful Nizam"]]
 ];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("teams").innerHTML=TEAMS.map(([g,w,c,names])=>`<div class="team" style="--c:${c}"><h3>KUMPULAN ${g}<small>${w}</small></h3><ol>${[0,1,2,3,4,5].map(i=>names[i]?`<li data-dec="${esc(names[i])}">${esc(names[i])}</li>`:`<li class="w">Menunggu senarai</li>`).join("")}</ol></div>`).join("");
