@@ -206,7 +206,7 @@ input.txt{width:100%;border:2px solid var(--line);border-radius:12px;padding:11p
 <script>
 /* Versi GitHub Pages: panggilan google.script.run dihantar ke Apps Script melalui POST (tanpa log masuk Google). */
 (function(){
-  var EXEC="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
+  var EXEC="https:\/\/script.google.com/macros/s/AKfycbzD8-mIGyY7STh9QnuaWPmEI35chMsCVBgobz6MN7dtRtJjCnZkZueNr3IzFh_Lhz7Yzw/exec";
   function call(fn,args,ok,fail){
     var done=false,t=setTimeout(function(){if(!done){done=true;fail&&fail(new Error("Pelayan lambat menjawab. Semak internet dan cuba lagi."))}},30000);
     fetch(EXEC,{method:"POST",body:JSON.stringify({fn:fn,args:args}),headers:{"Content-Type":"text/plain;charset=utf-8"},credentials:"omit",redirect:"follow",cache:"no-store"})

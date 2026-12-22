@@ -194,7 +194,7 @@ h1 span{letter-spacing:3px;background:none;-webkit-background-clip:initial;backg
 /* Versi dihoskan di luar Google (GitHub Pages). Markah dihantar terus ke Apps Script tanpa log masuk Google,
    jadi ralat "akaun Google berganda" tidak berlaku. */
 window.HOSTED=true;window.GAS=true;
-window.EXEC_URL="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
+window.EXEC_URL="https:\/\/script.google.com/macros/s/AKfycbzD8-mIGyY7STh9QnuaWPmEI35chMsCVBgobz6MN7dtRtJjCnZkZueNr3IzFh_Lhz7Yzw/exec";
 /* Hantar ke Apps Script: cuba POST (sama seperti sistem permarkahan), kemudian GET sebagai sandaran */
 window.gasPost=function(params){
   return fetch(EXEC_URL,{method:"POST",body:JSON.stringify({fn:"game",args:[params]}),headers:{"Content-Type":"text/plain;charset=utf-8"},credentials:"omit",redirect:"follow",cache:"no-store"})
@@ -419,7 +419,7 @@ function finish(){lastPlay=Date.now();
   if(!log.length){const li=document.createElement("li");li.textContent="Tiada perkataan diteka";ul.appendChild(li);}
   render();show("done");autoSave();
 }
-const WEBAPP_DEFAULT="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
+const WEBAPP_DEFAULT="https:\/\/script.google.com/macros/s/AKfycbzD8-mIGyY7STh9QnuaWPmEI35chMsCVBgobz6MN7dtRtJjCnZkZueNr3IzFh_Lhz7Yzw/exec";
 let grp="",sent=false,wurl="",base=0;
 let byG={};const cleanR=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.ok>=0&&x.ok<=60).slice(0,6);
 try{const r=JSON.parse(localStorage.getItem("husR")||"null");if(r){grp=r.grp||"";(r.used||[]).forEach(w=>used.add(w));

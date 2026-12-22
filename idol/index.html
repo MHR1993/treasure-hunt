@@ -322,7 +322,7 @@ h1{text-shadow:0 0 6px #fff,0 0 18px var(--blue),0 0 36px var(--waaw),0 0 60px r
 /* Versi dihoskan di luar Google (GitHub Pages). Markah dihantar terus ke Apps Script tanpa log masuk Google,
    jadi ralat "akaun Google berganda" tidak berlaku. */
 window.HOSTED=true;window.GAS=true;
-window.EXEC_URL="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
+window.EXEC_URL="https:\/\/script.google.com/macros/s/AKfycbzD8-mIGyY7STh9QnuaWPmEI35chMsCVBgobz6MN7dtRtJjCnZkZueNr3IzFh_Lhz7Yzw/exec";
 /* Hantar ke Apps Script: cuba POST (sama seperti sistem permarkahan), kemudian GET sebagai sandaran */
 window.gasPost=function(params){
   return fetch(EXEC_URL,{method:"POST",body:JSON.stringify({fn:"game",args:[params]}),headers:{"Content-Type":"text/plain;charset=utf-8"},credentials:"omit",redirect:"follow",cache:"no-store"})
@@ -481,7 +481,7 @@ $("draw").onclick=()=>{if(busy||syncing)return;if(!GAS)return draw();syncing=tru
  let done=false;const go=()=>{if(done)return;done=true;syncing=false;$("draw").disabled=false;draw();};syncRec(go);setTimeout(go,6000);};
 if(GAS){setTimeout(()=>syncRec(),1200);setInterval(()=>{if(document.visibilityState==="visible"&&!busy)syncRec();},20000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!busy)syncRec();});}
 let redoT=0;$("redo").onclick=()=>{if(Date.now()-redoT<3000){redoT=0;$("redo").textContent="Cabut semula";draw();}else{redoT=Date.now();$("redo").textContent="Tekan sekali lagi";setTimeout(()=>{$("redo").textContent="Cabut semula"},3000);}};
-const WEBAPP_DEFAULT="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
+const WEBAPP_DEFAULT="https:\/\/script.google.com/macros/s/AKfycbzD8-mIGyY7STh9QnuaWPmEI35chMsCVBgobz6MN7dtRtJjCnZkZueNr3IzFh_Lhz7Yzw/exec";
 const UKEY="sidolUrl";
 const okUrl=u=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(u);
 let wurl="";try{wurl=localStorage.getItem(UKEY)||WEBAPP_DEFAULT}catch(e){wurl=WEBAPP_DEFAULT}

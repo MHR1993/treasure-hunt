@@ -183,7 +183,7 @@ $("save").onclick=()=>{
 };
 
 /* ambil dari Google Sheet (tab Keputusan) */
-const EXEC="https://script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
+const EXEC="https://script.google.com/macros/s/AKfycbzD8-mIGyY7STh9QnuaWPmEI35chMsCVBgobz6MN7dtRtJjCnZkZueNr3IzFh_Lhz7Yzw/exec";
 function jsonp(url){return new Promise((ok,no)=>{const cb="cbBoard"+Date.now(),sc=document.createElement("script");
   const t=setTimeout(()=>{cleanup();no(new Error("timeout"))},15000);
   function cleanup(){clearTimeout(t);delete window[cb];sc.remove()}

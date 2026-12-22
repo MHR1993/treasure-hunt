@@ -278,7 +278,7 @@ body.disco .pawn{animation:dance .5s ease-in-out infinite alternate}
 /* Versi dihoskan di luar Google (GitHub Pages). Markah dihantar terus ke Apps Script tanpa log masuk Google,
    jadi ralat "akaun Google berganda" tidak berlaku. */
 window.HOSTED=true;window.GAS=true;
-window.EXEC_URL="https:\/\/script.google.com/macros/s/AKfycbzGISYu2uwPP2SyxDcueoBXXplMoiDPKXRdHt5A4Q85zrICZyosc38s_mQKihqk8MTX/exec";
+window.EXEC_URL="https:\/\/script.google.com/macros/s/AKfycbzD8-mIGyY7STh9QnuaWPmEI35chMsCVBgobz6MN7dtRtJjCnZkZueNr3IzFh_Lhz7Yzw/exec";
 /* Hantar ke Apps Script: cuba POST (sama seperti sistem permarkahan), kemudian GET sebagai sandaran */
 window.gasPost=function(params){
   return fetch(EXEC_URL,{method:"POST",body:JSON.stringify({fn:"game",args:[params]}),headers:{"Content-Type":"text/plain;charset=utf-8"},credentials:"omit",redirect:"follow",cache:"no-store"})
